@@ -418,6 +418,203 @@ kbd {font:inherit;font-size:.85rem;font-weight:500;color:var(--gold-text);text-a
 
 
 </style>
+  <style>
+.enterViz,.joinButton,.soft,.record,.layouts button,.recall,.midi,.readings button,.fields button:not(.primary,.tool){
+  border:1px solid #ffffff1a;color:#dadce3;background:#ffffff08;min-height:35px;padding:0 13px;font-size:.84rem;white-space:nowrap
+}
+.enterViz:hover,.soft:hover,.midi:hover,.record:hover,.fields button:hover,.recall:hover{background:#ffffff14;color:#fff}
+.enterViz svg{color:var(--gold)}
+.joinButton{background:#f3c479;color:#241907;border-color:transparent;font-weight:650}
+.joinButton:hover{background:#ffda93}
+.performance{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;background:radial-gradient(ellipse at top,#1d202b,transparent 60%),#101114}
+.perfHead,.toolstrip,.deck,.transport2,.timeBar{display:flex;align-items:center;gap:16px}
+.perfHead{padding:12px var(--pad);min-height:66px;border-bottom:1px solid var(--line);background:#17181b}
+.perfHead .sectionLabel{padding-left:19px;border-left:1px solid var(--stroke);color:#bfbfc7;font-size:.9rem}
+.perfHead .right{margin-left:auto;gap:10px}
+.perfHead .right button{height:38px}
+.performance fieldset{padding:0;margin:0;border:0;min-width:0}
+.workspace{flex:1;display:flex;flex-direction:column;padding:0 var(--pad);max-width:2100px;width:100%;margin:auto}
+.toolstrip{padding:17px 0;justify-content:space-between}
+.toolstrip fieldset{gap:12px;flex-wrap:wrap}
+.toolstrip .picker,.transport2 .picker{padding:0 8px 0 12px;background:#ffffff08;border-radius:8px;border:1px solid var(--line)}
+.toolstrip .picker svg,.transport2 .picker svg{right:9px}
+.takeTitle{min-width:0;display:grid;gap:4px}
+.takeTitle strong{font:500 clamp(20px,1.85vw,28px) Georgia,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.takeTitle small,.hint{font-size:.8rem;color:#a5a7b6}
+.surface{display:flex;flex-direction:column;flex:1;isolation:isolate;--key-h:clamp(112px,min(21vh,13vw),245px)}
+.deck{min-height:49px;background:#141820;padding:5px 16px;border-radius:14px 14px 0 0;border:1px solid #ffffff12;border-bottom:0;gap:18px}
+.deck .midi{font-size:.8rem;min-height:30px;color:#b9c1d1;padding:0 10px}
+.deck .midi[aria-pressed=true]{background:#4cf2be15;color:#80efd0}
+.deck .hint{margin-left:auto}
+.deck .monitor{gap:10px;color:#cbcdd9}
+.monitor input{--level:0%}
+.roll{flex:1;position:relative;min-height:235px;overflow:hidden}
+.roll canvas{display:block;position:absolute;inset:0;width:100%;height:100%}
+.surface .instrument{padding:0}
+.surface .key-bed{box-shadow:0 5px 15px #0004;border-radius:0 0 8px 8px}
+.surface .key-bed:after{border-top:0}
+.surface .piano-options{min-height:52px}
+.surface .pkey.held{background:linear-gradient(#0003,#fff2),var(--ink,var(--gold));color:#17191d;box-shadow:inset 0 -5px #0003,0 0 20px var(--ink,var(--gold))}
+.surface .pkey.white,.surface .pkey.black{border-radius:0 0 4px 4px}
+.sr-only{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.transport2{border-top:1px solid #ffffff15;min-height:79px;gap:23px;padding:10px 0}
+.transport2 .play{background:var(--gold);height:43px;width:43px;border-radius:50%;color:#241907}
+.transport2 .group{gap:9px}
+.record i{width:10px;height:10px;border-radius:50%;background:#ff776c}
+.record.hot{color:#ffb9b1;background:#ff796621}
+.record.hot i{border-radius:1px}
+.timeBar{flex:1;color:#ccc;font-size:.85rem;font-variant-numeric:tabular-nums}
+.timeBar input[type=range]{flex:1;min-width:60px}
+.performance dialog{width:min(480px,94vw);max-height:94dvh;overflow:auto}
+.performance .modal{min-width:0}
+.fields,.fields label,.pairs{display:grid;gap:13px;min-width:0}
+.fields label{gap:6px;color:#bdc1cc;font-size:.835rem}
+.fields input,.fields select,.roomInput{display:block;width:100%;min-width:0;padding:9px 11px;color:#fff;border:1px solid #43464f;border-radius:7px;background:#101216;font-size:.9rem}
+.fields .row{gap:8px}
+.modal form.fields .row .primary{width:auto;min-width:90px}
+.pairs{grid-template-columns:1fr 1fr}
+.readings{color:var(--muted);font-size:13px;flex-wrap:wrap}
+.layouts{justify-content:center}
+.fields .layouts button[aria-pressed=true]{color:var(--gold);background:#edc77e19;border-color:var(--gold)}
+.film canvas{display:block;margin:auto;max-height:41vh;max-width:100%;box-shadow:0 5px 18px #0004}
+.performance .modal p{font-size:13px}
+@media(max-width:1050px){
+ .toolstrip fieldset{gap:6px}
+ .perfHead .right button span,.perfHead .sectionLabel,.deck .hint{display:none}
+ .monitor{margin-left:auto}
+ .toolstrip .picker select,.transport2 .picker select{font-size:.78rem}
+}
+@media(max-width:900px){
+ .toolstrip{align-items:flex-start;flex-direction:column;gap:11px}
+ .takeTitle{width:100%}
+ .stage-top .group{gap:4px}
+ .enterViz,.joinButton{font-size:.78rem;padding:0 9px;gap:5px}
+ .transport2{gap:13px}
+}
+@media(max-width:690px){
+ .perfHead{gap:5px;padding:9px 12px;min-height:57px}
+ .perfHead .right{gap:5px;justify-content:flex-end;flex-wrap:wrap}
+ .perfHead .brand span,.perfHead .right button svg,.toolstrip .soft svg{display:none}
+ .perfHead .right button,.toolstrip .soft,.recall{font-size:12px;padding:0 9px;min-height:31px;height:34px}
+ .transport2{flex-wrap:wrap;justify-content:space-between;padding:10px 0 18px}
+ .timeBar{order:-1;flex:1 0 100%}
+ .deck{gap:9px;padding:6px 9px}
+ .deck .picker select{font-size:12px;padding-right:16px}
+ .deck .midi{font-size:12px;gap:4px;padding:0 6px}
+ .monitor input[type=range]{width:60px}
+ .roll{min-height:195px}
+ .transport2 .group{gap:4px}
+ .transport2 .play{width:36px;height:36px}
+ .stage-top .tone svg:first-child,.stage-top .joinButton svg,.stage-top .enterViz svg{display:none}
+ .stage-top .tone select{font-size:12px;padding-right:16px}
+ .stage-top .enterViz,.stage-top .joinButton{font-size:12px;padding:0 8px;min-height:32px}
+ .stage-top .tool{width:25px}
+ .performance .modal{padding:16px}
+ .toolstrip{padding:12px 0}
+ .performance .toast{bottom:13px}
+}
+@media(max-width:405px){
+ .perfHead .right button{font-size:11px;padding:0 6px}
+ .stage-top .enterViz,.stage-top .joinButton{font-size:11px;padding:0 6px}
+ .stage-top .tone select{font-size:11px;padding-right:14px}
+ .deck .midi svg,.monitor svg{display:none}
+ .performance .modal .fields .row button{font-size:11px;padding:0 6px}
+ .transport2 .record{font-size:12px;padding:0 8px}
+ .transport2 .tool{width:27px}
+}
+.lobby{width:min(938px,100% - 2 * var(--pad));margin:clamp(22px,6vh,80px) auto 36px}
+.lobbyTitle,.roomHead,.guestBar,.inviteBar,.roster,.player,.swatches,.check,.roomType,.joinTxt,.net{display:flex;align-items:center}
+.lobbyTitle,.guestBar,.inviteBar,.roomHead{justify-content:space-between;gap:15px}
+.eyebrow{color:var(--gold);font-size:.68rem;letter-spacing:.19em;font-weight:700}
+.lobby h1{font:normal clamp(40px,5.1vw,66px)/1.1 Georgia,serif;letter-spacing:-.04em;color:#fff4e0;margin:8px 0 4px}
+.lobby p,.lobby label,.lobby small,.roomHead small,.player small,.net{font-size:.83rem;color:#b4b6c4;line-height:1.55}
+.lobby .privacy{font-size:.8rem;color:#a5a8b7;margin:16px 0}
+.net{display:inline-flex;gap:8px;white-space:nowrap}
+.net i,.player i{display:inline-block;width:8px;height:8px;background:#e2ae69;border-radius:100%;flex:none}
+.net.online{color:#81e0c4}
+.net.online i{background:#6be3bc;box-shadow:0 0 11px #6be3bc99}
+.lobbyTitle .net{background:#14171c;border:1px solid #ffffff11;border-radius:30px;padding:7px 14px}
+.guestBar,.inviteBar,.panel{margin-top:20px;border:1px solid #ffffff16;border-radius:16px;background:#1a1c22;box-shadow:0 10px 35px #0001}
+.guestBar,.inviteBar{padding:14px 22px;flex-wrap:wrap}
+.guestBar>label:first-child{display:flex;align-items:center;gap:14px}
+.guestBar input.roomInput{max-width:215px}
+.roomInput{padding:11px 13px;background:#101217;border-color:#3b3e46}
+.swatches{gap:10px}
+.swatches button{width:24px;height:24px;box-shadow:inset 0 0 0 1px #fff1;border-radius:50%;color:#151618}
+.swatches button[aria-pressed=true]{outline:1px solid #f7f8ff;outline-offset:3px}
+.check{gap:8px;white-space:nowrap;cursor:pointer}
+.check input{accent-color:#f2be69;width:16px;height:16px}
+.inviteBar{border-color:#eab7654a;background:#2d261d}
+.inviteBar h2{color:#f4c77f}
+.lobbyGrid{display:grid;grid-template-columns:1.13fr 1fr;gap:20px}
+.panel{padding:24px;display:flex;flex-direction:column;gap:19px;min-width:0}
+.panel h2{font-size:1.1rem}
+.publicRooms .row small{font-size:.74rem}
+.directory{display:flex;flex-direction:column;gap:8px;max-height:310px;overflow:auto;padding:3px}
+.roomRow{justify-content:start;align-items:center;gap:15px;padding:14px;background:linear-gradient(110deg,#2c2d37,#21222a);border:1px solid #ffffff10;border-radius:10px;text-align:left}
+.roomRow:hover{border-color:#dfbe8255}
+.roomRow strong,.roomRow small{display:block;overflow-wrap:anywhere}
+.roomRow strong{font-size:.95rem;line-height:1.5;font-weight:600}
+.roomRow small{font-size:.77rem;color:#b6bacb}
+.roomIcon{background:#f1c78316;border-radius:9px;padding:10px;color:var(--gold)}
+.joinTxt{margin-left:auto;color:var(--gold);gap:4px;font-size:.83rem}
+.pasteBox{margin-top:auto;padding-top:14px;border-top:1px solid #ffffff14}
+.pasteBox .group,.newRoom .roomInput{margin-top:8px}
+.pasteBox button{height:41px}
+.roomType{padding:4px;gap:6px;background:#101216;border-radius:10px}
+.roomType button{width:calc(50% - 3px);min-height:35px;color:#b1b6c3;font-size:.85rem}
+.roomType button[aria-pressed=true]{background:#34333a;color:#ffda9a;box-shadow:0 1px 4px #0003}
+.newRoom p{margin-top:-10px}
+.newRoom .primary{margin-top:auto}
+.lobby p.notice,.jam p.notice{color:#f4c785;font-size:.84rem;padding:10px 0}
+.roomHead{padding:20px 0 10px}
+.roomHead>.group{gap:9px}
+.roomHead .soft[aria-pressed=true]{border-color:#47a998;color:#99ffed}
+.leave{color:#ffa69c}
+.roster{gap:8px;flex-wrap:wrap;margin:5px 0 16px;max-height:120px;overflow:auto}
+.player{gap:8px;font-size:.86rem;font-weight:600;padding:4px 12px;background:#1e2028;border:1px solid #ffffff15;min-height:37px;border-radius:24px}
+.player small{font-size:.74rem;font-weight:400}
+.player i{width:11px;height:11px}
+.player.active{border-color:#ffffff54;background:#303141}
+.player .tool{width:25px;height:25px}
+.share{padding-bottom:8px}
+.share input{font-size:.78rem}
+@media(max-width:820px){
+ .guestBar{gap:16px}
+ .guestBar>label:first-child{flex:1 0 100%}
+ .guestBar input.roomInput{max-width:100%}
+ .panel{padding:18px}
+ .roomHead{flex-wrap:wrap}
+ .roomHead strong{white-space:normal;overflow-wrap:anywhere}
+}
+@media(max-width:710px){
+ .lobby{margin:18px auto}
+ .lobbyGrid{grid-template-columns:1fr;gap:0}
+ .guestBar,.panel,.inviteBar{padding:15px;margin-top:12px;gap:13px}
+ .lobbyTitle .net{font-size:12px;padding:5px 8px;gap:5px}
+ .lobby h1{font-size:clamp(28px,8vw,40px)}
+ .eyebrow{font-size:9px}
+ .swatches{gap:7px}
+ .swatches button{width:20px;height:20px}
+ .lobby .check{font-size:12px;gap:5px}
+ .roomHead{gap:9px;padding:12px 0 6px}
+ .roomHead .soft,.roomHead .joinButton{padding:0 9px;font-size:12px}
+ .roomHead>.group{gap:6px}
+ .roomHead button svg{display:none}
+ .roster{margin-bottom:10px}
+ .player{font-size:12px;gap:7px;padding:3px 9px}
+ .roomRow{padding:10px}
+}
+@media(max-width:370px){
+ .lobbyTitle{gap:6px}
+ .lobbyTitle .net{font-size:10px}
+ .roomHead .soft,.roomHead .joinButton{padding:0 7px;font-size:11px}
+ .deck .picker select{font-size:11px}
+ .stage-top .tone select{width:86px}
+ .stage-top .group{gap:2px}
+}
+
+</style>
 </head>
 <body>
   <div id="root"></div>
@@ -1758,6 +1955,1853 @@ function Progression({ chords, selected, playing, select, shift, append, duplica
 (function(exports, require){
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
+exports.velocity = exports.safeName = exports.duration = exports.byStart = exports.palettes = exports.shapes = void 0;
+exports.makeTake = makeTake;
+exports.fromStudio = fromStudio;
+exports.readTake = readTake;
+exports.identify = identify;
+exports.indexTake = indexTake;
+exports.analysis = analysis;
+exports.saveFile = saveFile;
+const music_ts_1 = require("./music.ts");
+exports.shapes = ['16:9', '9:16', '1:1'];
+exports.palettes = [
+    ['Midnight', '#0c1120', '#202442', '#6ae4d9', '#ffbe76'],
+    ['Aurora', '#061212', '#123a41', '#55cdff', '#8affcf'],
+    ['Orchid', '#130e21', '#3c224b', '#cdb3ff', '#ff8cc1'],
+    ['Ember', '#180f11', '#392127', '#ff8676', '#ffe1a3'],
+    ['Monochrome', '#0c0d0f', '#25282e', '#abbad4', '#fafafa']
+];
+const byStart = (a, b) => a.start - b.start || a.pitch - b.pitch;
+exports.byStart = byStart;
+const duration = (t) => t.notes.reduce((r, n) => Math.max(r, n.end), 0) + .36;
+exports.duration = duration;
+function makeTake(title, notes, marks = []) {
+    if (!notes.length)
+        throw Error('No piano notes in the 88-key range.');
+    return { version: 2, title: title.slice(0, 80), notes: notes.sort(exports.byStart), marks, key: 0, shape: 0, theme: 0, speed: 1, offset: 0 };
+}
+function fromStudio(p) {
+    const notes = [], marks = [];
+    let start = 0;
+    for (const c of p.chords) {
+        const end = start + 60 * c.beats / p.bpm;
+        marks.push({ time: start, symbol: (0, music_ts_1.name)(c), caption: '' });
+        for (const pitch of (0, music_ts_1.midi)(c))
+            notes.push({ start, end: end - .055, v: .81, track: 0, pitch, hand: 0 });
+        start = end;
+    }
+    return makeTake(p.title, notes, marks);
+}
+function readTake(raw) {
+    const t = JSON.parse(raw);
+    const inRange = (x, lo, hi, int = false) => Number.isFinite(x) && x >= lo && x <= hi && (!int || Number.isInteger(x));
+    const str = (x, n) => typeof x === 'string' && x.length <= n;
+    if (!t || t.version !== 2 || !str(t.title, 80) || !inRange(t.key, 0, 23, true) || !inRange(t.theme, 0, 4, true) ||
+        !inRange(t.shape, 0, 2, true) || !inRange(t.speed, .25, 2) || !inRange(t.offset, -60, 60) || !Array.isArray(t.notes) ||
+        !inRange(t.notes.length, 1, 50000) || !Array.isArray(t.marks) || t.marks.length > 5000 ||
+        !t.notes.every(n => n && inRange(n.pitch, 21, 108, true) && inRange(n.start, 0, 7200) && inRange(n.end, n.start + .001, n.start + 90) &&
+            inRange(n.v, 0, 1) && inRange(n.track, 0, 255, true) && inRange(n.hand, 0, 2, true)) ||
+        !t.marks.every(m => m && inRange(m.time, 0, 7300) && str(m.caption, 120) && str(m.symbol, 30)))
+        throw Error('Invalid visualizer project.');
+    return { ...t, notes: t.notes.sort(exports.byStart), marks: t.marks.sort((a, b) => a.time - b.time) };
+}
+function identify(pitches, key) {
+    const pcs = new Set(pitches.map(n => n % 12)), bass = Math.min(...pitches) % 12;
+    const matches = [];
+    if (pcs.size >= 3 && pcs.size <= 5)
+        for (const root of pcs)
+            for (const kind of music_ts_1.kinds) {
+                const steps = music_ts_1.QUALITIES[kind][3];
+                if (steps.length !== pcs.size || !steps.every(n => pcs.has((root + n) % 12)))
+                    continue;
+                const degree = (root - key + 24) % 12;
+                const minor = key >= 12;
+                const scale = minor ? [0, 2, 3, 5, 7, 8, 10] : [0, 2, 4, 5, 7, 9, 11];
+                const index = scale.indexOf(degree);
+                const names = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
+                const lower = ['minor', 'min7', 'half', 'dim'].includes(kind);
+                const tonal = steps.every(s => scale.includes((degree + s) % 12)) || (minor && degree === 7 && (kind === 'major' || kind === 'dom7'));
+                const position = index === -1 ? ['I', '♭II', 'II', '♭III', 'III', 'IV', '♯IV', 'V', '♭VI', 'VI', '♭VII', 'VII'][degree] : names[index];
+                const extension = kind === 'minor' ? '' : kind === 'min7' ? '7' : kind === 'dim' ? '°' : kind === 'half' ? 'ø7' : music_ts_1.QUALITIES[kind][1];
+                const roman = (lower ? position.toLowerCase() : position) + extension;
+                const role = tonal ? ['Tonic', 'Predominant', 'Tonic', 'Predominant', 'Dominant', minor ? 'Predominant' : 'Tonic', minor ? 'Subtonic' : 'Dominant'][index] : 'Chromatic';
+                const symbol = music_ts_1.ROOTS[root] + music_ts_1.QUALITIES[kind][1] + (bass === root ? '' : '/' + music_ts_1.ROOTS[bass]);
+                matches.push({ symbol, roman, role, inversion: steps.findIndex(n => (root + n) % 12 === bass), rank: Number(root === bass) * 2 + Number(tonal) });
+            }
+    return matches.sort((a, b) => b.rank - a.rank);
+}
+// Index by second so long projects cost only the visible time window per frame.
+function indexTake(t) {
+    const bins = [];
+    for (const n of t.notes) {
+        const start = Math.floor(n.start);
+        for (let i = start; i <= Math.floor(n.end); i++)
+            (bins[i] ??= []).push(n);
+    }
+    return (at, look = 0) => {
+        const first = Math.max(0, Math.floor(at)), out = [];
+        for (let i = first; i <= at + look; i++)
+            for (const n of bins[i] || []) {
+                if ((i === first || n.start >= i) && n.start <= at + look && n.end > at)
+                    out.push(n);
+            }
+        return out;
+    };
+}
+function analysis(t, at, now) {
+    const choices = identify(now.map(n => n.pitch), t.key);
+    let mark;
+    for (const item of t.marks) {
+        if (item.time > at + .001)
+            break;
+        mark = item;
+    }
+    const best = choices.find(c => c.symbol === mark?.symbol) || choices[0];
+    const consistent = !mark?.symbol || best?.symbol === mark.symbol;
+    const symbol = mark?.symbol || best?.symbol || '';
+    return { symbol, caption: mark?.caption || '', choices, best,
+        line: best && consistent ? best.roman + '  ·  ' + best.role + (best.inversion ? '  ·  ' + ['', '1st', '2nd', '3rd', '4th'][best.inversion] + ' inversion' : '') : '' };
+}
+const safeName = (s) => s.replace(/[^\p{L}\p{M}\p{N} _.-]/gu, '').slice(0, 65).trim() || 'Piano';
+exports.safeName = safeName;
+function saveFile(data, file) {
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(data);
+    link.download = file;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+}
+const velocity = (v) => (0, music_ts_1.clamp)(Math.round(v * 127), 1, 127);
+exports.velocity = velocity;
+
+})(modules["./take.ts"]={},load);
+(function(exports, require){
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.parseMidi = parseMidi;
+exports.makeMidi = makeMidi;
+const take_ts_1 = require("./take.ts");
+function parseMidi(data, title = 'Imported MIDI') {
+    const bytes = new Uint8Array(data), events = [];
+    let at = 0, limit = bytes.length;
+    function bad() { throw Error('Invalid or unsupported MIDI. Use an SMF type 0 or 1 file with beat timing.'); }
+    function read() { if (at >= limit)
+        bad(); return bytes[at++]; }
+    function word() { return read() * 256 + read(); }
+    function long() { return word() * 65536 + word(); }
+    function tag() { return String.fromCharCode(read(), read(), read(), read()); }
+    function variable() {
+        let value = 0;
+        for (let i = 0; i < 4; i++) {
+            const b = read();
+            value = value * 128 + (b & 127);
+            if (b < 128)
+                return value;
+        }
+        return bad();
+    }
+    if (bytes.length > 10000000 || tag() !== 'MThd')
+        bad();
+    const length = long(), format = word(), tracks = word(), ppq = word();
+    if (length < 6 || format > 1 || !tracks || tracks > 256 || !ppq || ppq > 32767)
+        bad();
+    at = 8 + length;
+    let total = 0, readCount = 0;
+    for (let track = 0; track < tracks; track++) {
+        limit = bytes.length;
+        if (tag() !== 'MTrk')
+            bad();
+        const count = long();
+        limit = at + count;
+        if (limit > bytes.length)
+            bad();
+        let status = 0, tick = 0;
+        while (at < limit) {
+            if (++readCount > 300000)
+                bad();
+            tick += variable();
+            const b = read();
+            if (b >= 128)
+                status = b;
+            else {
+                if (!status)
+                    bad();
+                at--;
+            }
+            if (status === 255 || status === 240 || status === 247) {
+                const meta = status === 255 ? read() : -1, len = variable();
+                if (meta === 81 && len === 3) {
+                    const tempo = read() * 65536 + word();
+                    if (!tempo)
+                        bad();
+                    events.push({ tick, track, channel: 0, op: 255, a: tempo, b: 0 });
+                }
+                else
+                    at += len;
+                status = 0;
+                if (at > limit)
+                    bad();
+                if (meta === 47) {
+                    at = limit;
+                    break;
+                }
+            }
+            else {
+                const op = status >> 4, channel = status & 15, a = read(), b = op === 12 || op === 13 ? 0 : read();
+                if (op > 14 || a > 127 || b > 127)
+                    bad();
+                if (channel !== 9 && (op === 8 || op === 9 || op === 11))
+                    events.push({ tick, track, op, channel, a, b });
+            }
+        }
+        total = Math.max(total, tick);
+    }
+    const down = new Map(), sustained = new Map();
+    const notes = [];
+    let last = 0, now = 0, tempo = 500000;
+    function finish(n) { n.end = Math.max(n.start + .02, Math.min(now, n.start + 90)); }
+    function advance(tick) {
+        now += (tick - last) * tempo / 1000000 / ppq;
+        last = tick;
+        if (now > 7200)
+            throw Error('Please choose a MIDI file under two hours.');
+    }
+    for (const e of events.sort((a, b) => a.tick - b.tick)) {
+        advance(e.tick);
+        const id = e.channel * 128 + e.a;
+        if (e.op === 255) {
+            tempo = e.a;
+            continue;
+        }
+        if (e.op === 11) {
+            if (e.a === 64 && e.b >= 64) {
+                if (!sustained.has(e.channel))
+                    sustained.set(e.channel, new Set());
+            }
+            else if ([64, 120, 121, 123].includes(e.a)) {
+                sustained.get(e.channel)?.forEach(finish);
+                sustained.delete(e.channel);
+                if (e.a === 120 || e.a === 123)
+                    for (const [k, q] of down)
+                        if ((k >> 7) === e.channel) {
+                            q.forEach(finish);
+                            down.delete(k);
+                        }
+            }
+            continue;
+        }
+        if (e.a < 21 || e.a > 108)
+            continue;
+        const queue = down.get(id) || [];
+        if (e.op === 9 && e.b) {
+            if (notes.length >= 50000 || queue.length > 64)
+                throw Error('Choose a smaller MIDI file with up to 50,000 notes.');
+            const n = { pitch: e.a, start: now, end: now, v: e.b / 127, track: e.track, hand: 0 };
+            notes.push(n);
+            queue.push(n);
+            down.set(id, queue);
+        }
+        else {
+            const n = queue.shift();
+            if (n) {
+                const pedal = sustained.get(e.channel);
+                if (pedal)
+                    pedal.add(n);
+                else
+                    finish(n);
+            }
+        }
+    }
+    advance(total);
+    down.forEach(q => q.forEach(finish));
+    sustained.forEach(q => q.forEach(finish));
+    return (0, take_ts_1.makeTake)(title, notes);
+}
+function vlq(v) {
+    const result = [v & 127];
+    while (v >>= 7)
+        result.unshift(128 | (v & 127));
+    return result;
+}
+function makeMidi(t) {
+    // A millisecond per tick at 120 BPM preserves the absolute tempo map after editing.
+    const song = [77, 84, 104, 100, 0, 0, 0, 6, 0, 1];
+    const tracks = new Map();
+    for (const n of t.notes) {
+        const events = tracks.get(n.track) || [];
+        const start = Math.round(1000 * n.start / t.speed), end = Math.max(start + 1, Math.round(1000 * n.end / t.speed));
+        events.push([start, 144, n.pitch, (0, take_ts_1.velocity)(n.v)], [end, 128, n.pitch, 0]);
+        tracks.set(n.track, events);
+    }
+    song.push(tracks.size >> 8, tracks.size & 255, 1, 244);
+    let first = true;
+    for (const events of tracks.values()) {
+        const chunk = first ? [0, 255, 81, 3, 7, 161, 32] : [];
+        first = false;
+        let last = 0;
+        for (const [time, op, a, b] of events.sort((a, b) => a[0] - b[0] || a[1] - b[1])) {
+            chunk.push(...vlq(time - last), op, a, b);
+            last = time;
+        }
+        chunk.push(0, 255, 47, 0);
+        const size = chunk.length;
+        song.push(77, 84, 114, 107, size >>> 24, size >>> 16 & 255, size >>> 8 & 255, size & 255);
+        for (const b of chunk)
+            song.push(b);
+    }
+    return new Uint8Array(song);
+}
+
+})(modules["./midi.ts"]={},load);
+(function(exports, require){
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.drawRoll = drawRoll;
+const music_ts_1 = require("./music.ts");
+const take_ts_1 = require("./take.ts");
+function drawRoll(c, f) {
+    const { width: w, height: h, film, music, now } = f;
+    const [_, sky, floor, left, right] = take_ts_1.palettes[music?.t.theme || 0];
+    const { keys, whiteCount } = (0, music_ts_1.keyLayout)(f.count, f.oct);
+    const unit = w / whiteCount, edge = film ? h - Math.min(h * .21, w * .155) : h;
+    const colorMap = new Map();
+    const grad = c.createLinearGradient(0, 0, 0, edge);
+    grad.addColorStop(0, sky);
+    grad.addColorStop(1, floor);
+    c.fillStyle = grad;
+    c.fillRect(0, 0, w, h);
+    c.save();
+    c.beginPath();
+    c.rect(0, 0, w, edge);
+    c.clip();
+    for (const key of keys)
+        if (!key.isBlack) {
+            c.fillStyle = key.n % 12 === 0 ? '#ffffff12' : '#ffffff05';
+            c.fillRect(key.slot * unit, 0, 1, edge);
+        }
+    const time = music?.at ?? now;
+    const windowSec = 3.8 * (music?.t.speed || 1);
+    const px = edge / windowSec;
+    for (let i = 0; i < 69; i++) {
+        const y = ((Math.sin(i * 109) * .5 + .5) * edge - (time % 120) * (1 + i % 6) * edge / 120 + edge * 8) % edge;
+        c.fillStyle = i % 4 ? '#ffffff35' : '#ffffff72';
+        c.fillRect((i * 1.618 % 1) * w, y, 1 + i % 2, 1 + i % 2);
+    }
+    const lanes = music?.sample(time, windowSec) || [];
+    const info = music ? (0, take_ts_1.analysis)(music.t, time, lanes.filter(e => e.start <= time)) : undefined;
+    function bar(n, y0, y1, color, on, label = '') {
+        const k = keys[n - keys[0].n];
+        if (!k || y1 < 0 || y0 > edge)
+            return;
+        const bw = unit * (k.isBlack ? .53 : .81), center = (k.slot + (k.isBlack ? .31 : .5)) * unit;
+        const x = center - bw / 2, y = Math.max(y0, -8), bh = Math.max(5, y1 - y);
+        const fill = c.createLinearGradient(x, 0, x + bw, 0);
+        fill.addColorStop(0, color + 'a8');
+        fill.addColorStop(.36, color);
+        fill.addColorStop(1, color + 'c4');
+        c.beginPath();
+        c.roundRect(x, y, bw, bh, Math.min(6, bw / 3));
+        c.fillStyle = fill;
+        c.fill();
+        c.lineWidth = 1;
+        c.strokeStyle = '#ffffff63';
+        c.stroke();
+        c.fillStyle = '#ffffff66';
+        c.fillRect(x + bw * .2, y + 2, bw * .6, 1);
+        if (label && bw >= 15 && bh > 24) {
+            c.font = 'bold ' + (0, music_ts_1.clamp)(bw * .45, 10, 16) + 'px Segoe UI, sans-serif';
+            c.textAlign = 'center';
+            c.fillStyle = '#0b101c';
+            c.fillText(label, center, y + 17, bw - 3);
+        }
+        if (!on)
+            return;
+        colorMap.set(n, color);
+        const r = Math.max(30, bw * 2.6);
+        const glow = c.createRadialGradient(center, edge, 0, center, edge, r);
+        glow.addColorStop(0, '#ffffff');
+        glow.addColorStop(.17, color + 'a0');
+        glow.addColorStop(1, color + '00');
+        c.fillStyle = glow;
+        c.fillRect(center - r, edge - r, r * 2, r);
+        for (let i = 0; i < 12; i++) {
+            const age = (time * (.7 + i % 3 * .18) + i * .366 + n) % 1;
+            c.globalAlpha = (1 - age) * .95;
+            c.fillStyle = i % 3 ? color : 'white';
+            c.beginPath();
+            c.arc(center + Math.sin(n + i * 5 + age) * r * .6 * age, edge - age * r * (.8 + i % 4 * .28), 1.8 - age, 0, Math.PI * 2);
+            c.fill();
+        }
+        c.globalAlpha = 1;
+    }
+    for (const n of lanes.slice(0, 650))
+        bar(n.pitch, edge - (n.end - time) * px, edge - Math.max(0, n.start - time) * px - 1, (n.hand === 1 || !n.hand && n.pitch < 60) ? left : right, n.start <= time, (0, music_ts_1.note)(n.pitch));
+    for (const t of f.trails)
+        bar(t.n, edge - (now - t.at) * edge / 2.4, edge - Math.max(0, now - t.off) * edge / 2.4, t.color, t.off === Infinity);
+    const fade = film && h > w ? edge * .5 : edge * .47;
+    const shade = c.createLinearGradient(0, 0, 0, fade);
+    shade.addColorStop(0, sky);
+    shade.addColorStop(.44, sky + 'ea');
+    shade.addColorStop(.72, sky + '70');
+    shade.addColorStop(1, sky + '00');
+    c.fillStyle = shade;
+    c.fillRect(0, 0, w, fade);
+    const fs = (0, music_ts_1.clamp)(Math.min(w / 16, edge * .16), 20, film ? 110 : 75);
+    function title(text, y, size, clr, serif = false) {
+        c.fillStyle = clr;
+        c.textAlign = 'center';
+        c.font = (serif ? '500 ' : '600 ') + size + 'px ' + (serif ? 'Georgia, serif' : '"Segoe UI", sans-serif');
+        c.shadowColor = sky;
+        c.shadowBlur = 9;
+        c.fillText(text, w / 2, y, w * .92);
+        c.shadowBlur = 0;
+    }
+    if (info) {
+        const portrait = h > w;
+        const top = film && portrait ? edge * .12 : fs * .25;
+        title(info.symbol || music.t.title, top + fs, fs, '#fff8ed', true);
+        title(info.line, top + fs * 1.52, fs * .34, right);
+        if (info.caption)
+            title(info.caption, top + fs * 2.23, fs * .44, '#ffffff');
+    }
+    else if (f.idle && !f.trails.length) {
+        title(f.idle, edge * .48, fs * .84, '#fff5db', true);
+        title('Play the keys below or type A  S  D  F  G  H  J  K', edge * .48 + fs * .75, (0, music_ts_1.clamp)(fs * .32, 11, 17), '#b4bed8');
+    }
+    if (!music)
+        for (const t of f.trails)
+            if (t.label && now - t.off < .45) {
+                const k = keys[t.n - keys[0].n];
+                if (k) {
+                    const x = (0, music_ts_1.clamp)((k.slot + (k.isBlack ? .31 : .5)) * unit, 50, w - 50);
+                    c.textAlign = 'center';
+                    c.font = 'bold 13px Segoe UI, sans-serif';
+                    c.shadowColor = '#090c13';
+                    c.shadowBlur = 6;
+                    c.fillStyle = 'white';
+                    c.fillText(t.label, x, (0, music_ts_1.clamp)(edge - (now - t.at) * edge / 2.4 - 10, 19, edge - 10), 96);
+                    c.shadowBlur = 0;
+                }
+            }
+    c.restore();
+    c.fillStyle = right;
+    c.fillRect(0, edge - 2, w, 2);
+    if (film)
+        for (const black of [false, true])
+            for (const k of keys)
+                if (k.isBlack === black) {
+                    const height = (h - edge) * (black ? .62 : 1), x = k.slot * unit;
+                    const ink = c.createLinearGradient(0, edge, 0, height + edge);
+                    ink.addColorStop(0, black ? '#121217' : '#a9afbf');
+                    ink.addColorStop(.22, black ? '#292b30' : '#eff1f7');
+                    ink.addColorStop(1, black ? '#080a0f' : '#ffffff');
+                    c.beginPath();
+                    c.roundRect(x, edge, unit * (black ? .62 : 1) - 1, height - 1, [0, 0, unit * .12, unit * .12]);
+                    c.fillStyle = colorMap.get(k.n) || ink;
+                    c.fill();
+                    if (!black && k.n % 12 === 0) {
+                        c.font = 'bold ' + unit * .51 + 'px Arial';
+                        c.fillStyle = '#545460';
+                        c.textAlign = 'center';
+                        c.fillText((0, music_ts_1.note)(k.n), x + unit * .5, h - unit * .4);
+                    }
+                }
+    return { colorMap, info };
+}
+
+})(modules["./roll.ts"]={},load);
+(function(exports, require){
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.Transport = exports.resolutions = void 0;
+exports.film = film;
+const audio_ts_1 = require("./audio.ts");
+const take_ts_1 = require("./take.ts");
+const roll_ts_1 = require("./roll.ts");
+exports.resolutions = [[1920, 1080], [1080, 1920], [1080, 1080]];
+function film(t) {
+    const canvas = document.createElement('canvas');
+    const [w, h] = exports.resolutions[t.shape];
+    canvas.width = w;
+    canvas.height = h;
+    const context = canvas.getContext('2d');
+    const sample = (0, take_ts_1.indexTake)(t);
+    const lo = t.notes.reduce((a, b) => Math.min(a, b.pitch), 108);
+    const hi = t.notes.reduce((a, b) => Math.max(a, b.pitch), 21);
+    const count = [25, 37, 49, 61, 88].find(size => size === 88 || (size >= (t.shape === 1 ? 25 : 49) && lo >= 24 && hi < Math.floor(lo / 12) * 12 + size));
+    const oct = Math.max(1, Math.min(Math.floor(lo / 12) - 1, 8 - (count - 1) / 12));
+    const draw = (at) => (0, roll_ts_1.drawRoll)(context, { width: w, height: h, count, oct, now: 0, trails: [], music: { t, sample, at }, film: true });
+    return { canvas, draw };
+}
+class Transport {
+    piano;
+    at = 0;
+    backing;
+    run;
+    recorder;
+    constructor(piano) { this.piano = piano; }
+    time() {
+        const r = this.run;
+        return r ? Math.max(0, r.ctx.currentTime - r.start) * r.t.speed + r.offset : this.at;
+    }
+    stop(cancel = false) {
+        const r = this.run;
+        if (this.recorder && this.recorder.state !== 'inactive') {
+            if (cancel)
+                this.recorder.ondataavailable = null;
+            this.recorder.stop();
+        }
+        this.recorder = undefined;
+        if (!r)
+            return;
+        this.at = Math.min((0, take_ts_1.duration)(r.t), this.time());
+        window.clearInterval(r.timer);
+        r.source?.stop();
+        r.bank.gain.setTargetAtTime(0, r.ctx.currentTime, .007);
+        window.setTimeout(() => r.bank.disconnect(), 75);
+        this.run = undefined;
+    }
+    start(t, offset, end, video) {
+        this.stop(true);
+        const ctx = this.piano.wake(), bank = ctx.createGain();
+        bank.connect(this.piano.main);
+        const total = (0, take_ts_1.duration)(t);
+        const videoFrame = video ? film(t) : undefined;
+        if (video && videoFrame) {
+            videoFrame.draw(0);
+            const type = ['video/mp4;codecs=avc1.42001f,mp4a.40.2', 'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/mp4', 'video/webm']
+                .find(m => typeof MediaRecorder !== 'undefined' && MediaRecorder.isTypeSupported(m));
+            if (!type || !videoFrame.canvas.captureStream)
+                throw Error('Video recording is unavailable here. Try current desktop Chrome or save a PNG.');
+            const dest = ctx.createMediaStreamDestination(), limiter = ctx.createDynamicsCompressor();
+            limiter.threshold.value = -14;
+            bank.connect(limiter).connect(dest);
+            const stream = videoFrame.canvas.captureStream(30);
+            stream.addTrack(dest.stream.getAudioTracks()[0]);
+            const rec = new MediaRecorder(stream, { mimeType: type, videoBitsPerSecond: 7000000 });
+            const chunks = [];
+            rec.ondataavailable = e => { if (e.data.size)
+                chunks.push(e.data); };
+            rec.onerror = () => { this.stop(true); video('Video encoding failed. Try a shorter take.'); end(); };
+            rec.onstop = () => {
+                stream.getTracks().forEach(track => track.stop());
+                limiter.disconnect();
+                if (!rec.ondataavailable)
+                    return;
+                if (!chunks.length) {
+                    video('No video frames recorded. Keep this tab visible.');
+                    return;
+                }
+                (0, take_ts_1.saveFile)(new Blob(chunks, { type }), (0, take_ts_1.safeName)(t.title) + (type.includes('mp4') ? '.mp4' : '.webm'));
+                video('Video exported with audio.');
+            };
+            rec.start(500);
+            this.recorder = rec;
+        }
+        const start = ctx.currentTime + .06;
+        const r = this.run = { ctx, start, offset, t, bank, timer: 0, source: undefined };
+        if (this.backing && offset - t.offset < this.backing.duration) {
+            const source = r.source = ctx.createBufferSource();
+            source.buffer = this.backing;
+            source.playbackRate.value = t.speed;
+            const mix = ctx.createGain();
+            mix.gain.value = .6;
+            source.connect(mix).connect(bank);
+            source.start(start + Math.max(0, t.offset - offset) / t.speed, Math.max(0, offset - t.offset));
+        }
+        let idx = 0;
+        const pump = () => {
+            if (this.run !== r)
+                return;
+            const now = this.time();
+            if (now >= total) {
+                this.stop();
+                end();
+                return;
+            }
+            videoFrame?.draw(now);
+            let voices = 0;
+            while (idx < t.notes.length && t.notes[idx].start < now + .115 * t.speed) {
+                const n = t.notes[idx++];
+                if (n.end <= now || ++voices > 80)
+                    continue;
+                const at = Math.max(ctx.currentTime, start + (n.start - offset) / t.speed);
+                (0, audio_ts_1.strike)(ctx, bank, n.pitch, at, n.v, this.piano.tone, Math.max(.015, start + (n.end - offset) / t.speed - at));
+            }
+        };
+        r.timer = window.setInterval(pump, video ? 1000 / 30 : 24);
+        pump();
+    }
+}
+exports.Transport = Transport;
+
+})(modules["./transport.ts"]={},load);
+(function(exports, require){
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.Stage = exports.seconds = void 0;
+exports.useStage = useStage;
+exports.Surface = Surface;
+const React = require("react");
+const music_ts_1 = require("./music.ts");
+const audio_ts_1 = require("./audio.ts");
+const Keyboard_tsx_1 = require("./Keyboard.tsx");
+const controls_tsx_1 = require("./controls.tsx");
+const roll_ts_1 = require("./roll.ts");
+const take_ts_1 = require("./take.ts");
+const transport_ts_1 = require("./transport.ts");
+const seconds = () => performance.now() / 1000;
+exports.seconds = seconds;
+class Stage {
+    piano = new audio_ts_1.Piano();
+    transport = new transport_ts_1.Transport(this.piano);
+    trails = [];
+    color = '#ffca78';
+    physical = new Set();
+    pedal = false;
+    listen = false;
+    clock;
+    capture = [];
+    recordMap = new Map();
+    midi;
+    emit = () => { };
+    update = () => { };
+    held = new Map();
+    share() {
+        const active = new Map();
+        for (const e of this.held.values())
+            active.set(e.n, e.v);
+        this.emit([...active].slice(-16));
+    }
+    light(id, n, v, color, label = '') {
+        this.dim(id);
+        this.trails.push({ id, n, color, at: (0, exports.seconds)(), off: Infinity, label });
+        this.piano.down(id, n, v);
+    }
+    dim(id) {
+        for (const t of this.trails)
+            if (t.id === id && t.off === Infinity)
+                t.off = (0, exports.seconds)();
+        this.piano.up(id);
+    }
+    press = (id, n, v = .83) => {
+        if (this.listen || this.transport.recorder || n < 21 || n > 108)
+            return;
+        if (this.held.has(id))
+            this.release(id, true);
+        if (this.held.size > 64)
+            return;
+        this.physical.add(id);
+        this.held.set(id, { n, v });
+        this.light(id, n, v, this.color);
+        if (this.clock !== undefined && this.capture.length < 50000) {
+            const start = (0, exports.seconds)() - this.clock;
+            if (start < 7200) {
+                const hit = { start, end: start + .1, v, pitch: n, hand: 0, track: 0 };
+                this.recordMap.set(id, hit);
+                this.capture.push(hit);
+            }
+        }
+        this.share();
+    };
+    release = (id, force = false) => {
+        this.physical.delete(id);
+        if ((this.pedal && !force) || !this.held.delete(id))
+            return;
+        this.dim(id);
+        const h = this.recordMap.get(id);
+        if (h && this.clock !== undefined)
+            h.end = (0, music_ts_1.clamp)((0, exports.seconds)() - this.clock, h.start + .045, h.start + 90);
+        this.recordMap.delete(id);
+        this.share();
+    };
+    sustain = (on) => {
+        this.pedal = on;
+        if (!on)
+            for (const id of this.held.keys())
+                if (!this.physical.has(id))
+                    this.release(id);
+        this.update();
+    };
+    clear = () => {
+        this.pedal = false;
+        for (const id of [...this.held.keys()])
+            this.release(id, true);
+        this.update();
+    };
+    disconnect() {
+        if (!this.midi)
+            return;
+        this.midi.onstatechange = null;
+        this.midi.inputs.forEach(input => { input.onmidimessage = null; });
+        this.midi = undefined;
+        this.clear();
+    }
+    async connect() {
+        this.piano.wake();
+        if (!navigator.requestMIDIAccess)
+            throw Error('Web MIDI requires a compatible browser such as desktop Chrome or Edge.');
+        if (this.midi) {
+            this.disconnect();
+            return;
+        }
+        const midi = await navigator.requestMIDIAccess({ sysex: false });
+        this.midi = midi;
+        const bind = () => {
+            this.clear();
+            midi.inputs.forEach(input => {
+                input.onmidimessage = e => {
+                    if (!e.data || e.data.length < 3)
+                        return;
+                    const [status, a, b] = e.data, op = status >> 4, id = 'm' + input.id + '-' + (status & 15) + '-' + a;
+                    if (op === 9 && b)
+                        this.press(id, a, b / 127);
+                    if (op === 8 || (op === 9 && !b))
+                        this.release(id);
+                    if (op === 11 && a === 64)
+                        this.sustain(b >= 64);
+                    if (op === 11 && (a === 120 || a === 123))
+                        this.clear();
+                };
+            });
+            this.update();
+        };
+        midi.onstatechange = bind;
+        bind();
+    }
+}
+exports.Stage = Stage;
+function useStage() {
+    const [s] = React.useState(() => new Stage());
+    React.useEffect(() => () => {
+        s.update = () => { };
+        s.emit = () => { };
+        s.disconnect();
+        s.transport.stop(true);
+        s.piano.releaseAll();
+        void s.piano.ctx?.close();
+    }, [s]);
+    return s;
+}
+function Surface({ s, t, idle, disabled, notify, toggle }) {
+    const canvas = React.useRef(null);
+    const keys = React.useRef(null);
+    const [held, setHeld] = React.useState([]);
+    const [labels, setLabels] = React.useState(false);
+    const [typing, setTyping] = React.useState(true);
+    const [oct, setOct] = React.useState(() => innerWidth < 560 && !t ? 4 : 3);
+    const [size, setSize] = React.useState(() => innerWidth < 560 ? (t ? 37 : 25) : innerWidth < 900 ? 49 : 88);
+    const [typeOct, setTypeOct] = React.useState(4);
+    const [gain, setGain] = React.useState(s.piano.gain);
+    const [, refresh] = React.useReducer(v => v + 1, 0);
+    const first = (0, music_ts_1.anchor)(size, oct);
+    const base = (0, music_ts_1.clamp)((typeOct + 1) * 12, Math.ceil(first / 12) * 12, Math.floor((first + size - music_ts_1.MAPPING.length) / 12) * 12);
+    const shift = (d) => setOct(o => (0, music_ts_1.clamp)(o + d, 1, 8 - (size - 1) / 12));
+    const sample = React.useMemo(() => t && (0, take_ts_1.indexTake)(t), [t]);
+    const savedPedal = React.useRef();
+    s.update = refresh;
+    React.useEffect(() => {
+        const c = canvas.current, ctx = c.getContext('2d');
+        let task = 0, last = '', previous = -1, hadTrails = false, stamp = 0;
+        function frame() {
+            const now = (0, exports.seconds)(), ratio = Math.min(devicePixelRatio, 2);
+            const width = c.clientWidth, height = c.clientHeight;
+            if (width && height) {
+                s.trails = s.trails.filter(a => now - a.off < 2.55).slice(-360);
+                if (c.width !== Math.round(width * ratio) || c.height !== Math.round(height * ratio)) {
+                    c.width = Math.round(width * ratio);
+                    c.height = Math.round(height * ratio);
+                    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+                    previous = -1;
+                }
+                const at = s.transport.time();
+                if (previous !== at || s.trails.length || hadTrails || (!t && now - stamp > .07)) {
+                    stamp = now;
+                    hadTrails = s.trails.length > 0;
+                    const { colorMap } = (0, roll_ts_1.drawRoll)(ctx, { width, height, oct, count: size, now, trails: s.trails,
+                        music: t && sample ? { t, at, sample } : undefined, idle });
+                    const next = [...colorMap].join(';');
+                    if (last !== next || previous < 0) {
+                        last = next;
+                        for (const el of keys.current.querySelectorAll('[data-note]')) {
+                            const color = colorMap.get(Number(el.dataset.note));
+                            el.style.setProperty('--ink', color || '');
+                        }
+                        setHeld([...colorMap.keys()]);
+                    }
+                    previous = at;
+                }
+            }
+            task = requestAnimationFrame(frame);
+        }
+        frame();
+        return () => cancelAnimationFrame(task);
+    }, [s, oct, size, t, idle, sample]);
+    React.useEffect(() => {
+        function down(e) {
+            if (disabled || s.listen || e.defaultPrevented || e.repeat || e.ctrlKey || e.metaKey || e.altKey || e.isComposing ||
+                e.target?.closest?.('input,select,textarea,[contenteditable],dialog'))
+                return;
+            if (e.key === 'Shift' && savedPedal.current === undefined) {
+                savedPedal.current = s.pedal;
+                s.sustain(true);
+            }
+            if (e.code === 'Space' && toggle && e.target?.tagName !== 'BUTTON') {
+                e.preventDefault();
+                toggle();
+            }
+            if (e.code === 'KeyZ' || e.code === 'KeyX') {
+                const d = e.code === 'KeyX' ? 1 : -1, next = (0, music_ts_1.clamp)(base / 12 - 1 + d, 1, 6);
+                if (next * 12 + 12 < first || next * 12 + 12 + music_ts_1.MAPPING.length > first + size)
+                    shift(d);
+                setTypeOct(next);
+                setTyping(true);
+            }
+            const i = music_ts_1.MAPPING.indexOf(e.code);
+            if (i >= 0) {
+                e.preventDefault();
+                s.press(e.code, base + i);
+            }
+        }
+        function up(e) {
+            if (e.key === 'Shift' && savedPedal.current !== undefined) {
+                s.sustain(savedPedal.current);
+                savedPedal.current = undefined;
+            }
+            if (music_ts_1.MAPPING.includes(e.code))
+                s.release(e.code);
+        }
+        const blur = () => { savedPedal.current = undefined; s.clear(); };
+        window.addEventListener('keydown', down);
+        window.addEventListener('keyup', up);
+        window.addEventListener('blur', blur);
+        return () => { window.removeEventListener('keydown', down); window.removeEventListener('keyup', up); window.removeEventListener('blur', blur); };
+    });
+    return React.createElement("section", { className: "surface", ref: keys },
+        React.createElement("div", { className: "deck" },
+            React.createElement(controls_tsx_1.Picker, { label: "Instrument", value: s.piano.tone, values: ['Studio piano', 'Felt piano', 'Bright piano'].map(x => [x, x]), change: v => { s.piano.tone = v; refresh(); } }),
+            React.createElement("button", { className: "midi", "aria-pressed": !!s.midi, disabled: disabled || s.listen, title: "Connect or disconnect a MIDI keyboard", onClick: () => void s.connect().catch(e => notify(e instanceof Error && e.message.startsWith('Web MIDI') ? e.message : 'MIDI access unavailable. Check your keyboard and browser permissions.')) },
+                React.createElement(controls_tsx_1.Icon, { id: "Piano", size: 17 }),
+                s.midi ? 'MIDI · ' + s.midi.inputs.size : 'Connect MIDI'),
+            React.createElement("span", { className: "hint" }, "Z / X \u00A0 Octave \u00A0 \u00B7 \u00A0 Shift \u00A0 Sustain"),
+            React.createElement("div", { className: "group monitor" },
+                React.createElement(controls_tsx_1.Icon, { id: gain ? 'Volume2' : 'VolumeX', size: 17 }),
+                React.createElement("input", { "aria-label": "Piano volume", type: "range", min: "0", max: "100", value: gain * 100, onChange: e => { setGain(+e.target.value / 100); s.piano.setGain(+e.target.value / 100); } }))),
+        React.createElement("div", { className: "roll" },
+            React.createElement("canvas", { ref: canvas, "aria-label": "Piano note trails" })),
+        React.createElement(Keyboard_tsx_1.Keyboard, { octave: oct, size: size, active: new Map(), held: held, press: disabled ? () => { } : s.press, release: s.release, labels: labels, typing: typing, base: base, shift: shift, resize: v => { setOct(o => v === 88 ? 3 : (0, music_ts_1.clamp)(o, 1, 8 - (v - 1) / 12)); setSize(v); }, toggleLabels: () => { setLabels(!labels); setTyping(false); }, toggleTyping: () => setTyping(!typing), sustain: s.pedal, pedal: () => s.sustain(!s.pedal) }),
+        React.createElement("span", { className: "sr-only", "aria-live": "off" }, held.map(music_ts_1.note).join(' ')));
+}
+
+})(modules["./Surface.tsx"]={},load);
+(function(exports, require){
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.Visualizer = Visualizer;
+const React = require("react");
+const controls_tsx_1 = require("./controls.tsx");
+const music_ts_1 = require("./music.ts");
+const session_ts_1 = require("./session.ts");
+const take_ts_1 = require("./take.ts");
+const midi_ts_1 = require("./midi.ts");
+const Surface_tsx_1 = require("./Surface.tsx");
+const transport_ts_1 = require("./transport.ts");
+const last = 'chord-studio.last-take.v2';
+function Editor({ t, at, close, change }) {
+    const here = Math.round(at * 100) / 100;
+    const [idx, choose] = React.useState(() => {
+        const i = t.notes.findIndex(n => n.end > at);
+        return i < 0 ? t.notes.length - 1 : i;
+    });
+    const n = t.notes[idx], info = (0, take_ts_1.analysis)(t, at, (0, take_ts_1.indexTake)(t)(at));
+    const mark = t.marks.find(m => Math.abs(m.time - here) < .025);
+    const [symbol, setSymbol] = React.useState(mark?.symbol ?? info.symbol);
+    const tracks = Array.from(new Set(t.notes.map(h => h.track)));
+    const [hand, setHand] = React.useState(-1);
+    const save = (t) => { change(t); close(); };
+    const rest = t.marks.filter(m => Math.abs(m.time - here) >= .025);
+    return React.createElement(controls_tsx_1.Dialog, { title: 'Edit at ' + here.toFixed(2) + ' s', close: close },
+        React.createElement("form", { className: "fields", onSubmit: e => {
+                e.preventDefault();
+                const data = new FormData(e.currentTarget);
+                const start = Number(data.get('start')), end = start + Number(data.get('length'));
+                const notes = t.notes.map((h, i) => {
+                    const h1 = h.track === n.track && hand !== -1 ? { ...h, hand: hand } : h;
+                    return i === idx ? { ...h1, start, end, pitch: Number(data.get('pitch')), v: Number(data.get('velocity')) / 127 } : h1;
+                }).sort(take_ts_1.byStart);
+                const caption = String(data.get('caption') || '');
+                const marks = caption || symbol.trim() || mark ? rest.concat({ time: here, symbol: symbol.trim(), caption }).sort((a, b) => a.time - b.time) : rest;
+                save({ ...t, title: String(data.get('title')).trim() || t.title, notes, marks });
+            } },
+            React.createElement("label", null,
+                "Take name",
+                React.createElement("input", { name: "title", maxLength: 80, defaultValue: t.title })),
+            React.createElement("div", { className: "row" },
+                React.createElement(controls_tsx_1.Tool, { icon: "ChevronLeft", label: "Previous note", disabled: !idx, onClick: () => { choose(idx - 1); setHand(-1); } }),
+                React.createElement("strong", null,
+                    "Note ",
+                    idx + 1,
+                    " / ",
+                    t.notes.length,
+                    " \u00A0 \u00B7 \u00A0 ",
+                    (0, music_ts_1.note)(n.pitch)),
+                React.createElement(controls_tsx_1.Tool, { icon: "ChevronRight", label: "Next note", disabled: idx === t.notes.length - 1, onClick: () => { choose(idx + 1); setHand(-1); } })),
+            React.createElement("div", { className: "pairs", key: idx },
+                React.createElement("label", null,
+                    "Pitch",
+                    React.createElement("select", { name: "pitch", defaultValue: n.pitch }, Array.from({ length: 88 }, (_, i) => React.createElement("option", { key: i, value: i + 21 }, (0, music_ts_1.note)(i + 21))))),
+                React.createElement("label", null,
+                    "Velocity",
+                    React.createElement("input", { name: "velocity", type: "number", min: 1, max: 127, required: true, defaultValue: Math.max(1, Math.round(n.v * 127)) })),
+                React.createElement("label", null,
+                    "Start (s)",
+                    React.createElement("input", { name: "start", type: "number", step: "any", min: 0, max: 7200, required: true, defaultValue: n.start })),
+                React.createElement("label", null,
+                    "Length (s)",
+                    React.createElement("input", { name: "length", type: "number", step: "any", min: .001, max: 90, required: true, defaultValue: n.end - n.start }))),
+            React.createElement("label", null,
+                "Track ",
+                tracks.indexOf(n.track) + 1,
+                " of ",
+                tracks.length,
+                " \u00B7 Hand color",
+                React.createElement("select", { value: hand, onChange: e => setHand(+e.target.value) },
+                    React.createElement("option", { value: -1 }, "Keep current colors"),
+                    React.createElement("option", { value: 0 }, "Split at middle C"),
+                    React.createElement("option", { value: 1 }, "Left hand"),
+                    React.createElement("option", { value: 2 }, "Right hand"))),
+            React.createElement("label", null,
+                "Chord label at playhead",
+                React.createElement("input", { "aria-label": "Chord label", maxLength: 30, value: symbol, onChange: e => setSymbol(e.target.value), placeholder: "Auto" })),
+            !!info.choices.length && React.createElement("div", { className: "group readings" },
+                info.choices.length === 1 ? 'Exact match' : 'Ambiguous',
+                info.choices.map(c => React.createElement("button", { type: "button", key: c.symbol, onClick: () => setSymbol(c.symbol) },
+                    c.symbol,
+                    " ",
+                    c.roman))),
+            React.createElement("label", null,
+                "Caption at playhead",
+                React.createElement("input", { "aria-label": "Caption", name: "caption", defaultValue: mark?.caption, maxLength: 120, placeholder: "Add a teaching note" })),
+            React.createElement("div", { className: "row" },
+                React.createElement("button", { type: "button", disabled: t.notes.length === 1, onClick: () => save({ ...t, notes: t.notes.filter(h => h !== n) }) }, "Delete note"),
+                mark && React.createElement("button", { type: "button", onClick: () => save({ ...t, marks: rest }) }, "Clear label"),
+                React.createElement("button", { className: "primary" }, "Apply edits"))));
+}
+function Export({ t, at, change, close, video }) {
+    const ref = React.useRef(null);
+    const shot = React.useMemo(() => (0, transport_ts_1.film)(t), [t]);
+    React.useEffect(() => { shot.draw(at); ref.current.replaceChildren(shot.canvas); }, [shot, at]);
+    const base = (0, take_ts_1.safeName)(t.title);
+    return React.createElement(controls_tsx_1.Dialog, { title: "Export performance", close: close },
+        React.createElement("div", { className: "fields" },
+            React.createElement("div", { className: "group layouts" }, take_ts_1.shapes.map((x, i) => React.createElement("button", { key: x, "aria-pressed": i === t.shape, onClick: () => change({ ...t, shape: i }) }, x))),
+            React.createElement("div", { className: "film", ref: ref }),
+            React.createElement("p", null, "Video plays through once at the selected speed. Keep this tab visible. Audio files stay on this device and need to be reattached when reopening the project."),
+            React.createElement("div", { className: "pairs" },
+                React.createElement("button", { onClick: () => (0, take_ts_1.saveFile)(new Blob([JSON.stringify(t)], { type: 'application/json' }), base + '.take.json') }, "Project file"),
+                React.createElement("button", { onClick: () => (0, take_ts_1.saveFile)(new Blob([(0, midi_ts_1.makeMidi)(t)], { type: 'audio/midi' }), base + '.mid') }, "Save MIDI"),
+                React.createElement("button", { onClick: () => shot.canvas.toBlob(b => b && (0, take_ts_1.saveFile)(b, base + '.png')) }, "Save PNG"),
+                React.createElement("button", { className: "primary", onClick: video }, "Export video"))));
+}
+function Visualizer({ project, back, openRooms }) {
+    const s = (0, Surface_tsx_1.useStage)(), tr = s.transport;
+    const [t, set] = React.useState(() => (0, take_ts_1.fromStudio)(project));
+    const [hasLast, lastAvailable] = React.useState(() => { try {
+        return !!localStorage.getItem(last);
+    }
+    catch {
+        return false;
+    } });
+    const [undo, setUndo] = React.useState();
+    const [at, display] = React.useState(0);
+    const [running, run] = React.useState(false);
+    const [recording, record] = React.useState(false);
+    const [exporting, render] = React.useState(false);
+    const [backing, fileName] = React.useState('');
+    const [popup, show] = React.useState('');
+    const [msg, setMsg] = React.useState('');
+    const [loop, repeat] = React.useState(false);
+    const file = React.useRef(null);
+    const timer = React.useRef();
+    const notify = (m) => { window.clearTimeout(timer.current); setMsg(m); timer.current = window.setTimeout(() => setMsg(''), 5000); };
+    const total = React.useMemo(() => (0, take_ts_1.duration)(t), [t]);
+    const sample = React.useMemo(() => (0, take_ts_1.indexTake)(t), [t]);
+    const pos = Math.min(total, at);
+    const summary = (0, take_ts_1.analysis)(t, pos, sample(pos));
+    const busy = recording || exporting;
+    function seek(to) {
+        tr.at = to;
+        display(to);
+    }
+    function stop(rewind = false) {
+        tr.stop(true);
+        run(false);
+        render(false);
+        seek(rewind ? 0 : tr.at);
+    }
+    function update(next, reset = false) {
+        stop();
+        setUndo(t);
+        set(next);
+        seek(reset ? 0 : Math.min(tr.at, (0, take_ts_1.duration)(next)));
+        if (reset) {
+            tr.backing = undefined;
+            fileName('');
+        }
+        try {
+            localStorage.setItem(last, JSON.stringify(next));
+            lastAvailable(true);
+        }
+        catch {
+            notify('Storage is full. Use Export to save a project file.');
+        }
+    }
+    function play(video = false, from) {
+        if (running && from === undefined) {
+            stop();
+            return;
+        }
+        s.clear();
+        try {
+            tr.start(t, video || tr.at >= total - .01 ? 0 : from ?? tr.at, () => {
+                seek(0);
+                run(false);
+                render(false);
+                if (!video && loop)
+                    play(false, 0);
+            }, video ? notify : undefined);
+            run(true);
+            render(video);
+        }
+        catch (e) {
+            stop();
+            notify(e instanceof Error ? e.message : 'Playback unavailable.');
+        }
+    }
+    function capture() {
+        if (!recording) {
+            stop(true);
+            s.clear();
+            s.capture = [];
+            s.clock = (0, Surface_tsx_1.seconds)();
+            record(true);
+        }
+        else {
+            s.clear();
+            s.clock = undefined;
+            record(false);
+            seek(0);
+            if (!s.capture.length) {
+                notify('No notes recorded. Your previous take is unchanged.');
+                return;
+            }
+            const gap = s.capture[0].start;
+            update((0, take_ts_1.makeTake)('Piano take', s.capture.map(n => ({ ...n, start: n.start - gap, end: n.end - gap }))), true);
+            notify('Recorded ' + s.capture.length + ' notes. Use Export to save your take.');
+        }
+    }
+    React.useEffect(() => {
+        if (!running && !recording)
+            return;
+        const tick = window.setInterval(() => display(s.clock === undefined ? tr.time() : (0, Surface_tsx_1.seconds)() - s.clock), 65);
+        const hidden = () => { if (document.hidden && tr.recorder) {
+            stop();
+            notify('Video cancelled because this tab was hidden.');
+        } };
+        document.addEventListener('visibilitychange', hidden);
+        return () => { clearInterval(tick); document.removeEventListener('visibilitychange', hidden); };
+    }, [running, recording]);
+    async function loadFile(f) {
+        try {
+            if (f.size > 10000000)
+                throw Error('Choose a MIDI or project file smaller than 10 MB.');
+            const next = /\.json$/i.test(f.name) ? (0, take_ts_1.readTake)(await f.text()) : (0, midi_ts_1.parseMidi)(await f.arrayBuffer(), f.name.replace(/\.midi?$/i, ''));
+            update(next, true);
+            notify('Opened ' + next.notes.length + ' notes.');
+        }
+        catch (e) {
+            notify(e instanceof Error ? e.message : 'Could not open this file.');
+        }
+    }
+    return React.createElement("div", { className: "performance" },
+        React.createElement("div", { className: "perfHead" },
+            React.createElement("button", { "aria-label": "Back to studio", disabled: busy, onClick: back },
+                React.createElement(controls_tsx_1.Icon, { id: "ChevronLeft" }),
+                React.createElement(controls_tsx_1.Brand, null)),
+            React.createElement("span", { className: "sectionLabel" }, "Visualizer"),
+            React.createElement("div", { className: "group right" },
+                React.createElement("button", { className: "soft", disabled: busy, onClick: () => file.current?.click() },
+                    React.createElement(controls_tsx_1.Icon, { id: "FolderOpen" }),
+                    "Open MIDI",
+                    React.createElement("span", null, " / project")),
+                React.createElement("input", { hidden: true, type: "file", "aria-label": "Import MIDI or take", ref: file, accept: ".mid,.midi,.json", onChange: e => { const f = e.target.files?.[0]; if (f)
+                        void loadFile(f); e.target.value = ''; } }),
+                React.createElement("button", { className: "soft", disabled: busy, onClick: () => { stop(); show('export'); } },
+                    React.createElement(controls_tsx_1.Icon, { id: "Download" }),
+                    "Export"),
+                openRooms && React.createElement("button", { className: "joinButton", disabled: busy, onClick: openRooms },
+                    React.createElement(controls_tsx_1.Icon, { id: "Headphones" }),
+                    "Play together"))),
+        React.createElement("div", { className: "workspace" },
+            React.createElement("div", { className: "toolstrip" },
+                React.createElement("div", { className: "takeTitle" },
+                    React.createElement("strong", { title: t.title }, t.title),
+                    React.createElement("small", null,
+                        t.notes.length,
+                        " notes \u00A0 \u00B7 \u00A0 ",
+                        summary.line || 'Piano roll')),
+                React.createElement("fieldset", { className: "group", disabled: busy },
+                    React.createElement(controls_tsx_1.Picker, { label: "Key", value: t.key, values: Array.from({ length: 24 }, (_, i) => [i, music_ts_1.ROOTS[i % 12] + (i < 12 ? ' major' : ' minor')]), change: v => update({ ...t, key: +v }) }),
+                    React.createElement(controls_tsx_1.Picker, { label: "Visual theme", value: t.theme, values: take_ts_1.palettes.map(([x], i) => [i, x]), change: v => update({ ...t, theme: +v }) }),
+                    React.createElement("button", { className: "soft", onClick: () => { stop(); show('edit'); } },
+                        React.createElement(controls_tsx_1.Icon, { id: "PenLine", size: 16 }),
+                        "Edit notes"),
+                    React.createElement("button", { className: "soft", onClick: () => { stop(); show('audio'); } },
+                        React.createElement(controls_tsx_1.Icon, { id: "AudioWaveform", size: 16 }),
+                        "Audio"),
+                    React.createElement(controls_tsx_1.Tool, { icon: "Undo2", label: "Undo take edit", disabled: !undo, onClick: () => undo && update(undo) }),
+                    hasLast && React.createElement("button", { className: "recall", onClick: () => { try {
+                            update((0, take_ts_1.readTake)(localStorage.getItem(last) || ''), true);
+                        }
+                        catch {
+                            notify('Open a saved take file to recover your edit.');
+                        } } }, "Last take"))),
+            React.createElement(Surface_tsx_1.Surface, { s: s, t: recording ? undefined : t, disabled: exporting || !!popup, notify: notify, toggle: () => { if (!busy)
+                    play(); } }),
+            React.createElement("div", { className: "transport2" },
+                React.createElement("div", { className: "group" },
+                    React.createElement("button", { className: 'record' + (recording ? ' hot' : ''), disabled: exporting, onClick: capture },
+                        React.createElement("i", null),
+                        recording ? 'Finish take' : 'Record'),
+                    React.createElement(controls_tsx_1.Tool, { icon: running ? 'Pause' : 'Play', label: running ? 'Pause take' : 'Play take', disabled: busy, className: "play", filled: true, onClick: () => play() }),
+                    React.createElement(controls_tsx_1.Tool, { icon: "Square", label: "Rewind take", disabled: busy, filled: true, onClick: () => stop(true) }),
+                    React.createElement(controls_tsx_1.Tool, { icon: "Repeat", label: "Loop take", disabled: busy || running, "aria-pressed": loop, onClick: () => repeat(!loop) })),
+                React.createElement("div", { className: "timeBar" },
+                    React.createElement("span", null, (0, session_ts_1.timestamp)(at)),
+                    React.createElement("input", { type: "range", "aria-label": "Seek performance", disabled: busy, value: pos, min: 0, max: total, step: ".01", style: { '--level': pos / total * 100 + '%' }, onChange: e => { stop(); seek(+e.target.value); } }),
+                    React.createElement("span", null, (0, session_ts_1.timestamp)(total))),
+                exporting ? React.createElement("button", { className: "record hot", onClick: () => { stop(); notify('Video export cancelled.'); } }, "Cancel export") :
+                    React.createElement("fieldset", { disabled: busy },
+                        React.createElement(controls_tsx_1.Picker, { label: "Playback speed", value: t.speed, values: [.25, .5, .75, 1, 1.25, 1.5, 2].map(x => [x, x + '×']), change: v => update({ ...t, speed: +v }) })))),
+        popup === 'edit' && React.createElement(Editor, { t: t, at: pos, close: () => show(''), change: update }),
+        popup === 'export' && React.createElement(Export, { t: t, at: pos, close: () => show(''), change: update, video: () => { show(''); play(true); } }),
+        popup === 'audio' && React.createElement(controls_tsx_1.Dialog, { title: "Backing audio", close: () => show('') },
+            React.createElement("div", { className: "fields" },
+                React.createElement("p", null, backing || 'Choose a local backing track. Adjust its start to match your piano notes.'),
+                React.createElement("input", { type: "file", "aria-label": "Load backing audio", accept: "audio/*", onChange: async (e) => {
+                        const f = e.target.files?.[0];
+                        if (!f)
+                            return;
+                        try {
+                            if (f.size > 50000000)
+                                throw Error();
+                            tr.backing = await s.piano.wake().decodeAudioData(await f.arrayBuffer());
+                            fileName(f.name);
+                        }
+                        catch {
+                            show('');
+                            notify('Choose a supported audio file under 50 MB.');
+                        }
+                    } }),
+                React.createElement("label", null,
+                    "Start offset in seconds",
+                    React.createElement("input", { type: "number", min: "-60", max: "60", step: ".01", defaultValue: t.offset, onChange: e => update({ ...t, offset: (0, music_ts_1.clamp)(+e.target.value, -60, 60) }) })),
+                React.createElement("div", { className: "row" },
+                    React.createElement("button", { onClick: () => { tr.backing = undefined; fileName(''); } }, "Remove audio"),
+                    React.createElement("button", { className: "primary", onClick: () => show('') }, "Done")))),
+        msg && React.createElement("div", { role: "status", className: "toast visible" }, msg));
+}
+
+})(modules["./Visualizer.tsx"]={},load);
+(function(exports, require){
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.Relay = exports.hex = exports.topic = exports.discovery = void 0;
+exports.splitPackets = splitPackets;
+// The website is static. Room presence and note state use ephemeral MQTT 3.1.1
+// messages. Clean sessions and QoS 0 avoid replaying old notes on reconnect.
+const utf8 = new TextEncoder(), decoder = new TextDecoder();
+const relays = ['wss://broker.emqx.io:8084/mqtt', 'wss://test.mosquitto.org:8081/mqtt'];
+exports.discovery = 'piano/immasmile/chordstudio/v3/lobby';
+const topic = (id) => 'piano/immasmile/chordstudio/v3/room/' + id;
+exports.topic = topic;
+const hex = (n) => Array.from(crypto.getRandomValues(new Uint8Array(n)), x => x.toString(16).padStart(2, '0')).join('');
+exports.hex = hex;
+const string = (value) => {
+    const bytes = utf8.encode(value);
+    return [bytes.length >> 8, bytes.length & 255, ...bytes];
+};
+function packet(kind, body) {
+    let length = body.length;
+    const start = [kind];
+    do {
+        const n = length % 128;
+        length = Math.floor(length / 128);
+        start.push(n + (length ? 128 : 0));
+    } while (length);
+    return new Uint8Array([...start, ...body]);
+}
+function splitPackets(bytes, read) {
+    let off = 0;
+    while (off < bytes.length) {
+        const start = off, kind = bytes[off++];
+        let size = 0, factor = 1;
+        for (;;) {
+            if (off === bytes.length)
+                return bytes.slice(start);
+            const digit = bytes[off++];
+            size += (digit & 127) * factor;
+            if (size > 65536 || factor > 2097152)
+                throw Error('Oversized frame');
+            if (digit < 128)
+                break;
+            factor *= 128;
+        }
+        if (off + size > bytes.length)
+            return bytes.slice(start);
+        read(kind, bytes.subarray(off, off + size));
+        off += size;
+    }
+    return new Uint8Array(0);
+}
+class Relay {
+    links = new Set();
+    active = new Map();
+    timers = new Set();
+    alive = true;
+    failures = 0;
+    channels;
+    change;
+    read;
+    constructor(channels, read, change) {
+        this.channels = channels;
+        this.change = change;
+        this.read = read;
+        relays.forEach(url => this.open(url, 0));
+    }
+    state() {
+        if (!this.alive)
+            return;
+        const times = [...this.active.values()].filter(v => v >= 0);
+        this.change({ count: this.active.size, ms: times.length ? Math.min(...times) : -1, retry: this.failures >= relays.length });
+    }
+    open(url, attempt) {
+        if (!this.alive)
+            return;
+        const ws = new WebSocket(url, 'mqtt');
+        this.links.add(ws);
+        ws.binaryType = 'arraybuffer';
+        let buffer = new Uint8Array(0), ping = 0;
+        const send = (kind, data) => { if (ws.readyState === 1)
+            ws.send(packet(kind, data)); };
+        const deadline = window.setTimeout(() => ws.close(), 9000);
+        const check = () => {
+            if (ping) {
+                ws.close();
+                return;
+            }
+            ping = performance.now();
+            send(192, []);
+        };
+        let ticker = 0;
+        ws.onopen = () => send(16, [...string('MQTT'), 4, 2, 0, 35, ...string('cs' + (0, exports.hex)(10))]);
+        const consume = (kind, p) => {
+            if (kind === 32) {
+                if (p.length !== 2 || p[1]) {
+                    ws.close();
+                    return;
+                }
+                send(130, [0, 1, ...this.channels.flatMap(c => [...string(c), 0])]);
+            }
+            else if (kind === 144) {
+                if (p.length !== 2 + this.channels.length || p[0] !== 0 || p[1] !== 1 || p.slice(2).some(code => code > 2)) {
+                    ws.close();
+                    return;
+                }
+                if (this.active.has(ws))
+                    return;
+                clearTimeout(deadline);
+                attempt = 0;
+                this.active.set(ws, -1);
+                this.state();
+                check();
+                ticker = window.setInterval(check, 12500);
+            }
+            else if (kind === 208 && ping && this.active.has(ws)) {
+                this.active.set(ws, Math.round(performance.now() - ping));
+                ping = 0;
+                this.state();
+            }
+            else if (kind === 48 && p.length > 2 && p.length <= 4096 && this.active.has(ws)) {
+                const n = p[0] * 256 + p[1];
+                const name = decoder.decode(p.subarray(2, 2 + n));
+                if (this.channels.includes(name))
+                    this.read(name, decoder.decode(p.subarray(2 + n)));
+            }
+        };
+        ws.onmessage = e => {
+            if (!(e.data instanceof ArrayBuffer) || e.data.byteLength > 262144) {
+                ws.close();
+                return;
+            }
+            const data = new Uint8Array(e.data);
+            try {
+                buffer = splitPackets(buffer.length ? new Uint8Array([...buffer, ...data]) : data, consume);
+            }
+            catch {
+                ws.close();
+            }
+        };
+        ws.onclose = () => {
+            this.links.delete(ws);
+            clearTimeout(deadline);
+            clearInterval(ticker);
+            this.active.delete(ws);
+            if (!this.alive)
+                return;
+            this.failures++;
+            this.state();
+            const timer = window.setTimeout(() => {
+                this.timers.delete(timer);
+                this.open(url, attempt + 1);
+            }, Math.min(45000, 1500 * 2 ** Math.min(attempt, 5)) + Math.random() * 750);
+            this.timers.add(timer);
+        };
+    }
+    send(name, text) {
+        if (text.length > 3000)
+            return;
+        const p = packet(48, [...string(name), ...utf8.encode(text)]);
+        for (const ws of this.active.keys())
+            if (ws.readyState === 1 && ws.bufferedAmount < 32768)
+                ws.send(p);
+    }
+    close() {
+        this.alive = false;
+        for (const t of this.timers)
+            clearTimeout(t);
+        for (const ws of this.links) {
+            if (ws.readyState === 1)
+                ws.send(packet(224, []));
+            ws.close();
+        }
+        this.links.clear();
+        this.active.clear();
+    }
+}
+exports.Relay = Relay;
+
+})(modules["./relay.ts"]={},load);
+(function(exports, require){
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.Ensemble = exports.offline = exports.hash = exports.createRoom = exports.guest = exports.alias = exports.colors = void 0;
+exports.parseRoom = parseRoom;
+const relay_ts_1 = require("./relay.ts");
+const music_ts_1 = require("./music.ts");
+exports.colors = ['#ffc374', '#77e4d5', '#bda2ff', '#79befc', '#ff91ac', '#b9e58b', '#fb9678', '#e8a0ff'];
+const alias = (value, max = 20) => typeof value === 'string' ? value.replace(/[^\p{L}\p{M}\p{N} ._'-]/gu, '').trim().slice(0, max) : '';
+exports.alias = alias;
+const guest = () => ['Amber', 'Cloud', 'Iris', 'Cedar', 'Lime', 'Echo', 'River', 'Blue'][crypto.getRandomValues(new Uint8Array(1))[0] % 8] + ' ' + (0, relay_ts_1.hex)(2).slice(0, 3).toUpperCase();
+exports.guest = guest;
+const createRoom = (title, listed, host) => ({
+    id: (0, relay_ts_1.hex)(10), key: (0, relay_ts_1.hex)(16), title: (0, exports.alias)(title, 32) || 'Open piano', listed, host
+});
+exports.createRoom = createRoom;
+const hash = (r) => '#room=' + [r.id, r.key, r.host, r.listed ? 'p' : 'u', encodeURIComponent(r.title).replaceAll('.', '%2E')].join('.');
+exports.hash = hash;
+function parseRoom(link) {
+    try {
+        const code = link.trim().split('#room=')[1];
+        if (!code || code.length > 520)
+            return;
+        const [id, key, host, access, title] = code.split('.');
+        if (!/^[0-9a-f]{20}$/.test(id) || !/^[0-9a-f]{32}$/.test(key) || !/^[0-9a-f]{16}$/.test(host) ||
+            !['p', 'u'].includes(access) || !title)
+            return;
+        return { id, key, host, listed: access === 'p', title: (0, exports.alias)(decodeURIComponent(title), 32) || 'Piano room' };
+    }
+    catch {
+        return;
+    }
+}
+const encoder = new TextEncoder(), decoder = new TextDecoder();
+const toKey = (r) => crypto.subtle.importKey('raw', new Uint8Array(r.key.match(/../g).map(pair => parseInt(pair, 16))), 'AES-GCM', false, ['encrypt', 'decrypt']);
+exports.offline = { count: 0, ms: -1, retry: false };
+class Ensemble {
+    conn = exports.offline;
+    people = new Map();
+    muted = new Set();
+    removed = new Set();
+    notes = [];
+    seq = 0;
+    latest = new Map();
+    id;
+    name;
+    room;
+    color;
+    stage;
+    key;
+    relay;
+    ticker;
+    counter = 0;
+    active = true;
+    update;
+    exit;
+    lastPublic = 0;
+    pendingAd = 0;
+    lastResponse = 0;
+    incoming = 0;
+    lastTick = 0;
+    seal = Promise.resolve();
+    inbox = Promise.resolve();
+    constructor(room, id, name, color, s, update, exit) {
+        this.id = id;
+        this.name = name;
+        this.color = color;
+        this.stage = s;
+        this.room = room;
+        this.update = update;
+        this.exit = exit;
+        this.key = toKey(room);
+        s.color = exports.colors[color];
+        s.emit = keys => { this.notes = keys; this.broadcast('keys'); };
+        this.relay = new relay_ts_1.Relay(room.listed ? [(0, relay_ts_1.topic)(room.id), relay_ts_1.discovery] : [(0, relay_ts_1.topic)(room.id)], (channel, text) => {
+            if (!this.active)
+                return;
+            if (channel === relay_ts_1.discovery) {
+                if (text === '?' && !this.pendingAd) {
+                    const delay = Math.max(0, 400 - (Date.now() - this.lastPublic));
+                    this.pendingAd = window.setTimeout(() => { this.pendingAd = 0; this.advertise(); }, delay);
+                }
+                return;
+            }
+            if (Date.now() - this.lastTick > 1000) {
+                this.incoming = 0;
+                this.lastTick = Date.now();
+            }
+            if (++this.incoming <= 480 && text.length < 1800)
+                this.inbox = this.inbox.then(() => this.receive(text));
+        }, conn => {
+            const added = conn.count > this.conn.count;
+            this.conn = conn;
+            if (!conn.count)
+                this.reset();
+            if (added) {
+                this.broadcast('hi');
+                this.advertise();
+            }
+            update();
+        });
+        this.ticker = window.setInterval(() => {
+            this.counter++;
+            for (const p of this.people.values()) {
+                const age = Date.now() - p.seen;
+                if (age > 5500 && p.keys.size)
+                    this.release(p);
+                if (age > 14000)
+                    this.drop(p.id);
+            }
+            if (this.counter % 3 === 0 || this.notes.length > 0)
+                this.broadcast('pulse');
+            if (this.counter % 8 === 0)
+                this.advertise();
+        }, 1000);
+        window.addEventListener('pagehide', this.hide);
+        window.addEventListener('pageshow', this.show);
+    }
+    hide = () => { this.stage.clear(); this.broadcast('bye'); };
+    show = () => { this.broadcast('hi'); };
+    advertise(gone = false) {
+        if (!this.room.listed || !this.conn.count)
+            return;
+        this.lastPublic = Date.now();
+        this.relay.send(relay_ts_1.discovery, JSON.stringify({ room: (0, exports.hash)(this.room), count: gone ? 0 : this.people.size + 1 }));
+    }
+    broadcast(op, target) {
+        if (!this.active || !this.conn.count)
+            return;
+        const plain = encoder.encode(JSON.stringify({ op, id: this.id, seq: ++this.seq, name: this.name, color: this.color,
+            keys: this.notes, listening: this.stage.listen, target }));
+        // Serialize asynchronous encryption to keep rapid note-on/off snapshots in order.
+        this.seal = this.seal.then(async () => {
+            const iv = crypto.getRandomValues(new Uint8Array(12));
+            const ciphertext = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, await this.key, plain);
+            this.relay.send((0, relay_ts_1.topic)(this.room.id), btoa(String.fromCharCode(...iv, ...new Uint8Array(ciphertext))));
+        }).catch(() => { });
+    }
+    async receive(packet) {
+        try {
+            const data = Uint8Array.from(atob(packet), x => x.charCodeAt(0));
+            if (data.length < 28)
+                return;
+            const open = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: data.slice(0, 12) }, await this.key, data.slice(12));
+            const msg = JSON.parse(decoder.decode(open));
+            if (!this.active || !this.conn.count || !msg || typeof msg.id !== 'string' || !/^[a-f0-9]{16}$/.test(msg.id) || msg.id === this.id ||
+                this.removed.has(msg.id) || !Number.isSafeInteger(msg.seq) || msg.seq < 1 || !Number.isInteger(msg.color) || !exports.colors[msg.color] ||
+                !['hi', 'pulse', 'keys', 'bye', 'remove'].includes(msg.op) || !Array.isArray(msg.keys) || msg.keys.length > 16 ||
+                !msg.keys.every(k => Array.isArray(k) && k.length === 2 && Number.isInteger(k[0]) && k[0] >= 21 && k[0] <= 108 && Number.isFinite(k[1]) && k[1] > 0 && k[1] <= 1))
+                return;
+            let p = this.people.get(msg.id);
+            if (msg.seq <= (this.latest.get(msg.id) || 0))
+                return;
+            if (this.latest.size > 256)
+                this.latest.clear();
+            this.latest.set(msg.id, msg.seq);
+            if (msg.op === 'bye') {
+                this.drop(msg.id);
+                return;
+            }
+            if (msg.op === 'remove' && msg.id === this.room.host && typeof msg.target === 'string') {
+                if (msg.target === this.id) {
+                    this.exit();
+                    return;
+                }
+                this.removed.add(msg.target);
+                this.drop(msg.target);
+            }
+            const isNew = !p;
+            if (!p) {
+                if (this.people.size >= 31)
+                    return;
+                p = { id: msg.id, name: (0, exports.alias)(msg.name) || 'Guest', color: exports.colors[msg.color], seq: 0, keys: new Map(), seen: 0, hits: 0, last: '',
+                    muted: this.muted.has(msg.id), listening: false };
+                this.people.set(msg.id, p);
+            }
+            p.seen = Date.now();
+            p.seq = msg.seq;
+            p.listening = !!msg.listening;
+            const incoming = new Map(msg.listening ? [] : msg.keys);
+            for (const n of p.keys.keys())
+                if (!incoming.has(n))
+                    this.stage.dim(p.id + ':' + n);
+            for (const [n, v] of incoming)
+                if (!p.keys.has(n)) {
+                    p.hits++;
+                    p.last = (0, music_ts_1.note)(n);
+                    if (!p.muted && this.stage.piano.held.size < 96)
+                        this.stage.light(p.id + ':' + n, n, v * .86, p.color, p.name);
+                }
+            p.keys = incoming;
+            if (isNew || msg.op === 'hi') {
+                if (Date.now() - this.lastResponse > 180) {
+                    this.lastResponse = Date.now();
+                    this.broadcast('pulse');
+                }
+                if (this.id === this.room.host)
+                    this.advertise();
+            }
+            this.update();
+        }
+        catch { /* Reject untrusted, malformed and unrelated room traffic. */ }
+    }
+    release(p) {
+        for (const n of p.keys.keys())
+            this.stage.dim(p.id + ':' + n);
+        p.keys.clear();
+    }
+    drop(id) {
+        const p = this.people.get(id);
+        if (!p)
+            return;
+        this.release(p);
+        this.people.delete(id);
+        this.update();
+        if (this.id === this.room.host)
+            this.advertise();
+    }
+    reset() {
+        for (const p of this.people.values())
+            this.release(p);
+        this.people.clear();
+    }
+    mute(id) {
+        const p = this.people.get(id);
+        if (!p)
+            return;
+        p.muted = !p.muted;
+        if (p.muted) {
+            this.muted.add(id);
+            for (const n of p.keys.keys())
+                this.stage.dim(p.id + ':' + n);
+        }
+        else
+            this.muted.delete(id);
+        this.update();
+    }
+    kick(id) {
+        if (this.room.host !== this.id)
+            return;
+        this.removed.add(id);
+        this.broadcast('remove', id);
+        this.drop(id);
+    }
+    listen(on) {
+        this.stage.clear();
+        this.stage.listen = on;
+        this.broadcast('pulse');
+        this.update();
+    }
+    leave() {
+        this.stage.emit = () => { };
+        this.broadcast('bye');
+        if (!this.people.size)
+            this.advertise(true);
+        window.clearInterval(this.ticker);
+        window.clearTimeout(this.pendingAd);
+        window.removeEventListener('pagehide', this.hide);
+        window.removeEventListener('pageshow', this.show);
+        this.active = false;
+        this.reset();
+        void this.seal.then(() => this.relay.close());
+    }
+}
+exports.Ensemble = Ensemble;
+
+})(modules["./rooms.ts"]={},load);
+(function(exports, require){
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.Together = Together;
+const React = require("react");
+const controls_tsx_1 = require("./controls.tsx");
+const Surface_tsx_1 = require("./Surface.tsx");
+const relay_ts_1 = require("./relay.ts");
+const rooms_ts_1 = require("./rooms.ts");
+const commons = { title: 'Open piano', id: '09f4bc4ad158275ce234', key: '6526e25624db0ebf9b6b7795a8c8a970', host: '0000000000000000', listed: true };
+function Status({ value }) {
+    return React.createElement("span", { role: "status", className: 'net' + (value.count ? ' online' : '') },
+        React.createElement("i", null),
+        value.count ? 'Online' + (value.ms >= 0 ? ' · ' + value.ms + ' ms' : '') : value.retry ? 'Reconnecting…' : 'Connecting…');
+}
+function useLobby() {
+    const [net, status] = React.useState(rooms_ts_1.offline);
+    const [list, setList] = React.useState([]);
+    React.useEffect(() => {
+        const entries = new Map();
+        const refresh = () => setList([...entries.values()]);
+        let count = 0;
+        const relay = new relay_ts_1.Relay([relay_ts_1.discovery], (_, msg) => {
+            if (msg === '?' || msg.length > 900)
+                return;
+            try {
+                const ad = JSON.parse(msg);
+                const room = typeof ad.room === 'string' ? (0, rooms_ts_1.parseRoom)(ad.room) : undefined;
+                if (!room?.listed || !Number.isInteger(ad.count) || ad.count < 0 || ad.count > 32)
+                    return;
+                if (!ad.count)
+                    entries.delete(room.id);
+                else if (entries.size < 100 || entries.has(room.id))
+                    entries.set(room.id, { room, count: ad.count, seen: Date.now() });
+                refresh();
+            }
+            catch { /* Ignore malformed announcements. */ }
+        }, conn => {
+            status(conn);
+            if (conn.count > count)
+                relay.send(relay_ts_1.discovery, '?');
+            if (!conn.count) {
+                entries.clear();
+                refresh();
+            }
+            count = conn.count;
+        });
+        const timer = window.setInterval(() => {
+            for (const listing of entries.values())
+                if (Date.now() - listing.seen > 20000)
+                    entries.delete(listing.room.id);
+            refresh();
+        }, 3500);
+        return () => { relay.close(); clearInterval(timer); };
+    }, []);
+    return { net, list };
+}
+function Lobby({ id, invite, join, notice }) {
+    const { net, list } = useLobby();
+    const [user, rename] = React.useState(rooms_ts_1.guest);
+    const [color, choose] = React.useState(() => parseInt(id.slice(0, 2), 16) % rooms_ts_1.colors.length);
+    const [title, name] = React.useState('');
+    const [hidden, unlist] = React.useState(false);
+    const [url, paste] = React.useState('');
+    const [listen, setListen] = React.useState(false);
+    const [error, warn] = React.useState(notice);
+    const go = (room) => {
+        if (!room) {
+            warn('Paste a complete Chord Studio invitation link.');
+            return;
+        }
+        if (!crypto.subtle) {
+            warn('Use the HTTPS website to join a room.');
+            return;
+        }
+        join({ room, user: (0, rooms_ts_1.alias)(user) || (0, rooms_ts_1.guest)(), color, listen });
+    };
+    const jam = list.find(e => e.room.id === commons.id);
+    return React.createElement("div", { className: "lobby" },
+        React.createElement("div", { className: "lobbyTitle" },
+            React.createElement("div", null,
+                React.createElement("span", { className: "eyebrow" }, "CHORD STUDIO \u00A0 / \u00A0 LIVE BETA"),
+                React.createElement("h1", null, "Play together")),
+            React.createElement(Status, { value: net })),
+        React.createElement("div", { className: "guestBar" },
+            React.createElement("label", null,
+                React.createElement("span", null, "Nickname"),
+                React.createElement("input", { className: "roomInput", maxLength: 20, value: user, onFocus: e => e.target.select(), onChange: e => rename(e.target.value), placeholder: "Guest" })),
+            React.createElement("div", { className: "swatches", role: "group", "aria-label": "Player color" }, rooms_ts_1.colors.map((v, i) => React.createElement("button", { key: v, "aria-pressed": i === color, "aria-label": ['Gold', 'Mint', 'Purple', 'Blue', 'Rose', 'Green', 'Orange', 'Lilac'][i], style: { background: v }, onClick: () => choose(i) }, i === color && React.createElement(controls_tsx_1.Icon, { id: "Check", size: 15 })))),
+            React.createElement("label", { className: "check" },
+                React.createElement("input", { type: "checkbox", checked: listen, onChange: e => setListen(e.target.checked) }),
+                "Listen only")),
+        error && React.createElement("p", { role: "alert", className: "notice" }, error),
+        invite && React.createElement("div", { className: "inviteBar" },
+            React.createElement("div", null,
+                React.createElement("small", null, "You\u2019re invited to"),
+                React.createElement("h2", null, invite.title)),
+            React.createElement("button", { className: "primary", onClick: () => go(invite) }, "Join room")),
+        React.createElement("div", { className: "lobbyGrid" },
+            React.createElement("section", { className: "panel publicRooms" },
+                React.createElement("div", { className: "row" },
+                    React.createElement("h2", null,
+                        React.createElement(controls_tsx_1.Icon, { id: "Headphones" }),
+                        "Public rooms"),
+                    React.createElement("small", null, "Live list")),
+                React.createElement("div", { className: "directory" }, [{ room: commons, count: jam?.count ?? 0 }, ...list.filter(r => r.room.id !== commons.id)].map(({ room, count }) => React.createElement("button", { key: room.id, "aria-label": 'Join ' + room.title, className: "roomRow", onClick: () => go(room) },
+                    React.createElement("span", { className: "roomIcon" },
+                        React.createElement(controls_tsx_1.Icon, { id: "Piano", size: 22 })),
+                    React.createElement("span", null,
+                        React.createElement("strong", null, room.title),
+                        React.createElement("small", null, count ? count + (count === 1 ? ' player' : ' players') : 'Drop in anytime')),
+                    React.createElement("span", { className: "joinTxt" },
+                        "Join ",
+                        React.createElement(controls_tsx_1.Icon, { id: "ChevronRight", size: 15 }))))),
+                React.createElement("form", { className: "pasteBox", onSubmit: e => { e.preventDefault(); go((0, rooms_ts_1.parseRoom)(url)); } },
+                    React.createElement("label", { htmlFor: "invite" }, "Have an invitation?"),
+                    React.createElement("div", { className: "group" },
+                        React.createElement("input", { id: "invite", className: "roomInput", type: "text", placeholder: "Paste a room link", maxLength: 700, value: url, onChange: e => paste(e.target.value) }),
+                        React.createElement("button", { className: "soft", disabled: !url.trim() }, "Join link")))),
+            React.createElement("form", { className: "panel newRoom", onSubmit: e => { e.preventDefault(); go((0, rooms_ts_1.createRoom)((0, rooms_ts_1.alias)(title, 32) || (0, rooms_ts_1.alias)(user) + "'s piano", !hidden, id)); } },
+                React.createElement("h2", null,
+                    React.createElement(controls_tsx_1.Icon, { id: "Plus" }),
+                    "Create a room"),
+                React.createElement("label", null,
+                    "Room name",
+                    React.createElement("input", { className: "roomInput", maxLength: 32, placeholder: ((0, rooms_ts_1.alias)(user) || 'Guest') + "'s piano", value: title, onChange: e => name(e.target.value) })),
+                React.createElement("div", { className: "roomType" },
+                    React.createElement("button", { type: "button", "aria-pressed": !hidden, onClick: () => unlist(false) }, "Public"),
+                    React.createElement("button", { type: "button", "aria-pressed": hidden, onClick: () => unlist(true) }, "Unlisted")),
+                React.createElement("p", null, hidden ? 'Anyone with the link can join. The room stays off the public list.' : 'Anyone can find your room and join while it’s active.'),
+                React.createElement("button", { className: "primary" },
+                    React.createElement(controls_tsx_1.Icon, { id: "Plus", size: 18 }),
+                    "Create room"))),
+        React.createElement("p", { className: "privacy" }, "Use a nickname. Live rooms share your nickname, color and played keys through free public relays. Keep personal details out of room names. Your microphone and project files stay off the network."),
+        !net.count && net.retry && React.createElement("p", { className: "notice" }, "The relays are unavailable. Retrying automatically. Solo piano still works."));
+}
+function Jam({ v, id, leave }) {
+    const s = (0, Surface_tsx_1.useStage)();
+    const [, redraw] = React.useReducer(n => n + 1, 0);
+    const data = React.useRef();
+    const [msg, show] = React.useState('');
+    const [visible, reveal] = React.useState(false);
+    const timer = React.useRef();
+    const notify = (m) => { clearTimeout(timer.current); show(m); timer.current = window.setTimeout(() => show(''), 3600); };
+    const { room, user, color } = v;
+    const base = location.protocol === 'file:' ? 'https://immasmile.github.io/chord-studio/' : location.origin + location.pathname;
+    const link = base + (0, rooms_ts_1.hash)(room);
+    React.useEffect(() => {
+        s.listen = v.listen;
+        try {
+            s.piano.wake();
+        }
+        catch {
+            notify('Enable sound or play a key to hear other players.');
+        }
+        const live = data.current = new rooms_ts_1.Ensemble(room, id, user, color, s, redraw, () => leave('The host ended your session in this room.'));
+        redraw();
+        return () => { clearTimeout(timer.current); live.leave(); };
+    }, []);
+    const live = data.current;
+    const people = [...(live?.people.values() || [])];
+    const count = people.length + 1;
+    const host = room.host === id;
+    const net = live?.conn || rooms_ts_1.offline;
+    return React.createElement("div", { className: "workspace jam" },
+        React.createElement("div", { className: "roomHead" },
+            React.createElement("div", { className: "takeTitle" },
+                React.createElement("strong", null, room.title),
+                React.createElement("small", null,
+                    room.listed ? 'Public' : 'Unlisted',
+                    " \u00A0 \u00B7 \u00A0 ",
+                    count,
+                    " ",
+                    count === 1 ? 'player' : 'players',
+                    " \u00A0 \u00B7 \u00A0 ",
+                    React.createElement(Status, { value: net }))),
+            React.createElement("div", { className: "group" },
+                React.createElement("button", { className: "soft", "aria-pressed": s.listen, onClick: () => live?.listen(!s.listen) },
+                    React.createElement(controls_tsx_1.Icon, { id: "Headphones", size: 16 }),
+                    s.listen ? 'Start playing' : 'Listen only'),
+                React.createElement("button", { className: "joinButton", onClick: async () => {
+                        try {
+                            await navigator.clipboard.writeText(link);
+                            notify('Room link copied.');
+                        }
+                        catch {
+                            notify('Select the link below to copy it.');
+                        }
+                        reveal(true);
+                    } },
+                    React.createElement(controls_tsx_1.Icon, { id: "Copy", size: 16 }),
+                    "Copy invite"),
+                React.createElement("button", { className: "soft leave", onClick: () => leave() }, "Leave room"))),
+        visible && React.createElement("div", { className: "share group" },
+            React.createElement("input", { "aria-label": "Invitation link", readOnly: true, className: "roomInput", onFocus: e => e.target.select(), value: link }),
+            React.createElement(controls_tsx_1.Tool, { icon: "X", label: "Hide link", onClick: () => reveal(false) })),
+        React.createElement("div", { className: "roster", "aria-label": "Players" },
+            React.createElement("div", { className: "player" },
+                React.createElement("i", { style: { background: rooms_ts_1.colors[color] } }),
+                user,
+                React.createElement("small", null,
+                    host ? 'Host · You' : 'You',
+                    s.listen ? ' · Listening' : '')),
+            people.map(p => React.createElement("div", { className: 'player' + (p.keys.size ? ' active' : ''), key: p.id },
+                React.createElement("i", { style: { background: p.color } }),
+                p.name,
+                React.createElement("small", null,
+                    p.id === room.host ? 'Host · ' : '',
+                    p.muted ? 'Muted' : p.listening ? 'Listening' : p.hits ? p.last + ' · ' + p.hits + (p.hits === 1 ? ' note' : ' notes') : 'Ready'),
+                React.createElement(controls_tsx_1.Tool, { icon: p.muted ? 'VolumeX' : 'Volume2', size: 15, label: (p.muted ? 'Unmute ' : 'Mute ') + p.name, onClick: () => live?.mute(p.id) }),
+                host && React.createElement(controls_tsx_1.Tool, { icon: "X", size: 15, label: 'Remove ' + p.name, onClick: () => live?.kick(p.id) })))),
+        !net.count && net.retry && React.createElement("p", { className: "notice" }, "Disconnected. You can still play locally while we reconnect."),
+        React.createElement(Surface_tsx_1.Surface, { s: s, idle: s.listen ? 'Listening' : people.length ? 'Play together' : 'Invite a friend to play', notify: notify }),
+        msg && React.createElement("div", { role: "status", className: "toast visible" }, msg));
+}
+function Together({ back }) {
+    const [id, rotate] = React.useState(() => (0, relay_ts_1.hex)(8));
+    const [session, join] = React.useState();
+    const [notice, setNotice] = React.useState('');
+    const leave = (message = '') => {
+        history.replaceState(null, '', '#play');
+        setNotice(message);
+        join(undefined);
+        rotate((0, relay_ts_1.hex)(8));
+    };
+    return React.createElement("div", { className: "performance" },
+        React.createElement("div", { className: "perfHead" },
+            React.createElement("button", { "aria-label": "Back to studio", onClick: back },
+                React.createElement(controls_tsx_1.Icon, { id: "ChevronLeft" }),
+                React.createElement(controls_tsx_1.Brand, null)),
+            React.createElement("span", { className: "sectionLabel" }, "Play together"),
+            React.createElement("div", { className: "right group" },
+                React.createElement("button", { className: "soft", onClick: back },
+                    React.createElement(controls_tsx_1.Icon, { id: "Piano" }),
+                    "Solo studio"))),
+        session ? React.createElement(Jam, { v: session, id: id, leave: leave }) : React.createElement(Lobby, { id: id, notice: notice, invite: (0, rooms_ts_1.parseRoom)(location.hash), join: value => { history.replaceState(null, '', (0, rooms_ts_1.hash)(value.room)); join(value); } }));
+}
+
+})(modules["./Together.tsx"]={},load);
+(function(exports, require){
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
 const React = require("react");
 const client_1 = require("react-dom/client");
 const session_ts_1 = require("./session.ts");
@@ -1766,6 +3810,8 @@ const music_ts_1 = require("./music.ts");
 const Keyboard_tsx_1 = require("./Keyboard.tsx");
 const Editor_tsx_1 = require("./Editor.tsx");
 const controls_tsx_1 = require("./controls.tsx");
+const Visualizer_tsx_1 = require("./Visualizer.tsx");
+const Together_tsx_1 = require("./Together.tsx");
 const tones = ['Studio piano', 'Felt piano', 'Bright piano'];
 const help = [
     ['Play notes', 'A W S E D F T G Y H U J K O L P ; ’'],
@@ -1775,6 +3821,9 @@ const help = [
     ['Undo / redo', 'Ctrl + Z / Ctrl + Shift + Z'], ['Download project', 'Ctrl + S'], ['Show shortcuts', '?']
 ];
 function Studio({ initial, warning }) {
+    const route = () => location.hash.startsWith('#room=') || location.hash === '#play' ? 'rooms' : location.hash === '#visualizer' ? 'visualizer' : 'studio';
+    const [mode, setMode] = React.useState(route);
+    const [routeId, bumpRoute] = React.useReducer(v => v + 1, 0);
     const [toast, setToast] = React.useState(warning);
     const [popup, show] = React.useState();
     const [pending, setPending] = React.useState();
@@ -1849,6 +3898,8 @@ function Studio({ initial, warning }) {
         }
     }
     React.useEffect(() => {
+        if (mode !== 'studio')
+            return;
         function keydown(e) {
             if (popup || e.defaultPrevented || e.isComposing)
                 return;
@@ -1955,6 +4006,23 @@ function Studio({ initial, warning }) {
         };
     });
     const length = s.chords.length;
+    function switchTo(target) {
+        if (playing)
+            s.toggle();
+        s.releaseAll();
+        history.replaceState(null, '', target === 'studio' ? '#studio' : target === 'visualizer' ? '#visualizer' : '#play');
+        setMode(target);
+    }
+    React.useEffect(() => {
+        const navigate = () => { if (playing)
+            s.toggle(); s.releaseAll(); setMode(route()); bumpRoute(); };
+        window.addEventListener('hashchange', navigate);
+        return () => window.removeEventListener('hashchange', navigate);
+    });
+    if (mode === 'rooms')
+        return React.createElement(Together_tsx_1.Together, { key: routeId, back: () => switchTo('studio') });
+    if (mode === 'visualizer')
+        return React.createElement(Visualizer_tsx_1.Visualizer, { project: project, back: () => switchTo('studio'), openRooms: () => switchTo('rooms') });
     return React.createElement("div", { className: 'studio' + (focus ? ' focus-mode' : '') },
         React.createElement("header", null,
             React.createElement(controls_tsx_1.Brand, null),
@@ -2001,6 +4069,12 @@ function Studio({ initial, warning }) {
                         React.createElement(controls_tsx_1.Icon, { id: "Piano", size: 19 }),
                         React.createElement(controls_tsx_1.Picker, { label: "Piano sound", values: tones.map(t => [t, t]), value: s.tone, change: t => s.instrument(t) })),
                     React.createElement("div", { className: "group" },
+                        React.createElement("button", { className: "enterViz", onClick: () => switchTo('visualizer') },
+                            React.createElement(controls_tsx_1.Icon, { id: "AudioLines", size: 17 }),
+                            "Visualizer"),
+                        React.createElement("button", { className: "joinButton", onClick: () => switchTo('rooms') },
+                            React.createElement(controls_tsx_1.Icon, { id: "Headphones", size: 17 }),
+                            "Play together"),
                         React.createElement(controls_tsx_1.Tool, { icon: focus ? 'Minimize2' : 'Maximize2', label: focus ? 'Exit focus mode' : 'Focus on piano', size: 18, onClick: () => setFocus(!focus) }))),
                 React.createElement("div", { className: 'readout' + (s.struck ? ' hit' : '') + (playing ? ' playing' : '') },
                     React.createElement(controls_tsx_1.Strings, null),
