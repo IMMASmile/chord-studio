@@ -1721,8 +1721,16 @@ function fingeringFor(keys, guide) {
         const part = sorted.filter(n => (prefs_ts_1.prefs.hand === 'Left' || prefs_ts_1.prefs.hand === 'Auto' && (split ? n < 60 : sorted.at(-1) < 60)) === (sign < 0));
         if (part.length > 5 || part.at(-1) - part[0] > 12)
             continue;
-        const fingers = [[], [1], [1, part[1] - part[0] > 5 ? 5 : 3], [1, 3, 5], [1, 2, 3, 5], [1, 2, 3, 4, 5]][part.length];
-        part.forEach((n, i) => out.set(n, sign * fingers[sign > 0 ? i : part.length - i - 1]));
+        // Allocate neighbouring fingers to neighbouring keys before spanning wider gaps.
+        const ordered = sign > 0 ? part : part.slice().reverse();
+        const gaps = ordered.slice(1).map((n, i) => Math.abs(n - ordered[i]));
+        const reach = gaps.map(g => g <= 2 ? 1 : g <= 5 ? 2 : g <= 7 ? 3 : 4);
+        while (reach.reduce((a, b) => a + b, 0) > 4) {
+            const costs = reach.map((r, i) => r === 1 ? Infinity : gaps[i] / (r - 1));
+            reach[costs.indexOf(Math.min(...costs))]--;
+        }
+        let finger = 1;
+        ordered.forEach((n, i) => { out.set(n, sign * finger); finger += reach[i] || 0; });
     }
     return out;
 }
@@ -1730,72 +1738,131 @@ function fingerTip(f) {
     return (f < 0 ? 'Left' : 'Right') + ' ' + ['', 'thumb', 'index', 'middle', 'ring', 'little finger'][Math.abs(f)];
 }
 function paintHands(c, w, h, size, oct, ns, guide, force = false, depth = 1) {
+    if (w <= 0 || h <= 0)
+        return;
     const { keys, whiteCount } = (0, music_ts_1.keyLayout)(size, oct), unit = w / whiteCount;
     const map = fingeringFor(ns, guide);
     for (const sign of [-1, 1]) {
         const chosen = [...map].filter(([n, f]) => Math.sign(f) === sign && keys.some(k => k.n === n));
         if (!chosen.length)
             continue;
+        // Draw in thumb-to-pinky order, mirroring the geometry for the left hand.
         const points = chosen.map(([n, f]) => {
             const k = keys[n - keys[0].n];
-            return { f: Math.abs(f), x: (k.slot + (k.isBlack ? .31 : .5)) * unit, y: h * ((0, music_ts_1.black)(n) ? .42 : .68) + depth * h * .04 };
-        });
-        const center = points.reduce((a, p) => a + p.x - (p.f - 3) * unit * sign, 0) / points.length;
-        const r = (0, music_ts_1.clamp)(unit * .31, 4, h * .071);
+            return { f: Math.abs(f) - 1, x: sign * (k.slot + (k.isBlack ? .31 : .5)) * unit, dark: (0, music_ts_1.black)(n) };
+        }).sort((a, b) => a.f - b.f);
         const ink = sign < 0 ? '#66e1d1' : '#ffcd83';
+        const u = Math.min(unit, h * .23);
+        const breadth = Math.min(unit, u * 1.48);
+        const center = points.reduce((a, p) => a + p.x - (p.f - 2) * unit, 0) / points.length;
+        const anyDark = points.some(p => p.dark);
+        const palmY = Math.min(h * (anyDark ? .76 : .795), h * .61 + 1.16 * u);
+        const tips = Array.from({ length: 5 }, (_, i) => {
+            const hit = points.find(p => p.f === i);
+            const a = points.filter(p => p.f < i).at(-1), b = points.find(p => p.f > i);
+            // Interpolate resting fingers between their neighbours, including inversions.
+            const x = hit?.x ?? (a && b ? a.x + (b.x - a.x) * (i - a.f) / (b.f - a.f) :
+                a ? a.x + (i - a.f) * unit : b ? b.x + (i - b.f) * unit : center);
+            const y = hit?.dark ? h * (.33 + .045 * depth) :
+                palmY - u * [.51, 1.47, 1.68, 1.48, 1][i] + (hit ? depth * .16 * u : 0);
+            return { x, y, hit };
+        });
         c.save();
-        c.lineCap = 'round';
         c.lineJoin = 'round';
+        c.lineCap = 'round';
         if (prefs_ts_1.prefs.hands || force) {
-            c.globalAlpha = .92;
-            const grad = c.createLinearGradient(0, h * .64, 0, h * 1.07);
-            grad.addColorStop(0, ink);
-            grad.addColorStop(1, sign < 0 ? '#1d766f' : '#b36943');
-            c.fillStyle = grad;
-            c.strokeStyle = '#131720';
-            c.lineWidth = 1.4;
-            const spread = (0, music_ts_1.clamp)(unit * .82, r * 1.75, r * 2.55);
-            const palm = spread * 2.5;
-            c.beginPath();
-            c.roundRect(center - palm, h * .85, palm * 2, h * .47, r * 2);
-            c.fill();
-            c.stroke();
-            for (let i = 1; i <= 5; i++) {
-                const point = points.find(p => p.f === i);
-                const x = point?.x ?? center + (i - 3) * unit * sign;
-                const y = point?.y ?? h * [0, .76, .59, .54, .58, .69][i];
-                const start = center + (i - 3) * spread * sign;
+            c.save();
+            c.scale(sign, 1);
+            c.translate(center, palmY);
+            c.scale(breadth, u);
+            const palm = new Path2D();
+            palm.moveTo(-.96, 3.9);
+            palm.bezierCurveTo(-.92, 2.2, -1.72, 1.58, -1.64, .83);
+            palm.quadraticCurveTo(-1.61, .51, -1.35, .24);
+            palm.bezierCurveTo(-1.08, -.28, .94, -.4, 1.64, .16);
+            palm.bezierCurveTo(2.1, .75, 1.47, 1.98, 1.39, 2.68);
+            palm.lineTo(1.43, 3.9);
+            palm.closePath();
+            const digits = tips.map(({ x, y }, i) => {
+                const t = (x - center) / breadth, v = (y - palmY) / u;
+                const base = [-1.12, -.93, -.05, .78, 1.5][i];
+                const root = [1.32, .33, .24, .35, .66][i];
+                const spacing = Math.min(tips[i + 1]?.x - x || u, x - tips[i - 1]?.x || u);
+                const r = [.38, .34, .35, .33, .28][i] * (0, music_ts_1.clamp)(spacing / breadth + .22, .74, 1);
+                const dx = (0, music_ts_1.clamp)((base - t) * .42, -.35, .4);
+                const p = new Path2D();
+                p.moveTo(base - r - .075, root);
+                p.bezierCurveTo(base - r - .12, root - .44, t - r + dx, v + .54, t - r, v + .33);
+                p.bezierCurveTo(t - r - dx * .27, v - .11, t + r - dx * .27, v - .11, t + r, v + .33);
+                p.bezierCurveTo(t + r + dx, v + .65, base + r + .06, root - .51, base + r + .065, root);
+                p.quadraticCurveTo(base, root + .47, base - r - .075, root);
+                return { p, t, v, dx, r };
+            });
+            const skin = c.createLinearGradient(-2, -1, 1.7, .8);
+            skin.addColorStop(0, '#e5a074');
+            skin.addColorStop(.32, '#ffdab0');
+            skin.addColorStop(.7, '#ffce9f');
+            skin.addColorStop(1, '#dd9165');
+            c.lineWidth = (0, music_ts_1.clamp)(2.3 / u, .061, .14);
+            c.strokeStyle = '#643b2b';
+            c.shadowColor = '#140a0455';
+            c.shadowBlur = .23 * u;
+            c.shadowOffsetY = .1 * u;
+            const shapes = [palm, ...digits.map(d => d.p)];
+            for (const p of shapes)
+                c.stroke(p);
+            c.shadowColor = 'transparent';
+            c.fillStyle = skin;
+            for (const p of shapes)
+                c.fill(p);
+            for (const { p, t, v, dx, r } of digits) {
+                c.save();
+                c.clip(p);
+                const shade = c.createLinearGradient(t - r, v, t + r, v);
+                shade.addColorStop(0, '#8b3c242b');
+                shade.addColorStop(.42, '#fff1d856');
+                shade.addColorStop(.77, '#ffeace17');
+                shade.addColorStop(1, '#99441637');
+                c.fillStyle = shade;
+                c.fillRect(t - r, v, r * 2, .85);
+                c.translate(t, v + .28);
+                c.rotate(-dx * .76);
                 c.beginPath();
-                c.moveTo(start, h * .92);
-                c.bezierCurveTo(start, h * .82, x, y + h * .11, x, y);
-                c.strokeStyle = '#151821';
-                c.lineWidth = r * 1.85 + 2;
-                c.stroke();
-                c.strokeStyle = point ? grad : sign < 0 ? '#86bcb7' : '#d2ad89';
-                c.lineWidth = r * 1.85;
-                c.stroke();
-                c.fillStyle = '#ffffff50';
-                c.beginPath();
-                c.ellipse(x, y + r * .12, r * .52, r * .62, 0, 0, Math.PI * 2);
+                c.roundRect(-r * .67, -.2, 1.34 * r, .39, [.17, .17, .105, .105]);
+                c.fillStyle = '#ffe5d1';
                 c.fill();
+                c.lineWidth = .026;
+                c.strokeStyle = '#c48364';
+                c.stroke();
+                c.strokeStyle = '#a45c414f';
+                for (const dy of [.38, .46]) {
+                    c.beginPath();
+                    c.moveTo(-r * .49, dy);
+                    c.quadraticCurveTo(0, dy - .075, r * .46, dy);
+                    c.stroke();
+                }
+                c.restore();
             }
+            c.restore();
         }
         if (prefs_ts_1.prefs.numbers || force)
-            for (const point of points) {
-                c.globalAlpha = 1;
+            for (const { x, y, hit } of tips) {
+                if (!hit)
+                    continue;
+                const rr = (0, music_ts_1.clamp)(unit * .345, 5.5, Math.min(19, h * .1));
+                const px = x * sign, py = y - rr - 2;
                 c.fillStyle = '#111721';
                 c.strokeStyle = ink;
-                c.lineWidth = 2;
-                const rr = (0, music_ts_1.clamp)(r, 6, 17);
+                c.lineWidth = 1.8;
                 c.beginPath();
-                c.arc(point.x, point.y, rr, 0, Math.PI * 2);
+                c.arc(px, py, rr, 0, Math.PI * 2);
                 c.fill();
                 c.stroke();
                 c.fillStyle = ink;
                 c.textAlign = 'center';
                 c.textBaseline = 'middle';
                 c.font = 'bold ' + rr * 1.35 + 'px Arial';
-                c.fillText(String(point.f), point.x, point.y + 1);
+                c.fillText(String(hit.f + 1), px, py + .65);
             }
         c.restore();
     }
