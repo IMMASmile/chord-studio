@@ -1023,6 +1023,63 @@ body:has(.tourLayer[open]),body:has(.windowFull){overflow:hidden}
 .school .fileStudy small{width:100%;text-align:center}
 @media(max-width:650px){.lessonRow select{max-width:100%}.roomPractice input{max-width:155px}.school .songOptions>div{min-width:min(265px,89vw)}}
 
+.soundShelf{height:235px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;max-height:235px;overflow:auto}
+.soundShelf button{display:grid;text-align:left;justify-content:stretch;gap:4px;padding:8px 11px;border:1px solid #ffffff12;background:#131519;border-radius:9px;white-space:normal}
+.soundShelf button[aria-pressed=true]{color:#ffda91;border-color:#f5be75;background:#362e22}
+.soundShelf button:hover{background:#292b30}
+.soundShelf small{font-size:11px;color:#b3b7be}
+.songGuide{display:flex;align-items:center;gap:6px 15px;flex-wrap:wrap;font-size:13px;color:#cad0dc}
+.songGuide b{font:600 27px Georgia;color:var(--gold)}
+.songGuide strong{color:#94e8d3}
+.songGuide button{margin-left:auto}
+.lesson:has(.songGuide){max-height:41dvh}
+
+.studyTabs{display:flex;gap:16px;border-bottom:1px solid #ffffff18}
+.studyTabs button{color:#b4bcc8;font-size:14px;font-weight:650;padding:6px 4px 10px;border-bottom:2px solid transparent;border-radius:0}
+.studyTabs button[aria-pressed=true]{color:var(--gold);border-color:var(--gold)}
+.earPanel select{max-width:100%}
+
+.starStream{pointer-events:none;display:block;position:absolute;left:0;bottom:calc(100% - 9px);height:clamp(94px,20dvh,240px);width:100%;z-index:4}
+.instrument .key-bed{overflow:visible}
+.instrument .pkey:is(.held,.litDemo):not(.wrongKey){box-shadow:inset 0 3px 5px #fffd,inset 0 0 var(--shine) var(--ink,var(--lit)),0 0 var(--shine) var(--ink,var(--lit))}
+.instrument .pkey.litDemo{background:linear-gradient(#fff9,transparent 45%),var(--ink,var(--lit));color:#211a14}
+.instrument .pkey.black.litDemo{background:linear-gradient(#fff6,transparent 62%),var(--ink,var(--darkLit));color:#fff}
+.stage:has(.lesson) .readout{min-height:112px}
+.stage:has(.songGuide) .readout .chord-title{font-size:clamp(36px,5vh,60px)}
+.stage:has(.songGuide) .readout .pitch-list{display:none}
+
+/* Video capture */
+.screenButton,.recordStrip,.cropTools,.micChoice,.sourceTabs,.saveClip{display:flex;align-items:center;gap:8px}
+.screenButton,.sourceTabs button,.recordStrip button{justify-content:center;background:#202024;color:#f6f1e7;border:1px solid #ffffff20;border-radius:8px;padding:8px 10px;font-size:12px;min-height:34px}
+.screenButton i,.recordStrip i{width:9px;height:9px;display:block;border-radius:50%;background:#ff696a;box-shadow:0 0 0 3px #ff696a24;flex:none}
+.screenButton:hover,.sourceTabs button:hover,.recordStrip button:hover{border-color:#efc478}
+.screenSetup,.screenGrid,.screenGrid label{display:grid;gap:12px;min-width:0}
+.screenSetup{max-height:min(74dvh,660px);overflow:auto;padding:2px 4px 6px;font-size:14px;line-height:1.45}
+.screenSetup p,.screenSetup small{margin:0;color:#c7c6cf;overflow-wrap:anywhere}
+.screenSetup p[role=alert]{color:#ffa384}
+.screenSetup video{width:100%;max-height:44dvh;background:#000;border-radius:10px}
+.sourceTabs{flex-wrap:wrap}
+.sourceTabs button{flex:auto}
+.sourceTabs button[aria-pressed=true]{background:#3e3222;border-color:#efc478;color:#ffda91}
+.screenGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.screenGrid label{gap:4px;font-size:12px}
+.screenGrid select{width:100%;background:#242428;color:#faf6ed;padding:8px;border:1px solid #ffffff24;border-radius:7px}
+.micChoice input{accent-color:#efc478;width:17px;height:17px}
+.saveClip{justify-content:center;text-decoration:none;padding:10px;border-radius:8px}
+dialog.cropSelect{position:fixed;inset:0;margin:0;width:100%;height:100%;max-height:none;max-width:none;background:transparent;border:0;padding:0;overflow:hidden}
+dialog.cropSelect::backdrop{background:none;backdrop-filter:none}
+.cropPlane{position:absolute;inset:0;touch-action:none;cursor:crosshair}
+.cropPlane>div{position:absolute;border:2px solid #ffce78;box-shadow:0 0 0 100vmax #000a;pointer-events:none}
+.cropTools,.recordStrip{position:fixed;left:50%;transform:translateX(-50%);width:max-content;max-width:98vw;justify-content:center;flex-wrap:wrap;background:#16161af5;border:1px solid #ffffff2e;border-radius:12px;color:#f9f8fa;font-size:13px;box-shadow:0 6px 26px #0008;padding:7px 11px;z-index:9000}
+.cropTools{bottom:4vh}
+.recordStrip{top:10px;font-variant-numeric:tabular-nums}
+.recordStrip.hideStrip{opacity:0;pointer-events:none}
+.recordStrip.hideStrip:focus-within:has(:focus-visible){opacity:1;pointer-events:auto}
+@media(max-width:1240px){.screenButton span{display:none}.screenButton{padding:7px;min-width:30px}}
+@media(max-width:500px){.recordStrip button{padding:6px}.recordStrip{gap:5px;padding:5px 7px}}
+
+@media(max-width:360px){.studio header .brand{display:none}.studio header{padding-inline:7px}}
+
 </style>
 </head>
 <body>
@@ -1682,7 +1739,7 @@ exports.customize = customize;
 exports.keyStyle = keyStyle;
 const React = require("react");
 exports.defaults = {
-    reach: 50, alternate: false, mid: 50, eco: false, hammer: 0, resonance: 0, pedalNoise: 0, half: false, white: '#fac368', black: '#995012', edge: '#452708', glow: 35, opacity: 100, motion: true, octaves: true, octaveOnly: false,
+    stars: true, dust: 65, reach: 50, alternate: false, mid: 50, eco: false, hammer: 0, resonance: 0, pedalNoise: 0, half: false, white: '#fac368', black: '#995012', edge: '#452708', glow: 35, opacity: 100, motion: true, octaves: true, octaveOnly: false,
     pedalNames: false, transpose: 0, tails: true, live: true, hands: false, numbers: false, why: false, video: false, hand: 'Auto', strings: true,
     bar: true, transport: true, colors: false, wet: 14, dry: 100, space: 36, decay: 65, bright: 50, bass: 50, release: 50,
     velocity: 50, compression: 50, layer: 0, falling: true, trailWidth: 50, trailSpeed: 50, split: false, ultra: false, sixty: false,
@@ -1852,12 +1909,73 @@ exports.velocity = velocity;
 (function(exports, require){
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.lessons = void 0;
+exports.songs = void 0;
+exports.songSteps = songSteps;
+exports.songs = [
+    {
+        title: 'Paper Lantern Sky', level: 'Easy', bpm: 72,
+        why: 'J-pop ballad · Sing the top line first. Play the bass softly with the little finger, then shift to the fifth and octave.',
+        rhythm: [1, 1, 2], bass: [1, 5, 8], bars: [
+            { chord: 'C', root: 36, voicing: [60, 64, 67], melody: [64, 62, 67], fingers: [3, 2, 5] },
+            { chord: 'Em', root: 40, voicing: [59, 64, 67], melody: [67, 64, 62], fingers: [5, 3, 2] },
+            { chord: 'F', root: 41, voicing: [60, 65, 69], melody: [65, 64, 60], fingers: [4, 3, 1] },
+            { chord: 'G', root: 43, voicing: [59, 62, 67], melody: [62, 65, 67], fingers: [2, 4, 5] },
+            { chord: 'Am', root: 45, voicing: [60, 64, 69], melody: [69, 67, 64], fingers: [5, 4, 2] },
+            { chord: 'F', root: 41, voicing: [60, 65, 69], melody: [65, 60, 64], fingers: [4, 1, 3] },
+            { chord: 'G', root: 43, voicing: [59, 62, 67], melody: [62, 67, 65], fingers: [2, 5, 4] },
+            { chord: 'C', root: 36, voicing: [60, 64, 67], melody: [64, 62, 60], fingers: [3, 2, 1] }
+        ]
+    },
+    {
+        title: 'The Last Sky Train', level: 'Medium', bpm: 84,
+        why: 'Anime ending · Keep the bass even. Move your right hand as a group before each new bar.',
+        rhythm: [1, 1, 1, 1], bass: [1, 5, 8, 5], bars: [
+            { chord: 'Am', root: 45, voicing: [60, 64, 69], melody: [69, 72, 71, 64], fingers: [3, 5, 4, 1] },
+            { chord: 'G', root: 43, voicing: [59, 62, 67], melody: [67, 62, 64, 67], fingers: [4, 1, 2, 4] },
+            { chord: 'Dm', root: 38, voicing: [62, 65, 69], melody: [65, 69, 67, 62], fingers: [3, 5, 4, 1] },
+            { chord: 'Em', root: 40, voicing: [59, 64, 67], melody: [64, 67, 71, 69], fingers: [1, 3, 5, 4] },
+            { chord: 'F', root: 41, voicing: [60, 65, 69], melody: [72, 69, 65, 67], fingers: [5, 3, 1, 2] },
+            { chord: 'C', root: 36, voicing: [60, 64, 67], melody: [64, 60, 62, 67], fingers: [3, 1, 2, 5] },
+            { chord: 'E', root: 40, voicing: [59, 64, 68], melody: [68, 71, 68, 64], fingers: [3, 5, 3, 1] },
+            { chord: 'Am', root: 45, voicing: [60, 64, 69], melody: [69, 64, 72, 69], fingers: [3, 1, 5, 3] }
+        ]
+    },
+    {
+        title: 'Kites at Noon', level: 'Hard', bpm: 96,
+        why: 'Anime opening · Start at half speed. Count one, two-and, three, four. Let the left hand rest on the short offbeat.',
+        rhythm: [1, .5, .5, 1, 1], bass: [1, 5, 0, 8, 5], bars: [
+            { chord: 'F', root: 41, voicing: [60, 65, 69], melody: [65, 67, 69, 72, 67], fingers: [1, 2, 3, 5, 2] },
+            { chord: 'Am', root: 45, voicing: [60, 64, 69], melody: [69, 72, 71, 64, 69], fingers: [3, 5, 4, 1, 3] },
+            { chord: 'G', root: 43, voicing: [59, 62, 67], melody: [71, 69, 67, 62, 67], fingers: [5, 4, 3, 1, 3] },
+            { chord: 'C', root: 36, voicing: [60, 64, 67], melody: [64, 67, 69, 72, 71], fingers: [1, 2, 3, 5, 4] },
+            { chord: 'Dm', root: 38, voicing: [62, 65, 69], melody: [69, 65, 67, 62, 65], fingers: [5, 3, 4, 1, 3] },
+            { chord: 'Em', root: 40, voicing: [59, 64, 67], melody: [67, 71, 69, 64, 67], fingers: [3, 5, 4, 1, 3] },
+            { chord: 'G', root: 43, voicing: [59, 62, 67], melody: [62, 67, 65, 69, 67], fingers: [1, 4, 3, 5, 4] },
+            { chord: 'C', root: 36, voicing: [60, 64, 67], melody: [72, 71, 69, 64, 72], fingers: [5, 4, 3, 1, 5] }
+        ]
+    }
+];
+function songSteps(song) {
+    return song.bars.flatMap((bar, measure) => bar.melody.map((right, i) => {
+        const position = song.bass[i];
+        const low = bar.root + (position === 8 ? 12 : position === 5 ? 7 : 0);
+        const left = position === 1 ? -5 : position === 5 ? -2 : -1;
+        return { keys: position ? [low, right] : [right], fingers: position ? [left, bar.fingers[i]] : [bar.fingers[i]],
+            beats: song.rhythm[i], measure, position, chord: bar.chord, voicing: bar.voicing };
+    }));
+}
+
+})(modules["./songs.ts"]={},load);
+(function(exports, require){
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.lessons = exports.firstSong = void 0;
 exports.describe = describe;
 exports.lessonTake = lessonTake;
 exports.fingeringFor = fingeringFor;
 exports.fingerTip = fingerTip;
 exports.paintHands = paintHands;
+const songs_ts_1 = require("./songs.ts");
 const music_ts_1 = require("./music.ts");
 const take_ts_1 = require("./take.ts");
 const prefs_ts_1 = require("./prefs.ts");
@@ -1875,23 +1993,23 @@ const triads = [[65, 69, 72], [67, 71, 74], [64, 67, 71], [69, 72, 76]];
 const bass = [41, 43, 40, 45];
 const single = (ns, f) => ns.map((n, i) => step([n], [f[i]]));
 const chordSteps = triads.map(keys => step(keys, [1, 3, 5], 4));
-const melody = [65, 67, 69, 72, 71, 69, 67, 62, 64, 67, 71, 67, 69, 72, 76, 72];
-const fingering = [1, 2, 3, 5, 5, 4, 3, 1, 1, 3, 5, 3, 1, 3, 5, 3];
-exports.lessons = [
+const melody = songs_ts_1.songs[1].bars.slice(0, 4).flatMap(b => b.melody);
+const fingering = songs_ts_1.songs[1].bars.slice(0, 4).flatMap(b => b.fingers);
+const fundamentals = [
     { title: 'Five fingers', why: 'Start with your right thumb on C4, just left of two black keys. Keep one finger above each neighboring white key so your wrist stays quiet.', steps: single([60, 62, 64, 65, 67, 65, 64, 62, 60], [1, 2, 3, 4, 5, 4, 3, 2, 1]) },
     { title: 'C major scale', why: 'Play C to E with 1, 2, 3. Pass the thumb under to F so the last four fingers can reach G through C without stretching.', steps: single([60, 62, 64, 65, 67, 69, 71, 72], [1, 2, 3, 1, 2, 3, 4, 5]) },
     { title: 'Four chords', why: 'Use the right thumb, middle finger and little finger together. The two free fingers rest over the gaps. Listen for the lower middle note in minor chords.', steps: chordSteps },
     { title: 'Bass and chords', why: 'Left hand only. Start with a low bass note, then shift up an octave for the chord. Use 5, 3, 1 to mirror your right hand.', steps: bass.flatMap((n, i) => [step([n], [-5], 2), step(triads[i].map(k => k - 12), [-5, -3, -1], 2)]) },
     { title: 'Shape the melody', why: 'Right hand only. Let the last note of each group go before moving your hand. Sing the top line, then try matching its shape.', steps: single(melody, fingering) },
-    { title: 'Bass under melody', why: 'Play both hands together on beat one. Release the bass and play the next three melody notes alone. Aim for a lighter left hand.', steps: melody.map((n, i) => i % 4 ? step([n], [fingering[i]]) : step([bass[i / 4], n], [-5, fingering[i]])) },
+    { title: 'Bass under melody', why: 'Play both hands together on beat one. Release the bass and play the next three melody notes alone. Aim for a lighter left hand.', steps: melody.map((n, i) => i % 4 ? step([n], [fingering[i]]) : step([songs_ts_1.songs[1].bars[i / 4].root, n], [-5, fingering[i]])) },
     { title: 'Two-hand solo', why: 'Beat one pairs bass with melody. On beat two play a soft left chord. On beat three add a lower right-hand note. Keep the highest note louder, then release before the next beat.', steps: melody.map((n, i) => {
             const j = Math.floor(i / 4);
             if (i % 4 === 0)
-                return step([bass[j], n], [-5, fingering[i]]);
+                return step([songs_ts_1.songs[1].bars[j].root, n], [-5, fingering[i]]);
             if (i % 4 === 1)
-                return step([...triads[j].map(k => k - 24), n], [-5, -3, -1, fingering[i]]);
+                return step([...songs_ts_1.songs[1].bars[j].voicing.map(k => k - 12), n], [-5, -3, -1, fingering[i]]);
             if (i % 4 === 2)
-                return step([[65, 62, 64, 69][j], n], [1, fingering[i]]);
+                return step([n - 4, n], [1, Math.max(3, fingering[i])]);
             return step([n], [fingering[i]]);
         }) },
     { title: 'Smooth inversions', why: 'Keep the shared notes near the same fingers. Let your wrist travel a short distance instead of jumping to each root.', steps: [step([60, 64, 67], [1, 3, 5], 2), step([60, 65, 69], [1, 3, 5], 2), step([59, 62, 67], [1, 2, 5], 2), step([60, 64, 67], [1, 3, 5], 2)] },
@@ -1904,15 +2022,19 @@ exports.lessons = [
     { title: 'Shape the volume', why: 'Start softly and grow through the three steps. Relax again on the return. Try a brief pedal change between chords.', steps: chordSteps },
     { title: 'From Zero to Solo', why: 'First play these bass notes with the upper line. Next, open Songbook, choose your own chords and record a new variation in Visualizer.', steps: triads.flatMap(([a, b, c]) => [step([a - 24, c], [-5, 5]), step([b - 24, a, b], [-3, 1, 3]), step([c - 24, a, c], [-1, 1, 5], 2)]) }
 ];
-function lessonTake(index, bpm) {
+exports.firstSong = fundamentals.length;
+exports.lessons = fundamentals.concat(songs_ts_1.songs.map(song => ({ title: song.title, why: song.why, steps: (0, songs_ts_1.songSteps)(song), song })));
+function lessonTake(index, bpm, hand = 0) {
     const course = exports.lessons[index], notes = [];
+    bpm = course.song?.bpm ?? bpm;
     let beat = 0;
     const marks = course.steps.map(t => {
         const start = beat * 60 / bpm;
         beat += t.beats;
-        t.keys.forEach((pitch, i) => notes.push({ pitch, start, end: beat * 60 / bpm - .065, v: index === 14 ? [.34, .6, .87, .48][beat / 4 - 1] : .76, track: t.fingers[i] < 0 ? 1 : 2, hand: t.fingers[i] < 0 ? 1 : 2, finger: t.fingers[i] }));
+        t.keys.forEach((pitch, i) => { if (!hand || Math.sign(t.fingers[i]) === hand)
+            notes.push({ pitch, start, end: beat * 60 / bpm - .065, v: index === 14 ? [.34, .6, .87, .48][beat / 4 - 1] : .76, track: t.fingers[i] < 0 ? 1 : 2, hand: t.fingers[i] < 0 ? 1 : 2, finger: t.fingers[i] }); });
         const info = describe(t.keys);
-        return { time: start, symbol: info.symbol, caption: (t.keys.length === 3 ? info.description + '   ·   ' : '') + t.keys.map((n, i) => (0, music_ts_1.note)(n) + ' (' + (t.fingers[i] < 0 ? 'L' : 'R') + Math.abs(t.fingers[i]) + ')').join('   ') };
+        return { time: start, symbol: t.chord || info.symbol, caption: (t.voicing ? t.voicing.map(music_ts_1.note).join(' ') + '   ·   ' : t.keys.length === 3 ? info.description + '   ·   ' : '') + t.keys.map((n, i) => hand && Math.sign(t.fingers[i]) !== hand ? '' : (0, music_ts_1.note)(n) + ' (' + (t.fingers[i] < 0 ? 'L' : 'R') + Math.abs(t.fingers[i]) + ')').join('   ') };
     });
     return (0, take_ts_1.makeTake)(course.title, notes, marks);
 }
@@ -1924,9 +2046,22 @@ function fingeringFor(keys, guide) {
     }
     const sorted = [...new Set(keys)].sort((a, b) => a - b);
     const span = Math.round(8 + prefs_ts_1.prefs.reach * .08);
-    const split = prefs_ts_1.prefs.hand === 'Auto' && sorted.at(-1) - sorted[0] > span;
+    // Split only at a feasible gap, favoring separation near middle C.
+    let cut = sorted.at(-1) < 60 ? sorted.length : 0;
+    if (prefs_ts_1.prefs.hand === 'Auto' && (sorted.at(-1) - sorted[0] > span || sorted.length > 5)) {
+        let score = -Infinity;
+        for (let i = 1; i < sorted.length; i++) {
+            if (i > 5 || sorted.length - i > 5 || sorted[i - 1] - sorted[0] > span || sorted.at(-1) - sorted[i] > span)
+                continue;
+            const value = sorted[i] - sorted[i - 1] - Math.abs((sorted[i] + sorted[i - 1]) / 2 - 60) * .18;
+            if (value > score) {
+                score = value;
+                cut = i;
+            }
+        }
+    }
     for (const sign of [-1, 1]) {
-        const part = sorted.filter(n => (prefs_ts_1.prefs.hand === 'Left' || prefs_ts_1.prefs.hand === 'Auto' && (split ? n < 60 : sorted.at(-1) < 60)) === (sign < 0));
+        const part = sorted.filter((_, i) => (prefs_ts_1.prefs.hand === 'Left' || prefs_ts_1.prefs.hand === 'Auto' && i < cut) === (sign < 0));
         if (part.length > 5 || part.at(-1) - part[0] > span)
             continue;
         // Allocate neighbouring fingers to neighbouring keys before spanning wider gaps.
@@ -1941,7 +2076,10 @@ function fingeringFor(keys, guide) {
             reach[0] = 1;
             reach[1] = 3;
         }
-        let finger = 1;
+        // In free play use a C–G position, shifting up for A and B.
+        // Prefer the longer fingers for the shorter black keys.
+        const singleFinger = sign > 0 ? [1, 2, 2, 3, 3, 4, 4, 5, 2, 3, 4, 4] : [5, 4, 4, 3, 3, 2, 2, 1, 4, 3, 2, 2];
+        let finger = ordered.length === 1 ? singleFinger[ordered[0] % 12] : 1;
         ordered.forEach((n, i) => { out.set(n, sign * finger); finger += reach[i] || 0; });
     }
     return out;
@@ -1949,37 +2087,60 @@ function fingeringFor(keys, guide) {
 function fingerTip(f) {
     return (f < 0 ? 'Left' : 'Right') + ' ' + ['', 'thumb', 'index', 'middle', 'ring', 'little finger'][Math.abs(f)];
 }
-function paintHands(c, w, h, size, oct, ns, guide, force = false, depth = 1) {
+const motion = new WeakMap();
+function paintHands(c, w, h, size, oct, ns, guide, force = false, depth = 1, now = performance.now()) {
     if (w <= 0 || h <= 0)
         return;
     const { keys, whiteCount } = (0, music_ts_1.keyLayout)(size, oct), unit = w / whiteCount;
     const map = fingeringFor(ns, guide);
+    const geometry = [w, h, size, oct].join('/');
+    let state = motion.get(c);
+    if (!state || state.geometry !== geometry || now < state.time) {
+        state = { time: now - 16, geometry, poses: new Map() };
+        motion.set(c, state);
+    }
+    const dt = Math.min(32, Math.max(0, now - state.time));
+    state.time = now;
+    const ease = prefs_ts_1.prefs.motion && !prefs_ts_1.prefs.eco && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 - Math.exp(-dt / 32) : 1;
+    const mix = (a, b) => a + (b - a) * ease;
     for (const sign of [-1, 1]) {
         const chosen = [...map].filter(([n, f]) => Math.sign(f) === sign && keys.some(k => k.n === n));
-        if (!chosen.length)
+        const prev = state.poses.get(sign);
+        if (!chosen.length && !prev)
             continue;
-        // Draw in thumb-to-pinky order, mirroring the geometry for the left hand.
         const points = chosen.map(([n, f]) => {
             const k = keys[n - keys[0].n];
             return { f: Math.abs(f) - 1, x: sign * (k.slot + (k.isBlack ? .31 : .5)) * unit, dark: (0, music_ts_1.black)(n) };
         }).sort((a, b) => a.f - b.f);
         const ink = sign < 0 ? '#66e1d1' : '#ffcd83';
-        const u = Math.min(unit * (.85 + prefs_ts_1.prefs.reach * .003), h * .23);
-        const breadth = Math.min(unit, u * 1.48);
-        const center = points.reduce((a, p) => a + p.x - (p.f - 2) * unit, 0) / points.length;
+        const u = Math.min(unit * (.85 + prefs_ts_1.prefs.reach * .003), h * .235);
+        const breadth = Math.min(unit, u * 1.45);
+        const other = [...map].filter(([, f]) => Math.sign(f) !== sign).map(([n]) => keys[n - keys[0].n]).filter(Boolean);
+        const boundary = other.length && points.length ? (Math.max(...other.map(k => sign * (k.slot + (k.isBlack ? .31 : .5)) * unit)) + points[0].x) / 2 : -Infinity;
+        const targetX = points.length ? Math.max(boundary + 1.74 * breadth, points.reduce((a, p) => a + p.x - (p.f - 2) * unit, 0) / points.length) : prev.center;
         const anyDark = points.some(p => p.dark);
-        const palmY = Math.min(h * (anyDark ? .76 : .795), h * .61 + 1.16 * u);
+        const targetY = Math.min(h * (anyDark ? .775 : .87), h * .64 + 1.36 * u);
+        const center = mix(prev?.center ?? targetX, targetX);
+        const palmY = mix(prev?.palmY ?? targetY + .24 * u, targetY);
+        const opacity = points.length ? mix(prev?.opacity ?? .54, 1) : prev.opacity * Math.pow(1 - ease, .55);
+        if (opacity < .015) {
+            state.poses.delete(sign);
+            continue;
+        }
         const tips = Array.from({ length: 5 }, (_, i) => {
             const hit = points.find(p => p.f === i);
             const a = points.filter(p => p.f < i).at(-1), b = points.find(p => p.f > i);
-            // Interpolate resting fingers between their neighbours, including inversions.
-            const x = hit?.x ?? (a && b ? a.x + (b.x - a.x) * (i - a.f) / (b.f - a.f) :
-                a ? a.x + (i - a.f) * unit : b ? b.x + (i - b.f) * unit : center);
-            const y = hit?.dark ? h * (.33 + .045 * depth) :
-                palmY - u * [.51, 1.47, 1.68, 1.48, 1][i] + (hit ? depth * .16 * u : 0);
-            return { x, y, hit };
+            const ideal = hit?.x ?? (a && b ? a.x + (b.x - a.x) * (i - a.f) / (b.f - a.f) :
+                a ? a.x + (i - a.f) * breadth : b ? b.x + (i - b.f) * breadth : targetX + (i - 2) * breadth);
+            const x = hit ? ideal : Math.max(ideal, boundary + (.4 + i * .5) * breadth);
+            const y = hit?.dark ? h * (.31 + .065 * depth) :
+                targetY - u * [.68, 1.64, 1.87, 1.69, 1.15][i] + (hit ? depth * .24 * u : 0);
+            const old = prev?.tips[i];
+            return { x: mix(old?.x ?? x, x), y: mix(old?.y ?? y - .28 * u, y), hit };
         });
+        state.poses.set(sign, { center, palmY, tips, opacity });
         c.save();
+        c.globalAlpha *= opacity;
         c.lineJoin = 'round';
         c.lineCap = 'round';
         if (prefs_ts_1.prefs.hands || force) {
@@ -1997,11 +2158,11 @@ function paintHands(c, w, h, size, oct, ns, guide, force = false, depth = 1) {
             palm.closePath();
             const digits = tips.map(({ x, y }, i) => {
                 const t = (x - center) / breadth, v = (y - palmY) / u;
-                const base = [-1.12, -.93, -.05, .78, 1.5][i];
+                const base = [-1.26, -.89, -.06, .75, 1.47][i];
                 const root = [1.32, .33, .24, .35, .66][i];
                 const spacing = Math.min(tips[i + 1]?.x - x || u, x - tips[i - 1]?.x || u);
-                const r = [.38, .34, .35, .33, .28][i] * (0, music_ts_1.clamp)(spacing / breadth + .22, .74, 1);
-                const dx = (0, music_ts_1.clamp)((base - t) * .42, -.35, .4);
+                const r = Math.min([.38, .34, .35, .33, .28][i], Math.max(.17, spacing / breadth * .45));
+                const dx = (0, music_ts_1.clamp)((base - t) * .32 + (i === 0 ? .13 : i === 4 ? -.08 : 0), -.44, .45);
                 const p = new Path2D();
                 p.moveTo(base - r - .075, root);
                 p.bezierCurveTo(base - r - .12, root - .44, t - r + dx, v + .54, t - r, v + .33);
@@ -2061,7 +2222,7 @@ function paintHands(c, w, h, size, oct, ns, guide, force = false, depth = 1) {
             for (const { x, y, hit } of tips) {
                 if (!hit)
                     continue;
-                const rr = (0, music_ts_1.clamp)(unit * .345, 5.5, Math.min(19, h * .1));
+                const rr = (0, music_ts_1.clamp)(unit * .34, 4.2, Math.min(18, h * .095));
                 const px = x * sign, py = y - rr - 2;
                 c.fillStyle = '#111721';
                 c.strokeStyle = ink;
@@ -2145,6 +2306,8 @@ exports.grandBank = {
 (function(exports, require){
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
+exports.banks = void 0;
+exports.zones = zones;
 exports.grandStrike = grandStrike;
 const kawaiBank_ts_1 = require("./kawaiBank.ts");
 const prefs_ts_1 = require("./prefs.ts");
@@ -2155,8 +2318,15 @@ const samples = new Map();
 // An offline context doesn't require a gesture or hold the sound device.
 const kawai = new Map();
 const keys = Object.keys(kawaiBank_ts_1.kawaiBank).map(Number);
-function loadKawai(ctx, pitch) {
-    const base = keys.reduce((best, n) => Math.abs(n - pitch) < Math.abs(best - pitch) ? n : best);
+// Resolve the closest recorded key once per piano key instead of scanning on each strike.
+function zones(roots) {
+    return Array.from({ length: 88 }, (_, i) => {
+        const pitch = 21 + i, base = roots.reduce((best, n) => Math.abs(n - pitch) < Math.abs(best - pitch) ? n : best);
+        return { base, rate: 2 ** ((pitch - base) / 12) };
+    });
+}
+exports.banks = [zones(Object.keys(grandBank_ts_1.grandBank).map(Number)), zones(keys)];
+function loadKawai(ctx, base) {
     if (!kawai.has(base)) {
         const data = atob(kawaiBank_ts_1.kawaiBank[base]), audio = ctx.createBuffer(1, data.length, 22050);
         const ch = audio.getChannelData(0);
@@ -2169,7 +2339,6 @@ function loadKawai(ctx, pitch) {
         }
         kawai.set(base, { audio, offset: 0, level: (0, music_ts_1.clamp)(.081 / Math.sqrt(energy / 4410), .25, 1.8) });
     }
-    return base;
 }
 async function prepare() {
     const ctx = new OfflineAudioContext(2, 1, 32000);
@@ -2198,19 +2367,21 @@ async function prepare() {
     await Promise.all([worker(), worker(), worker()]);
 }
 void prepare().catch(() => { });
-function grandStrike(ctx, out, pitch, at, velocity, hold, second = false) {
-    const base = second ? loadKawai(ctx, pitch) : 21 + Math.round((pitch - 21) / 3) * 3;
+function grandStrike(ctx, out, pitch, at, velocity, hold, second = false, level = 1, brightness = 1) {
+    const { base, rate } = exports.banks[Number(second)][pitch - 21];
+    if (second)
+        loadKawai(ctx, base);
     const sample = (second ? kawai : samples).get(base);
     if (!sample)
         return;
     const voice = ctx.createBufferSource(), gain = ctx.createGain(), tone = ctx.createBiquadFilter();
     const v = (0, music_ts_1.clamp)(velocity, .025, 1);
     voice.buffer = sample.audio;
-    voice.playbackRate.value = 2 ** ((pitch - base) / 12);
+    voice.playbackRate.value = rate;
     tone.type = 'lowpass';
-    tone.frequency.value = (0, music_ts_1.clamp)(850 + v * v * 13700 + Math.max(0, pitch - 53) * 105, 1200, 15500);
+    tone.frequency.value = (0, music_ts_1.clamp)((850 + v * v * 13700 + Math.max(0, pitch - 53) * 105) * brightness, 750, 15500);
     tone.Q.value = -2.3;
-    const peak = sample.level * (.035 + v ** 1.38) * 1.38;
+    const peak = level * sample.level * (.035 + v ** 1.38) * 1.38;
     gain.gain.setValueAtTime(0, at);
     gain.gain.linearRampToValueAtTime(peak, at + .001);
     voice.connect(tone).connect(gain).connect(out);
@@ -2235,13 +2406,20 @@ function grandStrike(ctx, out, pitch, at, velocity, hold, second = false) {
 (function(exports, require){
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.instrument = exports.Piano = exports.tones = void 0;
+exports.instrument = exports.Piano = exports.tones = exports.modeled = exports.blends = void 0;
 exports.strike = strike;
 exports.soundGraph = soundGraph;
 const music_ts_1 = require("./music.ts");
 const prefs_ts_1 = require("./prefs.ts");
 const grand_ts_1 = require("./grand.ts");
-exports.tones = ['Grand Piano', 'Kawai Grand', 'Studio piano', 'Felt piano', 'Bright piano', 'Electric piano', 'Upright model', 'Ambient piano', 'Soft studio', 'Reference piano'];
+// Crossfade two licensed instruments through the middle range of MIDI velocities.
+// Values are the transition center, filter multiplier and velocity exponent.
+exports.blends = {
+    'Dawn grand': [.48, .69, 1.1], 'Concert hall': [.61, 1.2, .9], 'Velvet grand': [.77, .44, 1.22],
+    'Pop grand': [.38, 1.48, .83], 'Rainfall grand': [.66, .84, 1.04]
+};
+exports.modeled = ['Music box', 'Glass harp', 'Bark electric', 'Vintage reed', 'Toy piano', 'Harpsichord'];
+exports.tones = ['Grand Piano', 'Kawai Grand', 'Studio piano', 'Felt piano', 'Bright piano', 'Electric piano', 'Upright model', 'Ambient piano', 'Soft studio', 'Reference piano', ...Object.keys(exports.blends), ...exports.modeled];
 function preferredTone() {
     try {
         const value = localStorage.getItem('chord-studio.tone');
@@ -2282,6 +2460,15 @@ function strike(ctx, output, pitch, at, velocity, tone, hold = 12) {
     return { stop };
 }
 function baseVoice(ctx, output, pitch, at, velocity, tone, hold) {
+    if (tone in exports.blends) {
+        const [center, brightness, curve] = exports.blends[tone];
+        const v = (0, music_ts_1.clamp)(velocity, .025, 1) ** curve;
+        const angle = (0, music_ts_1.clamp)((v - center) / .46 + .5, 0, 1) * Math.PI / 2;
+        const bright = angle > .001 ? (0, grand_ts_1.grandStrike)(ctx, output, pitch, at, v, hold, false, Math.sin(angle), brightness) : undefined;
+        const warm = angle < 1.57 || !bright ? (0, grand_ts_1.grandStrike)(ctx, output, pitch, at, v, hold, true, bright ? Math.cos(angle) : 1, brightness * .86) : undefined;
+        if (warm || bright)
+            return { stop: (at, fade) => { warm?.stop(at, fade); bright?.stop(at, fade); } };
+    }
     if (tone === 'Grand Piano' || tone === 'Kawai Grand') {
         const voice = (0, grand_ts_1.grandStrike)(ctx, output, pitch, at, velocity, hold, tone === 'Kawai Grand');
         if (voice)
@@ -2309,7 +2496,31 @@ function baseVoice(ctx, output, pitch, at, velocity, tone, hold) {
         osc.start(at);
         sounds.push({ osc, silence: at + tail * 3.4 + .02 });
     };
-    if (tone === 'Ambient piano' || tone === 'Soft studio') {
+    if (tone === 'Music box') {
+        layer([0, 1, .01, .2, .05, .02], 0, .88, decay * 1.4);
+        layer([0, 0, 0, 1, .18, 0, .6], 18, .35 * power, .28);
+    }
+    else if (tone === 'Glass harp') {
+        layer([0, 1, .05, .02], 0, .9, decay * 2);
+        layer([0, 1, .12, .015], 4, .22, decay * 2.3);
+    }
+    else if (tone === 'Bark electric') {
+        layer([0, 1, .08, .2, .06, .08], 0, .95, decay * 1.2);
+        layer([0, .01, .8, .15, .35, .23], 2, .66 * power, .32);
+    }
+    else if (tone === 'Vintage reed') {
+        layer([0, 1, .08, .41, .02, .15, .01, .06], -2, .92, decay);
+        layer([0, 1, .28, .05], 4, .31, .65);
+    }
+    else if (tone === 'Toy piano') {
+        layer([0, 1, .25, .06, .62, .09, .35], 5, .92, decay * .39);
+        layer([0, 0, 1, .2, .6], 32, .44, .15);
+    }
+    else if (tone === 'Harpsichord') {
+        layer([0, 1, .62, .43, .32, .24, .21, .19, .09, .08], 0, 1, decay * .72);
+        layer([0, .12, .21, .34, .45, .52, .7, .64, .55], 0, .68, .083);
+    }
+    else if (tone === 'Ambient piano' || tone === 'Soft studio') {
         layer([0, 1, .15, .06, .035, .007], 0, .88, decay * 1.3);
         layer([0, 1, .05, .06, .02], 1.5, .36, decay * 1.8);
         if (tone === 'Ambient piano')
@@ -2408,6 +2619,7 @@ class Piano {
     refreshSound = () => { };
     ctx;
     main;
+    output;
     score;
     gain = .68;
     selected = preferredTone();
@@ -2440,7 +2652,9 @@ class Piano {
             const ctx = this.ctx = new AudioContext({ latencyHint: 'interactive' });
             const main = this.main = ctx.createGain();
             main.gain.value = this.gain;
-            this.refreshSound = soundGraph(ctx, main, ctx.destination).apply;
+            this.output = ctx.createGain();
+            this.output.connect(ctx.destination);
+            this.refreshSound = soundGraph(ctx, main, this.output).apply;
         }
         if (this.ctx.state !== 'running')
             void this.ctx.resume().catch(() => this.unavailable());
@@ -3938,6 +4152,7 @@ exports.Beat = Beat;
 exports.SurfaceBeat = SurfaceBeat;
 exports.useCourse = useCourse;
 exports.Guide = Guide;
+const take_ts_1 = require("./take.ts");
 const Practice_tsx_1 = require("./Practice.tsx");
 const React = require("react");
 const controls_tsx_1 = require("./controls.tsx");
@@ -4043,12 +4258,22 @@ function Settings({ studio = false, changed }) {
                     toggle('falling', 'Falling notes on playback'),
                     slider('trailSpeed', 'Trail speed'),
                     slider('trailWidth', 'Trail width'),
+                    React.createElement("div", { className: "bankList" }, [
+                        ['Starlight', '#748bff', '#3549bb'], ['Solar', '#ffdb75', '#b16d16'], ['Aurora', '#65ffd0', '#188672'], ['Sakura', '#ff96c7', '#9d4385']
+                    ].map(([title, white, black]) => React.createElement("button", { key: title, style: { color: white }, "aria-pressed": white === p.white, onClick: () => (0, prefs_ts_1.customize)({ white, black, colors: true, glow: 68, stars: true, motion: true, dust: 70, eco: false }) }, title))),
+                    toggle('stars', 'Stardust'),
+                    slider('dust', 'Particle intensity'),
                     toggle('eco', 'Low performance mode'),
                     slider('glow', 'Glow'),
                     slider('opacity', 'Opacity'),
                     toggle('motion', 'Key motion and particles')),
                 tab === 2 && React.createElement(React.Fragment, null,
-                    React.createElement("div", { className: "bankList" }, audio_ts_1.tones.map(v => React.createElement("button", { key: v, "aria-pressed": audio_ts_1.instrument.tone === v, onClick: () => { audio_ts_1.instrument.tone = v; changed(); audio_ts_1.instrument.soundCheck(); } }, v === 'Grand Piano' ? 'Salamander Grand' : v))),
+                    React.createElement("div", { className: "soundShelf" }, audio_ts_1.tones.map(v => React.createElement("button", { key: v, "aria-label": v === 'Grand Piano' ? 'Salamander Grand' : v, "aria-pressed": audio_ts_1.instrument.tone === v, onClick: () => { audio_ts_1.instrument.tone = v; changed(); audio_ts_1.instrument.soundCheck(); } },
+                        React.createElement("span", null, v === 'Grand Piano' ? 'Salamander Grand' : v),
+                        React.createElement("small", null,
+                            v in audio_ts_1.blends ? 'Blend' : v === 'Grand Piano' || v === 'Kawai Grand' ? 'Sampled' : 'Model',
+                            " \u00B7 88")))),
+                    React.createElement("small", null, "Blends fade from Kawai to Salamander as you play harder."),
                     React.createElement("div", { className: "bankList" }, ['Dry', 'Studio', 'Hall'].map((v, i) => React.createElement("button", { key: v, onClick: () => { (0, prefs_ts_1.customize)({ space: [0, 26, 86][i], decay: [20, 59, 88][i], wet: [0, 11, 28][i] }); audio_ts_1.instrument.refreshSound(); } }, v))),
                     slider('velocity', 'MIDI touch sensitivity'),
                     slider('layer', 'String layer'),
@@ -4241,13 +4466,18 @@ function useCourse(held, bpm, expand, open) {
         return [];
     } });
     const original = coach_ts_1.lessons[lesson];
+    const song = original?.song, tempo = song?.bpm ?? bpm;
     const course = React.useMemo(() => {
         if (!original || !part)
             return original;
-        const steps = original.steps.map(t => {
+        const steps = [];
+        for (const t of original.steps) {
             const mask = t.fingers.map(f => Math.sign(f) === part);
-            return { ...t, keys: t.keys.filter((_, i) => mask[i]), fingers: t.fingers.filter((_, i) => mask[i]) };
-        }).filter(t => t.keys.length);
+            if (mask.includes(true))
+                steps.push({ ...t, keys: t.keys.filter((_, i) => mask[i]), fingers: t.fingers.filter((_, i) => mask[i]) });
+            else if (steps.length)
+                steps[steps.length - 1].beats += t.beats;
+        }
         return steps.length ? { ...original, steps } : original;
     }, [original, part]);
     const target = course?.steps[index];
@@ -4263,6 +4493,8 @@ function useCourse(held, bpm, expand, open) {
         wait(false);
         play(false);
         if (i >= 0) {
+            if (coach_ts_1.lessons[i]?.song)
+                translate(false);
             expand();
             (0, prefs_ts_1.customize)({ numbers: true, hands: true, why: true });
         }
@@ -4303,10 +4535,10 @@ function useCourse(held, bpm, expand, open) {
             }
             else
                 move(index + 1);
-        }, target.beats * 60000 / (bpm * speed));
+        }, target.beats * 60000 / (tempo * speed));
         return () => { clearTimeout(timer); ids.forEach(id => audio_ts_1.instrument.up(id)); };
-    }, [target, demo, bpm, speed]);
-    const button = React.createElement("button", { className: "teachBtn", "aria-pressed": lesson >= 0, onClick: () => start(lesson < 0 ? 0 : -1) },
+    }, [target, demo, tempo, speed]);
+    const button = React.createElement("button", { className: "teachBtn", "aria-pressed": lesson >= 0, onClick: () => start(lesson < 0 ? coach_ts_1.firstSong : -1) },
         React.createElement(controls_tsx_1.Icon, { id: "ListMusic", size: 15 }),
         "Learn");
     const hidden = demo ? blind : help === 2 || help === 1 && index % 2 === 1;
@@ -4318,11 +4550,17 @@ function useCourse(held, bpm, expand, open) {
                 progress.length,
                 "/",
                 coach_ts_1.lessons.length),
-            React.createElement("select", { "aria-label": "Lesson", value: lesson, onChange: e => start(+e.target.value) }, coach_ts_1.lessons.map((l, i) => React.createElement("option", { key: l.title, value: i },
-                i + 1,
-                ". ",
-                l.title,
-                progress.includes(i) ? ' ✓' : ''))),
+            React.createElement("select", { "aria-label": "Lesson", value: lesson, onChange: e => start(+e.target.value) },
+                React.createElement("optgroup", { label: "Original songs" }, coach_ts_1.lessons.slice(coach_ts_1.firstSong).map((l, i) => React.createElement("option", { key: l.title, value: i + coach_ts_1.firstSong },
+                    l.title,
+                    " \u00B7 ",
+                    l.song?.level,
+                    progress.includes(i + coach_ts_1.firstSong) ? ' ✓' : ''))),
+                React.createElement("optgroup", { label: "Technique drills" }, coach_ts_1.lessons.slice(0, coach_ts_1.firstSong).map((l, i) => React.createElement("option", { key: l.title, value: i },
+                    i + 1,
+                    ". ",
+                    l.title,
+                    progress.includes(i) ? ' ✓' : '')))),
             React.createElement("button", { onClick: () => present(false) }, demo ? 'Stop demo' : 'Watch demo'),
             !demo && React.createElement("button", { onClick: () => present(true) }, "Listen only"),
             React.createElement("select", { "aria-label": "Demo speed", value: speed, onChange: e => slow(+e.target.value) }, [.25, .5, .75, 1].map(n => React.createElement("option", { key: n, value: n },
@@ -4333,21 +4571,46 @@ function useCourse(held, bpm, expand, open) {
                 React.createElement("option", { value: 0 }, "Both hands"),
                 React.createElement("option", { value: -1 }, "Left only"),
                 React.createElement("option", { value: 1 }, "Right only")),
-            React.createElement("button", { "aria-pressed": thai, onClick: () => translate(!thai) }, "\u0E44\u0E17\u0E22"),
-            React.createElement("button", { onClick: () => open(lesson) }, "Open in Visualizer"),
+            hint && React.createElement("button", { "aria-pressed": thai, onClick: () => translate(!thai) }, "\u0E44\u0E17\u0E22"),
+            React.createElement("button", { onClick: () => open(lesson, part) }, "Open in Visualizer"),
             React.createElement("strong", null, done ? 'Complete' : (index + 1) + ' / ' + course.steps.length),
-            React.createElement("button", { onClick: () => start(done ? (lesson + 1) % coach_ts_1.lessons.length : lesson) }, done ? 'Next lesson' : 'Restart'),
+            React.createElement("button", { onClick: () => { if (done)
+                    start((lesson + 1) % coach_ts_1.lessons.length);
+                else {
+                    start(lesson);
+                    choose(part);
+                    hints(help);
+                } } }, done ? 'Next lesson' : 'Restart'),
             React.createElement("button", { "aria-label": "Close lesson", onClick: () => start(-1) }, "\u00D7")),
+        song && !hidden && React.createElement("div", { className: "songGuide" },
+            React.createElement("b", null, target.chord),
+            React.createElement("span", null,
+                "Voicing ",
+                React.createElement("strong", null, target.voicing?.map(music_ts_1.note).join(' · '))),
+            React.createElement("span", null,
+                "Bar ",
+                (target.measure ?? 0) + 1,
+                "/",
+                song.bars.length,
+                " \u00B7 ",
+                Math.round(tempo * speed),
+                " BPM"),
+            React.createElement("span", null,
+                "LH ",
+                song.bass.filter(Boolean).join(' → '),
+                " \u00B7 ",
+                part === 1 ? 'melody only' : target.position ? 'now ' + target.position : 'rest'),
+            React.createElement("button", { onClick: () => (0, take_ts_1.saveFile)(new Blob([JSON.stringify(song, null, 2)], { type: 'application/json' }), song.title + '.json') }, "Song JSON")),
         !hidden && React.createElement("div", { className: "courseWhy" }, thai && hint ? hint : course.why),
         React.createElement("div", { className: "lessonNotes" }, done ? 'Well played. ' + (misses.length ? 'Review steps ' + misses.map(i => i + 1).join(', ') : 'No wrong keys.') : hidden ? (demo ? 'Listen closely' : waiting ? 'Release' : held.length && !correct ? 'Try again' : 'Play from memory') : (demo ? 'Watch' : waiting ? 'Release' : held.length && !correct ? 'Try again' : 'Play') + '  ·  ' + target.keys.map((n, i) => (0, music_ts_1.note)(n) + ' (' + (target.fingers[i] < 0 ? 'L' : 'R') + Math.abs(target.fingers[i]) + ')').join('  +  ')),
         React.createElement("div", { className: "lessonMeter" },
             React.createElement("i", { style: { width: ((index + Number(done)) / course.steps.length * 100) + '%' } })));
-    return { button, panel, start, hidden: !!course && hidden, close: () => start(-1), target: done || hidden ? undefined : target, explanation: thai ? hint : course?.why, demo };
+    return { button, panel, start, song, hidden: !!course && hidden, close: () => start(-1), target: done || hidden ? undefined : target, explanation: thai ? hint : course?.why, demo };
 }
 function Guide({ notes, guide, explanation }) {
     const p = (0, prefs_ts_1.usePrefs)(), active = guide?.keys || notes;
     const fingers = (0, coach_ts_1.fingeringFor)(active, guide);
-    const why = explanation || (active.length === 3 ? 'Use 1, 3 and 5 for a relaxed triad. Your other two fingers rest over the gaps.' : active.length === 1 ? 'Start with a relaxed thumb. Choose another finger if it makes the next move easier.' : 'Choose a comfortable position. For a wide reach, divide the notes between both hands.');
+    const why = explanation || (active.length === 3 ? 'Use 1, 3 and 5 for a relaxed triad. Your other two fingers rest over the gaps.' : active.length === 1 ? 'Keep your wrist relaxed. The suggested position covers C through G and shifts for A and B. Use a longer finger on black keys.' : 'Choose a comfortable position. For a wide reach, divide the notes between both hands.');
     if (!active.length)
         return null;
     return React.createElement(React.Fragment, null,
@@ -4406,14 +4669,119 @@ function Demo({ notes, guide }) {
 (function(exports, require){
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
+exports.Stardust = Stardust;
+const React = require("react");
+const music_ts_1 = require("./music.ts");
+const prefs_ts_1 = require("./prefs.ts");
+// A deterministic stream per active key. No DOM node or timer per particle.
+function Stardust({ notes, size, oct }) {
+    const p = (0, prefs_ts_1.usePrefs)(), canvas = React.useRef(null);
+    const active = React.useRef([]), latest = React.useRef(notes);
+    latest.current = notes;
+    const kick = React.useRef(() => { });
+    React.useLayoutEffect(() => {
+        const el = canvas.current, c = el.getContext('2d');
+        const { keys, whiteCount } = (0, music_ts_1.keyLayout)(size, oct);
+        let frame = 0, stamp = -100, w = 0, h = 0;
+        const glow = new Map();
+        function resize() {
+            w = el.clientWidth;
+            h = el.clientHeight;
+            const dpr = Math.min(2, devicePixelRatio);
+            el.width = w * dpr;
+            el.height = h * dpr;
+            c.setTransform(dpr, 0, 0, dpr, 0, 0);
+            glow.clear();
+        }
+        function draw(t) {
+            frame = 0;
+            if (t - stamp < 15) {
+                frame = requestAnimationFrame(draw);
+                return;
+            }
+            stamp = t;
+            c.clearRect(0, 0, w, h);
+            active.current = active.current.filter(a => t - a.end < 930);
+            c.globalCompositeOperation = 'lighter';
+            const density = Math.min(60, Math.ceil(650 / Math.max(1, active.current.length)));
+            const count = Math.ceil(density * p.dust / 100);
+            for (const a of active.current) {
+                const x = a.x * w, age = t - a.born, release = Math.max(0, t - a.end);
+                const r = Math.max(14, Math.min(55, w / whiteCount * 1.7));
+                if (!glow.has(a.ink)) {
+                    const g = c.createRadialGradient(0, 0, 0, 0, 0, r);
+                    g.addColorStop(0, 'white');
+                    g.addColorStop(.21, a.ink + 'e8');
+                    g.addColorStop(1, a.ink + '00');
+                    glow.set(a.ink, g);
+                }
+                c.save();
+                c.translate(x, h - 9);
+                c.globalAlpha = p.dust * .009 * Math.max(0, 1 - release / 260);
+                c.fillStyle = glow.get(a.ink);
+                c.fillRect(-r, -r, 2 * r, 2 * r);
+                for (let i = 0; i < count; i++) {
+                    const seed = i * 137.5 + a.n * 7;
+                    const life = 520 + ((i * 97) % 400);
+                    const phase = (age + i / count * life) % life;
+                    if (phase > age + 65 || phase < release)
+                        continue;
+                    const f = phase / life;
+                    const dx = Math.sin(seed + f * 3.2) * r * (.17 + f * .64) + Math.cos(seed * .31) * r * f * .28;
+                    const y = -f * (h - 13) * (.65 + .33 * Math.abs(Math.cos(seed)));
+                    const sz = (1 - f) * (1.3 + i % 4 * .5);
+                    c.globalAlpha = (1 - f) ** 1.3 * (.62 + .36 * Math.cos(seed + t / 103));
+                    c.fillStyle = i % 3 ? a.ink : '#ffffff';
+                    c.fillRect(dx, y, sz, sz);
+                    if (i % 13 === 0) {
+                        c.fillRect(dx - sz, y, sz * 3, .8);
+                        c.fillRect(dx, y - sz, .8, sz * 3);
+                    }
+                }
+                c.restore();
+            }
+            if (active.current.length)
+                frame = requestAnimationFrame(draw);
+        }
+        kick.current = () => {
+            const now = performance.now(), live = new Set(latest.current);
+            for (const a of active.current)
+                if (!live.has(a.n) && a.end === Infinity)
+                    a.end = now;
+            for (const n of live) {
+                const k = keys[n - keys[0].n];
+                if (!k || active.current.some(a => a.n === n && a.end === Infinity))
+                    continue;
+                const key = el.parentElement?.querySelector('[data-note="' + n + '"]');
+                const ink = key ? getComputedStyle(key).getPropertyValue('--ink').trim() : '';
+                active.current.push({ n, x: (k.slot + (k.isBlack ? .31 : .5)) / whiteCount, born: now, end: Infinity, ink: /^#[a-f0-9]{6}$/i.test(ink) ? ink : p.white });
+            }
+            active.current = active.current.slice(-96);
+            if (!frame && active.current.length)
+                frame = requestAnimationFrame(draw);
+        };
+        resize();
+        const observer = new ResizeObserver(resize);
+        observer.observe(el);
+        return () => { cancelAnimationFrame(frame); observer.disconnect(); active.current = []; };
+    }, [size, oct, p]);
+    React.useLayoutEffect(() => kick.current(), [notes.join(','), size, oct, p]);
+    return React.createElement("canvas", { ref: canvas, className: "starStream", "aria-hidden": "true" });
+}
+
+})(modules["./Stardust.tsx"]={},load);
+(function(exports, require){
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
 exports.Keyboard = Keyboard;
 exports.Display = Display;
+const Stardust_tsx_1 = require("./Stardust.tsx");
 const React = require("react");
 const music_ts_1 = require("./music.ts");
 const coach_ts_1 = require("./coach.ts");
 const prefs_ts_1 = require("./prefs.ts");
 const controls_tsx_1 = require("./controls.tsx");
-function Keyboard({ tails = [], guide, size, octave, active, held, labels, typing, base, press, release, shift, resize, toggleLabels, toggleTyping, sustain, pedal }) {
+function Keyboard({ performing = false, tails = [], guide, size, octave, active, held, labels, typing, base, press, release, shift, resize, toggleLabels, toggleTyping, sustain, pedal }) {
     const { keys, whiteCount } = React.useMemo(() => (0, music_ts_1.keyLayout)(size, octave), [size, octave]);
     const p = (0, prefs_ts_1.usePrefs)(), canvas = React.useRef(null);
     const ns = held.length ? held : [...active.keys()];
@@ -4426,20 +4794,18 @@ function Keyboard({ tails = [], guide, size, octave, active, held, labels, typin
         const paint = () => {
             cancelAnimationFrame(animation);
             const w = el.clientWidth, h = el.clientHeight;
-            el.width = w * 2;
-            el.height = h * 2;
-            const c = el.getContext('2d');
-            c.scale(2, 2);
-            if (!p.motion || p.eco || matchMedia('(prefers-reduced-motion: reduce)').matches || !ns.length) {
-                (0, coach_ts_1.paintHands)(c, w, h, size, octave, ns, guide);
-                return;
+            if (el.width !== w * 2 || el.height !== h * 2) {
+                el.width = w * 2;
+                el.height = h * 2;
             }
+            const c = el.getContext('2d');
+            c.setTransform(2, 0, 0, 2, 0, 0);
             const t = performance.now();
+            const animate = p.motion && !p.eco && !matchMedia('(prefers-reduced-motion: reduce)').matches;
             const frame = () => {
-                const ratio = Math.min(1, (performance.now() - t) / 108);
                 c.clearRect(0, 0, w, h);
-                (0, coach_ts_1.paintHands)(c, w, h, size, octave, ns, guide, false, 1 - (1 - ratio) ** 3);
-                if (ratio < 1)
+                (0, coach_ts_1.paintHands)(c, w, h, size, octave, ns, guide);
+                if (animate && performance.now() - t < 310)
                     animation = requestAnimationFrame(frame);
             };
             frame();
@@ -4448,7 +4814,7 @@ function Keyboard({ tails = [], guide, size, octave, active, held, labels, typin
         const obs = new ResizeObserver(paint);
         obs.observe(el);
         return () => { cancelAnimationFrame(animation); obs.disconnect(); };
-    }, [size, octave, ns.join(','), guide, p]);
+    }, [size, octave, ns.join(','), guide?.keys.join(','), guide?.fingers.join(','), p]);
     const pointers = React.useRef(new Map());
     const first = (0, music_ts_1.anchor)(size, octave);
     const [focus, setFocus] = React.useState(60);
@@ -4504,9 +4870,10 @@ function Keyboard({ tails = [], guide, size, octave, active, held, labels, typin
                         release('focus' + n); }, onClick: e => { if (e.detail === 0) {
                         press('focus' + n, n);
                         window.setTimeout(() => release('focus' + n), 360);
-                    } }, className: 'pkey ' + (isBlack ? 'black' : 'white') + (selected ? ' selected' : '') + (on ? ' held' : '') + (letter ? ' mapped' : '') + (p.tails && !on && tails.includes(n) ? ' ringing' : '') + (guide?.keys.includes(n) ? ' targetKey' : guide && on ? ' wrongKey' : ''), style: { ...(p.split && n < 60 ? { '--ink': isBlack ? '#147567' : '#7de4ce' } : {}), width: (isBlack ? .62 : 1) * 100 / whiteCount + '%', left: slot * 100 / whiteCount + '%' } },
+                    } }, className: 'pkey ' + (isBlack ? 'black' : 'white') + (selected ? ' selected' : '') + (on ? ' held' : '') + (letter ? ' mapped' : '') + (p.tails && !on && tails.includes(n) ? ' ringing' : '') + (performing && (guide?.keys.includes(n) || selected) ? ' litDemo' : '') + (guide?.keys.includes(n) ? ' targetKey' : guide && on ? ' wrongKey' : ''), style: { ...(p.split && n < 60 ? { '--ink': isBlack ? '#147567' : '#7de4ce' } : {}), width: (isBlack ? .62 : 1) * 100 / whiteCount + '%', left: slot * 100 / whiteCount + '%' } },
                     React.createElement("span", null, legend));
             }),
+            p.stars && p.dust > 0 && !p.eco && p.motion && !matchMedia('(prefers-reduced-motion: reduce)').matches && React.createElement(Stardust_tsx_1.Stardust, { size: size, oct: octave, notes: held.length ? held : performing ? (guide?.keys ?? ns) : [] }),
             (p.numbers || p.hands) && React.createElement("canvas", { className: "hands", ref: canvas, "aria-label": "Suggested finger positions" })),
         React.createElement("div", { className: "piano-options row" },
             React.createElement("div", { className: "group range" },
@@ -4900,7 +5267,7 @@ function drawRoll(c, f) {
     const time = music?.at ?? now;
     const windowSec = 3.8 * (music?.t.speed || 1) * 2 ** ((50 - prefs_ts_1.prefs.trailSpeed) / 50);
     const px = edge / windowSec;
-    for (let i = 0; prefs_ts_1.prefs.motion && !prefs_ts_1.prefs.eco && i < 69; i++) {
+    for (let i = 0; prefs_ts_1.prefs.motion && prefs_ts_1.prefs.stars && !prefs_ts_1.prefs.eco && i < prefs_ts_1.prefs.dust; i++) {
         const y = ((Math.sin(i * 109) * .5 + .5) * edge - (time % 120) * (1 + i % 6) * edge / 120 + edge * 8) % edge;
         c.fillStyle = i % 4 ? '#ffffff35' : '#ffffff72';
         c.fillRect((i * 1.618 % 1) * w, y, 1 + i % 2, 1 + i % 2);
@@ -4952,7 +5319,7 @@ function drawRoll(c, f) {
         c.fillStyle = glow;
         c.fillRect(center - r, edge - r, r * 2, r);
         c.globalAlpha = 1;
-        for (let i = 0; prefs_ts_1.prefs.motion && !prefs_ts_1.prefs.eco && i < 12; i++) {
+        for (let i = 0; prefs_ts_1.prefs.motion && prefs_ts_1.prefs.stars && !prefs_ts_1.prefs.eco && i < prefs_ts_1.prefs.dust * .42; i++) {
             const age = (time * (.7 + i % 3 * .18) + i * .366 + n) % 1;
             c.globalAlpha = (1 - age) * .95;
             c.fillStyle = i % 3 ? color : 'white';
@@ -5052,7 +5419,7 @@ function drawRoll(c, f) {
     if (film && (prefs_ts_1.prefs.hands || prefs_ts_1.prefs.numbers)) {
         c.save();
         c.translate(0, edge);
-        (0, coach_ts_1.paintHands)(c, w, h - edge, f.count, f.oct, [...colorMap.keys()], lesson);
+        (0, coach_ts_1.paintHands)(c, w, h - edge, f.count, f.oct, [...colorMap.keys()], lesson, false, 1, time * 1000);
         c.restore();
     }
     c.save();
@@ -5079,6 +5446,452 @@ function drawRoll(c, f) {
 }
 
 })(modules["./roll.ts"]={},load);
+(function(exports, require){
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.formats = exports.whole = void 0;
+exports.mime = mime;
+exports.keyboardFrame = keyboardFrame;
+exports.beginCapture = beginCapture;
+const audio_ts_1 = require("./audio.ts");
+const prefs_ts_1 = require("./prefs.ts");
+const music_ts_1 = require("./music.ts");
+const roll_ts_1 = require("./roll.ts");
+exports.whole = { x: 0, y: 0, w: 1, h: 1 };
+exports.formats = {
+    WebM: ['video/webm;codecs=vp8,opus', 'video/webm;codecs=vp9,opus', 'video/webm'],
+    MP4: ['video/mp4;codecs=avc1.42002a,mp4a.40.2', 'video/mp4']
+};
+function mime(format) {
+    return exports.formats[format].find(t => typeof MediaRecorder !== 'undefined' && MediaRecorder.isTypeSupported(t));
+}
+const tabId = globalThis.crypto?.randomUUID?.();
+let verifyTab = false;
+try {
+    const devices = navigator.mediaDevices;
+    if (tabId && devices?.setCaptureHandleConfig && location.protocol === 'https:') {
+        devices.setCaptureHandleConfig({ handle: tabId, permittedOrigins: [location.origin], exposeOrigin: false });
+        verifyTab = true;
+    }
+}
+catch { /* Browsers without Capture Handle still show the source chooser. */ }
+// Draw the key bed without reading pixels from the desktop. The hand and
+// stardust canvases are shared with the live keyboard, even on small screens.
+function keyboardFrame(c) {
+    let bed = null;
+    let keys = [], dust = null, hands = null;
+    const w = c.canvas.width, h = c.canvas.height;
+    return () => {
+        if (!bed?.isConnected || keys.length !== bed.querySelectorAll('.pkey').length || keys[0] !== bed.querySelector('.pkey')) {
+            bed = document.querySelector('.key-bed');
+            keys = bed ? [...bed.querySelectorAll('.pkey')] : [];
+        }
+        c.fillStyle = '#0c0e15';
+        c.fillRect(0, 0, w, h);
+        if (!bed || !keys.length)
+            return;
+        dust = bed.querySelector('.starStream');
+        hands = bed.querySelector('.hands');
+        const srcW = bed.clientWidth, srcH = bed.clientHeight;
+        if (!srcW || !srcH)
+            return;
+        const kh = Math.min(h * .66, srcH * w / srcW);
+        const edge = h - kh;
+        const bg = c.createLinearGradient(0, 0, 0, edge);
+        bg.addColorStop(0, '#070913');
+        bg.addColorStop(1, '#1a1d2c');
+        c.fillStyle = bg;
+        c.fillRect(0, 0, w, edge);
+        const pressed = [];
+        for (const dark of [false, true]) {
+            const height = kh * (dark ? .62 : 1);
+            const fill = c.createLinearGradient(0, edge, 0, edge + height);
+            fill.addColorStop(0, dark ? '#07080a' : '#afafb7');
+            fill.addColorStop(.29, dark ? '#292b30' : '#f4f5fc');
+            fill.addColorStop(1, dark ? '#0b0c0e' : '#f7f5ec');
+            for (const key of keys) {
+                if (key.classList.contains('black') !== dark)
+                    continue;
+                const x = parseFloat(key.style.left) * w / 100, width = parseFloat(key.style.width) * w / 100;
+                const on = key.matches('.held,.litDemo'), target = key.classList.contains('targetKey');
+                const color = (!prefs_ts_1.prefs.colors && key.style.getPropertyValue('--ink')) || (dark ? prefs_ts_1.prefs.black : prefs_ts_1.prefs.white);
+                if (on)
+                    pressed.push((0, music_ts_1.note)(Number(key.dataset.note)));
+                c.fillStyle = on ? color : fill;
+                c.shadowBlur = on ? prefs_ts_1.prefs.glow * .42 : dark ? 6 : 0;
+                c.shadowColor = on ? color : '#000b';
+                c.beginPath();
+                c.roundRect(x + 1, edge, width - 2, height - 2, [0, 0, 4, 4]);
+                c.fill();
+                c.shadowBlur = 0;
+                if (target) {
+                    c.strokeStyle = '#6bffd1';
+                    c.lineWidth = 2;
+                    c.stroke();
+                }
+                const label = key.textContent;
+                if (label && width > 14) {
+                    c.font = 'bold ' + Math.min(28, width * .42) + 'px system-ui';
+                    c.textAlign = 'center';
+                    c.fillStyle = dark ? 'white' : '#262932';
+                    c.fillText(label, x + width / 2, edge + height - 14, width - 2);
+                }
+            }
+        }
+        if (pressed.length) {
+            c.font = '600 ' + Math.round(h * .046) + 'px system-ui';
+            c.textAlign = 'center';
+            c.fillStyle = '#fff3d6';
+            c.fillText(pressed.join('   '), w / 2, edge * .36, w * .88);
+        }
+        if (dust?.width && dust.height) {
+            const dh = Math.min(edge + 10, dust.height * w / dust.width);
+            c.drawImage(dust, 0, edge - dh + 8, w, dh);
+        }
+        if (hands?.width && hands.height)
+            c.drawImage(hands, 0, edge, w, kh);
+        if (roll_ts_1.scene.watermark) {
+            c.font = '500 ' + h * .022 + 'px system-ui';
+            c.textAlign = 'right';
+            c.fillStyle = '#fff9';
+            c.fillText(roll_ts_1.scene.watermark, w - 25, 42, w * .45);
+        }
+    };
+}
+function fit(c, video, a) {
+    const sw = video.videoWidth * a.w, sh = video.videoHeight * a.h;
+    if (!sw || !sh || video.readyState < 2)
+        return;
+    const { width: w, height: h } = c.canvas, scale = Math.min(w / sw, h / sh);
+    c.fillStyle = '#0a0c11';
+    c.fillRect(0, 0, w, h);
+    c.drawImage(video, video.videoWidth * a.x, video.videoHeight * a.y, sw, sh, (w - sw * scale) / 2, (h - sh * scale) / 2, sw * scale, sh * scale);
+}
+async function beginCapture(opts, finish, signal) {
+    const type = mime(opts.format);
+    if (!type)
+        throw Error('This format is unavailable. Choose another format.');
+    const ctx = audio_ts_1.instrument.wake(), out = audio_ts_1.instrument.output;
+    const keyboard = opts.region === 'Keyboard only';
+    const sources = [];
+    let monitor, frame = 0, done = false, rec;
+    let bus, mic;
+    const release = () => {
+        cancelAnimationFrame(frame);
+        if (monitor) {
+            monitor.pause();
+            monitor.srcObject = null;
+        }
+        if (bus) {
+            try {
+                out.disconnect(bus);
+            }
+            catch { /* already released */ }
+        }
+        mic?.disconnect();
+        sources.forEach(s => s.getTracks().forEach(t => t.stop()));
+    };
+    const add = (s) => {
+        sources.push(s);
+        if (signal.aborted) {
+            release();
+            throw Error('Cancelled');
+        }
+        return s;
+    };
+    signal.addEventListener('abort', () => { if (rec && rec.state !== 'inactive')
+        rec.stop(); release(); }, { once: true });
+    try {
+        const canvas = document.createElement('canvas');
+        canvas.height = opts.height;
+        canvas.width = opts.height * 16 / 9;
+        const c = canvas.getContext('2d', { alpha: false });
+        let draw = keyboardFrame(c);
+        if (!keyboard) {
+            if (!navigator.mediaDevices?.getDisplayMedia)
+                throw Error('Screen sharing is unavailable. Use Keyboard only.');
+            const shared = add(await navigator.mediaDevices.getDisplayMedia({
+                video: { displaySurface: 'browser', frameRate: opts.fps }, audio: false, preferCurrentTab: true,
+                selfBrowserSurface: 'include', surfaceSwitching: 'exclude'
+            }));
+            const track = shared.getVideoTracks()[0];
+            const source = track.getSettings().displaySurface;
+            if ((source && source !== 'browser') || (verifyTab && track.getCaptureHandle && track.getCaptureHandle()?.handle !== tabId)) {
+                throw Error('Select this Chord Studio tab in the sharing prompt.');
+            }
+            monitor = document.createElement('video');
+            monitor.muted = true;
+            monitor.playsInline = true;
+            monitor.srcObject = shared;
+            await monitor.play();
+            draw = () => fit(c, monitor, opts.region === 'Full app' ? exports.whole : opts.area);
+            track.onended = () => { if (rec && rec.state !== 'inactive')
+                rec.stop(); };
+        }
+        else if (!document.querySelector('.key-bed'))
+            throw Error('Open a piano before starting keyboard capture.');
+        bus = ctx.createMediaStreamDestination();
+        out.connect(bus);
+        sources.push(bus.stream);
+        if (opts.mic) {
+            if (!navigator.mediaDevices?.getUserMedia)
+                throw Error('Microphone unavailable. Turn off the microphone option or use HTTPS.');
+            const input = add(await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true }, video: false }));
+            mic = ctx.createMediaStreamSource(input);
+            const gain = ctx.createGain();
+            gain.gain.value = .68;
+            mic.connect(gain).connect(bus);
+        }
+        if (signal.aborted || sources.some(s => !s.active))
+            throw Error('Capture was cancelled.');
+        draw();
+        const stream = add(canvas.captureStream(opts.fps));
+        stream.addTrack(bus.stream.getAudioTracks()[0]);
+        const recorder = rec = new MediaRecorder(stream, { mimeType: type, videoBitsPerSecond: opts.mbps * 1e6, audioBitsPerSecond: 192000 });
+        const chunks = [];
+        let previous = -1000, bytes = 0, warning = '';
+        recorder.ondataavailable = e => {
+            if (!e.data.size)
+                return;
+            chunks.push(e.data);
+            bytes += e.data.size;
+            if (bytes > 480000000 && recorder.state !== 'inactive') {
+                warning = 'Saved at the 480 MB limit. Start another clip to continue.';
+                recorder.stop();
+            }
+        };
+        recorder.onerror = () => { warning = 'Encoding failed. Try a smaller frame size or WebM.'; release(); };
+        recorder.onstop = () => {
+            if (done)
+                return;
+            done = true;
+            release();
+            if (!signal.aborted)
+                finish(bytes ? new Blob(chunks, { type: recorder.mimeType || type }) : undefined, warning);
+        };
+        function paint(t) {
+            if (recorder.state === 'inactive')
+                return;
+            if (recorder.state === 'recording' && t - previous >= 1000 / opts.fps - 2) {
+                draw();
+                previous = t;
+            }
+            frame = requestAnimationFrame(paint);
+        }
+        recorder.start(1000);
+        frame = requestAnimationFrame(paint);
+        return recorder;
+    }
+    catch (e) {
+        release();
+        throw e;
+    }
+}
+
+})(modules["./capture.ts"]={},load);
+(function(exports, require){
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.ScreenButton = ScreenButton;
+exports.Recorder = Recorder;
+const React = require("react");
+const controls_tsx_1 = require("./controls.tsx");
+const capture_ts_1 = require("./capture.ts");
+const eventName = 'chord-studio:record';
+const base = { region: 'Keyboard only', area: capture_ts_1.whole, mic: false, fps: 60, height: 1080, mbps: 12, format: 'WebM' };
+const clock = (ms) => [Math.floor(ms / 60000), Math.floor(ms / 1000) % 60].map(x => String(x).padStart(2, '0')).join(':');
+function ScreenButton() {
+    return React.createElement("button", { className: "screenButton", title: "Screen recorder", "aria-label": "Screen recorder", onClick: () => window.dispatchEvent(new Event(eventName)) },
+        React.createElement("i", null),
+        React.createElement("span", null, "Capture"));
+}
+function Crop({ value, set, close }) {
+    const origin = React.useRef();
+    const ref = React.useRef(null);
+    React.useEffect(() => { const el = ref.current; el.showModal(); return () => el.close(); }, []);
+    const pct = (n) => n * 100 + '%';
+    return React.createElement("dialog", { className: "cropSelect", ref: ref, "aria-label": "Choose capture area", onCancel: close },
+        React.createElement("div", { className: "cropPlane", onPointerDown: e => {
+                e.currentTarget.setPointerCapture(e.pointerId);
+                origin.current = [e.clientX / innerWidth, e.clientY / innerHeight];
+            }, onPointerMove: e => {
+                if (!origin.current || !e.currentTarget.hasPointerCapture(e.pointerId))
+                    return;
+                const [x, y] = origin.current, u = Math.min(1, Math.max(0, e.clientX / innerWidth)), v = Math.min(1, Math.max(0, e.clientY / innerHeight));
+                set({ x: Math.min(x, u), y: Math.min(y, v), w: Math.abs(x - u), h: Math.abs(y - v) });
+            }, onPointerUp: () => { origin.current = undefined; } },
+            React.createElement("div", { style: { left: pct(value.x), top: pct(value.y), width: pct(value.w), height: pct(value.h) } })),
+        React.createElement("div", { className: "cropTools" },
+            React.createElement("span", null,
+                "Drag a rectangle \u00B7 ",
+                Math.round(value.w * innerWidth),
+                " \u00D7 ",
+                Math.round(value.h * innerHeight)),
+            React.createElement("button", { className: "soft", onClick: () => set(capture_ts_1.whole) }, "Reset"),
+            React.createElement("button", { className: "primary", disabled: value.w * innerWidth < 64 || value.h * innerHeight < 64, onClick: close }, "Use region")));
+}
+function Recorder() {
+    const [panel, open] = React.useState(false), [crop, select] = React.useState(false);
+    const [opts, set] = React.useState(() => ({ ...base, format: (0, capture_ts_1.mime)('WebM') ? 'WebM' : 'MP4' }));
+    const [state, status] = React.useState('idle');
+    const [error, say] = React.useState(''), [url, link] = React.useState(''), [filename, name] = React.useState('');
+    const [ms, tick] = React.useState(0), [quiet, hide] = React.useState(false);
+    const startTime = React.useRef(0), elapsed = React.useRef(0);
+    const recorder = React.useRef(), job = React.useRef();
+    const [preview, view] = React.useState(false);
+    React.useEffect(() => () => {
+        if (url)
+            URL.revokeObjectURL(url);
+    }, [url]);
+    React.useEffect(() => () => job.current?.abort(), []);
+    function stop() {
+        const r = recorder.current;
+        if (!r || r.state === 'inactive')
+            return;
+        status('saving');
+        r.stop();
+    }
+    function pause() {
+        const r = recorder.current;
+        if (!r)
+            return;
+        if (r.state === 'recording') {
+            elapsed.current += performance.now() - startTime.current;
+            r.pause();
+            tick(elapsed.current);
+            status('paused');
+        }
+        else if (r.state === 'paused') {
+            startTime.current = performance.now();
+            r.resume();
+            status('recording');
+        }
+    }
+    React.useEffect(() => {
+        const show = () => { if (state === 'idle') {
+            say('');
+            open(true);
+        }
+        else
+            hide(false); };
+        const key = (e) => {
+            if (!e.altKey || !e.shiftKey || !['KeyS', 'KeyP', 'KeyH'].includes(e.code) || state === 'idle' || e.repeat)
+                return;
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            if (e.code === 'KeyS')
+                stop();
+            else if (e.code === 'KeyP')
+                pause();
+            else
+                hide(h => !h);
+        };
+        const visibility = () => { if (document.hidden && recorder.current?.state === 'recording')
+            pause(); };
+        window.addEventListener(eventName, show);
+        window.addEventListener('keydown', key, true);
+        document.addEventListener('visibilitychange', visibility);
+        const id = state === 'recording' ? setInterval(() => tick(elapsed.current + performance.now() - startTime.current), 225) : undefined;
+        return () => { clearInterval(id); window.removeEventListener(eventName, show); window.removeEventListener('keydown', key, true); document.removeEventListener('visibilitychange', visibility); };
+    }, [state]);
+    function option(p) { set(v => ({ ...v, ...p })); }
+    async function start() {
+        const task = job.current = new AbortController();
+        say('');
+        open(false);
+        status('starting');
+        tick(0);
+        elapsed.current = 0;
+        hide(false);
+        try {
+            const r = await (0, capture_ts_1.beginCapture)(opts, (file, warning) => {
+                recorder.current = undefined;
+                job.current = undefined;
+                status('idle');
+                open(true);
+                if (!file) {
+                    say(warning || 'No data received. Keep the tab visible and try again.');
+                    return;
+                }
+                const next = URL.createObjectURL(file), title = 'Chord-Studio-' + new Date().toISOString().replace(/[:.]/g, '-') + (file.type.includes('mp4') ? '.mp4' : '.webm');
+                link(next);
+                name(title);
+                say(warning || '');
+                view(true);
+            }, task.signal);
+            if (task.signal.aborted)
+                return;
+            recorder.current = r;
+            startTime.current = performance.now();
+            status('recording');
+        }
+        catch (e) {
+            if (task.signal.aborted)
+                return;
+            status('idle');
+            open(true);
+            say(e instanceof DOMException ? 'Capture unavailable. Check browser permissions, the selected tab and the format.' : e instanceof Error ? e.message : 'Cannot start capture.');
+        }
+    }
+    if (crop)
+        return React.createElement(Crop, { value: opts.area, set: area => option({ area }), close: () => select(false) });
+    if (panel)
+        return React.createElement(controls_tsx_1.Dialog, { title: preview ? 'Recording ready' : 'Screen recorder', close: () => open(false) }, preview && url ? React.createElement("div", { className: "screenSetup" },
+            React.createElement("video", { controls: true, playsInline: true, src: url }),
+            React.createElement("small", null, filename),
+            error && React.createElement("p", { role: "alert" }, error),
+            React.createElement("a", { className: "primary saveClip", href: url, download: filename }, "Download recording"),
+            React.createElement("p", null, "Save before leaving the page. Your next completed recording replaces this preview."),
+            React.createElement("button", { className: "soft", onClick: () => { say(''); view(false); } }, "New recording")) : React.createElement("div", { className: "screenSetup" },
+            React.createElement("div", { className: "sourceTabs" }, ['Keyboard only', 'Full app', 'Custom area'].map(region => React.createElement("button", { key: region, "aria-pressed": opts.region === region, onClick: () => option({ region }) }, region))),
+            opts.region === 'Custom area' && React.createElement("button", { className: "soft", onClick: () => select(true) },
+                "Select region \u00B7 ",
+                Math.round(opts.area.w * innerWidth),
+                " \u00D7 ",
+                Math.round(opts.area.h * innerHeight)),
+            React.createElement("p", null, opts.region === 'Keyboard only' ? 'Clean piano view with key lights, stardust and hands. No screen-sharing prompt.' : 'Select this Chord Studio tab when asked. Keep the same window size. Any controls and chat in the region appear on video.'),
+            React.createElement("div", { className: "screenGrid" },
+                React.createElement("label", null,
+                    "Resolution",
+                    React.createElement("select", { value: opts.height, onChange: e => option({ height: +e.target.value }) }, [720, 1080, 1440].map(x => React.createElement("option", { key: x, value: x },
+                        x,
+                        "p")))),
+                React.createElement("label", null,
+                    "Frame rate",
+                    React.createElement("select", { value: opts.fps, onChange: e => option({ fps: +e.target.value, mbps: +e.target.value === 60 ? 12 : 8 }) }, [30, 60].map(x => React.createElement("option", { key: x, value: x },
+                        x,
+                        " fps")))),
+                React.createElement("label", null,
+                    "Format",
+                    React.createElement("select", { value: opts.format, onChange: e => option({ format: e.target.value }) }, Object.keys(capture_ts_1.formats).map(m => React.createElement("option", { key: m, disabled: !(0, capture_ts_1.mime)(m) }, m)))),
+                React.createElement("label", null,
+                    "Video bitrate",
+                    React.createElement("select", { value: opts.mbps, onChange: e => option({ mbps: +e.target.value }) }, [5, 8, 12, 16, 24, 32].map(x => React.createElement("option", { key: x, value: x },
+                        x,
+                        " Mbps"))))),
+            React.createElement("label", { className: "micChoice" },
+                React.createElement("input", { type: "checkbox", checked: opts.mic, onChange: () => option({ mic: !opts.mic }) }),
+                " Add microphone to app audio"),
+            React.createElement("small", null, "App audio is always included. Use headphones with a mic. Clips stop at 480 MB. Leaving the tab pauses capture."),
+            React.createElement("small", null, "Alt + Shift + P pauses or resumes. Use S to stop and H to hide controls with the same modifiers."),
+            error && React.createElement("p", { role: "alert" }, error),
+            !(0, capture_ts_1.mime)(opts.format) && React.createElement("p", { role: "alert" }, "Use a browser with MediaRecorder video support."),
+            React.createElement("div", { className: "row" },
+                url && React.createElement("button", { className: "soft", onClick: () => view(true) }, "Last recording"),
+                React.createElement("button", { className: "primary", disabled: !(0, capture_ts_1.mime)(opts.format) || opts.region === 'Custom area' && (opts.area.w * innerWidth < 64 || opts.area.h * innerHeight < 64), onClick: start }, "Start recording"))));
+    if (state === 'idle')
+        return null;
+    return React.createElement("div", { className: 'recordStrip' + (quiet && state === 'recording' ? ' hideStrip' : '') }, state === 'starting' ? React.createElement(React.Fragment, null,
+        React.createElement("span", null, "Preparing capture\u2026"),
+        React.createElement("button", { onClick: () => { job.current?.abort(); status('idle'); } }, "Cancel")) : state === 'saving' ? React.createElement("span", null, "Saving\u2026") : React.createElement(React.Fragment, null,
+        React.createElement("i", null),
+        React.createElement("strong", null, clock(ms)),
+        React.createElement("button", { onClick: pause }, state === 'paused' ? 'Resume' : 'Pause'),
+        React.createElement("button", { onClick: stop }, "Stop recording"),
+        React.createElement("button", { onClick: () => hide(!quiet) }, quiet ? 'Show' : 'Hide')));
+}
+
+})(modules["./Recorder.tsx"]={},load);
 (function(exports, require){
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
@@ -5529,6 +6342,7 @@ function Surface({ s, t, idle, disabled, notify, toggle, overlay }) {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.Visualizer = Visualizer;
+const Recorder_tsx_1 = require("./Recorder.tsx");
 const roll_ts_1 = require("./roll.ts");
 const Practice_tsx_1 = require("./Practice.tsx");
 const React = require("react");
@@ -5964,6 +6778,7 @@ function Visualizer({ project, back, openRooms, study }) {
                         " notes \u00A0 \u00B7 \u00A0 ",
                         summary.line || 'Piano roll')),
                 React.createElement("fieldset", { className: "group", disabled: busy },
+                    React.createElement(Recorder_tsx_1.ScreenButton, null),
                     React.createElement(controls_tsx_1.Picker, { label: "Key", value: t.key, values: Array.from({ length: 24 }, (_, i) => [i, music_ts_1.ROOTS[i % 12] + (i < 12 ? ' major' : ' minor')]), change: v => update({ ...t, key: +v }) }),
                     React.createElement(controls_tsx_1.Picker, { label: "Visual theme", value: t.theme, values: take_ts_1.palettes.map(([x], i) => [i, x]), change: v => update({ ...t, theme: +v }) }),
                     React.createElement("button", { className: "soft", disabled: !t.notes.length, onClick: () => { stop(); show('edit'); } },
@@ -7417,6 +8232,7 @@ function Together({ back }) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.Destinations = Destinations;
 exports.School = School;
+const songs_ts_1 = require("./songs.ts");
 const listening_ts_1 = require("./listening.ts");
 const Practice_tsx_1 = require("./Practice.tsx");
 const React = require("react");
@@ -7518,7 +8334,7 @@ function ListeningFile({ notify, sync }) {
                 return;
             const src = voice.current = ctx.createBufferSource();
             src.buffer = buffer;
-            src.connect(ctx.destination);
+            src.connect(audio_ts_1.instrument.output);
             src.start();
             src.onended = () => { if (!job.signal.aborted) {
                 voice.current = undefined;
@@ -7543,6 +8359,8 @@ function ListeningFile({ notify, sync }) {
         const audio = ref.current;
         if (!url)
             return;
+        if (audio_ts_1.instrument.output)
+            focus(mode);
         audio.src = url;
         audio.preservesPitch = true;
         audio.playbackRate = speed;
@@ -7563,6 +8381,8 @@ function ListeningFile({ notify, sync }) {
                 frame = requestAnimationFrame(check);
         }
         function resume() {
+            if (!graph.current)
+                focus(mode);
             cancel();
             if (graph.current)
                 audio_ts_1.instrument.wake();
@@ -7581,7 +8401,7 @@ function ListeningFile({ notify, sync }) {
             const ctx = audio_ts_1.instrument.wake();
             if (!graph.current) {
                 const source = ctx.createMediaElementSource(ref.current), eq = ctx.createBiquadFilter();
-                source.connect(eq).connect(ctx.destination);
+                source.connect(eq).connect(audio_ts_1.instrument.output);
                 graph.current = { source, eq };
             }
             const eq = graph.current.eq;
@@ -7997,6 +8817,95 @@ function result() {
     catch { /* Private practice */ }
     return { right: 0, tries: 0, days: [], mistakes: [] };
 }
+function SongEar({ piano, attack }) {
+    const [level, choose] = React.useState(0), [part, set] = React.useState(0);
+    const [bar, move] = React.useState(0), [pos, step] = React.useState(0);
+    const [visible, show] = React.useState(false), [wrong, miss] = React.useState('');
+    const [heard, ready] = React.useState(false), [playing, play] = React.useState(false);
+    const [speed, slow] = React.useState(1);
+    const timer = React.useRef();
+    const song = songs_ts_1.songs[level], player = usePlayer(true);
+    const phrase = (0, songs_ts_1.songSteps)(song).filter(x => x.measure === bar);
+    const ns = phrase.flatMap(x => x.keys.filter((_, i) => part === 0 ? x.fingers[i] > 0 : x.fingers[i] < 0));
+    const answer = song.bars.slice(bar, bar + 2).map(x => x.chord).join(' → ');
+    const choices = [...new Set(song.bars.slice(0, -1).map((b, i) => b.chord + ' → ' + song.bars[i + 1].chord))].sort();
+    const done = part === 2 ? pos === 1 : pos === ns.length;
+    const stop = () => { clearTimeout(timer.current); player.stop(); play(false); };
+    const reset = () => { stop(); step(0); miss(''); show(false); ready(false); };
+    React.useEffect(() => () => clearTimeout(timer.current), []);
+    function listen() {
+        stop();
+        miss('');
+        ready(false);
+        const hits = [];
+        let at = 0;
+        if (part === 2) {
+            for (const b of song.bars.slice(bar, bar + 2)) {
+                for (const pitch of b.voicing)
+                    hits.push({ pitch, at, length: 1.85, left: false });
+                hits.push({ pitch: b.root, at, length: 1.85, left: true });
+                at += 2;
+            }
+        }
+        else
+            for (const x of phrase) {
+                for (const [i, pitch] of x.keys.entries())
+                    if ((x.fingers[i] < 0) === (part === 1))
+                        hits.push({ pitch, at, length: x.beats, left: part === 1 });
+                at += x.beats;
+            }
+        const tick = 60 / (song.bpm * speed);
+        play(true);
+        player.play(hits, tick);
+        timer.current = window.setTimeout(() => { play(false); ready(true); }, at * tick * 1000);
+    }
+    React.useLayoutEffect(() => {
+        attack.current = n => {
+            if (!heard || done || part === 2)
+                return;
+            if (n % 12 === ns[pos] % 12) {
+                step(pos + 1);
+                miss('');
+            }
+            else
+                miss((0, music_ts_1.note)(n) + ' · Try that note again');
+        };
+        return () => { attack.current = undefined; };
+    });
+    return React.createElement(React.Fragment, null,
+        React.createElement("section", { className: "earPanel" },
+            React.createElement("aside", null,
+                React.createElement("div", { className: "eyeline" }, "Original songs \u00B7 Ear practice"),
+                React.createElement("h1", null, song.title),
+                React.createElement("select", { "aria-label": "Ear song", value: level, onChange: e => { reset(); choose(+e.target.value); move(0); } }, songs_ts_1.songs.map((s, i) => React.createElement("option", { key: i, value: i },
+                    s.level,
+                    " \u00B7 ",
+                    s.title))),
+                React.createElement("div", { className: "schoolRow" }, ['Melody', 'Bass', 'Chord pair'].map((p, i) => React.createElement("button", { key: p, "aria-pressed": part === i, onClick: () => { reset(); set(i); move(0); } }, p))),
+                React.createElement("p", null, part === 2 ? 'Listen to two chords and choose their symbols.' : 'Sing the line, then play it back in order. Any octave counts.')),
+            React.createElement("div", { className: "listening" },
+                React.createElement("div", { className: "eyeline" },
+                    "Bar ",
+                    bar + 1,
+                    part === 2 ? ' – ' + (bar + 2) : '',
+                    " of ",
+                    song.bars.length),
+                part === 2 ? React.createElement("div", { className: "schoolRow" }, choices.map(pair => React.createElement("button", { key: pair, disabled: !heard || done, "aria-pressed": (visible || done) && pair === answer, onClick: () => { if (pair === answer) {
+                        step(1);
+                        miss('');
+                    }
+                    else
+                        miss('Listen to the lowest notes and try again'); } }, pair))) :
+                    React.createElement("div", { className: "steps" }, ns.map((n, i) => React.createElement("span", { key: i, className: i < pos ? 'solved' : i === pos ? 'here' : '' }, i < pos || visible ? (0, music_ts_1.note)(n) : '?'))),
+                React.createElement("div", { role: "status" }, playing ? 'Listen…' : done ? 'Complete · ' + (part === 2 ? answer : song.bars[bar].chord) : wrong || (visible && part === 2 ? answer : heard ? 'Your turn' : 'Listen first')),
+                React.createElement("div", { className: "schoolRow" },
+                    React.createElement("button", { className: "primary", onClick: playing ? stop : listen }, playing ? 'Stop' : 'Listen'),
+                    React.createElement("button", { "aria-pressed": speed < 1, onClick: () => { stop(); slow(speed === 1 ? .5 : 1); } }, "Half speed"),
+                    React.createElement("button", { onClick: () => show(!visible) }, visible ? 'Hide' : 'Reveal'),
+                    React.createElement("button", { onClick: reset }, "Retry"),
+                    React.createElement("button", { onClick: () => { reset(); move((bar + (part === 2 ? 2 : 1)) % song.bars.length); } }, "Next phrase")))),
+        piano(visible && part !== 2 && !done ? [ns[pos]] : []));
+}
 function Ear({ piano, attack, notify, held }) {
     const tuning = (0, prefs_ts_1.usePrefs)();
     const [daily, setDaily] = React.useState(0), [adapt, auto] = React.useState(false);
@@ -8403,6 +9312,7 @@ function Teacher({ piano, held, tails, notify }) {
                 } } }, paths.map((d, i) => React.createElement("polyline", { points: d, key: i, fill: "none", stroke: "#ff615a", strokeWidth: 4, vectorEffect: "non-scaling-stroke", strokeLinecap: "round", strokeLinejoin: "round" })))));
 }
 function School({ mode, go, back, tools, ...props }) {
+    const [songMode, study] = React.useState(false);
     const [reset, bump] = React.useReducer(n => n + 1, 0);
     return React.createElement("div", { className: "school" },
         React.createElement("div", { className: "schoolHead" },
@@ -8411,13 +9321,17 @@ function School({ mode, go, back, tools, ...props }) {
             React.createElement("div", { className: "schoolRow" },
                 tools,
                 React.createElement("button", { className: "teachBtn", onClick: () => { props.reset(); bump(); } }, "All notes off"))),
-        mode === 'ear' ? React.createElement(Ear, { key: reset, ...props }) : mode === 'songs' ? React.createElement(Songbook, { key: reset, ...props }) : React.createElement(Teacher, { ...props }));
+        mode === 'ear' && React.createElement("nav", { className: "studyTabs" },
+            React.createElement("button", { "aria-pressed": !songMode, onClick: () => study(false) }, "Drills"),
+            React.createElement("button", { "aria-pressed": songMode, onClick: () => study(true) }, "J-pop & anime")),
+        mode === 'ear' ? songMode ? React.createElement(SongEar, { key: reset, ...props }) : React.createElement(Ear, { key: reset, ...props }) : mode === 'songs' ? React.createElement(Songbook, { key: reset, ...props }) : React.createElement(Teacher, { ...props }));
 }
 
 })(modules["./School.tsx"]={},load);
 (function(exports, require){
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
+const Recorder_tsx_1 = require("./Recorder.tsx");
 const Practice_tsx_1 = require("./Practice.tsx");
 const Welcome_tsx_1 = require("./Welcome.tsx");
 const React = require("react");
@@ -8474,11 +9388,11 @@ function Studio({ initial, warning }) {
     const { project, chord, selected, playing } = s;
     const p = (0, prefs_ts_1.usePrefs)();
     const [study, setStudy] = React.useState();
-    const course = (0, Tools_tsx_1.useCourse)(s.held, project.bpm, () => setSize(88), index => { switchTo('visualizer'); setStudy((0, coach_ts_1.lessonTake)(index, project.bpm)); });
+    const course = (0, Tools_tsx_1.useCourse)(s.held, project.bpm, () => setSize(88), (index, part) => { switchTo('visualizer'); setStudy((0, coach_ts_1.lessonTake)(index, project.bpm, part)); });
     const [, refresh] = React.useReducer(i => i + 1, 0);
     const attack = React.useRef();
     const press = (id, key, v = .85) => {
-        const n = mode === 'ear' ? key : (0, prefs_ts_1.inputPitch)(id, key);
+        const n = mode === 'ear' || course.song ? key : (0, prefs_ts_1.inputPitch)(id, key);
         if (n < 21 || n > 108) {
             notify('Transposed note is outside A0–C8');
             return;
@@ -8699,6 +9613,7 @@ function Studio({ initial, warning }) {
         return React.createElement(React.Fragment, null,
             welcome,
             React.createElement(School_tsx_1.School, { attack: attack, mode: mode, go: switchTo, back: () => switchTo('studio'), open: take => { switchTo('visualizer'); setStudy(take); }, held: s.held, tails: s.tails, notify: notify, reset: () => { s.pedal(false); s.releaseAll(); }, tools: React.createElement(React.Fragment, null,
+                    React.createElement(Recorder_tsx_1.ScreenButton, null),
                     React.createElement(MidiControl_tsx_1.MidiControl, { piano: s.piano, press: press, lift: s.lift, release: s.release, notify: notify }),
                     React.createElement(Tools_tsx_1.Mic, { press: press, release: s.release }),
                     React.createElement(Tools_tsx_1.Settings, { changed: refresh })), piano: (keys, guide) => React.createElement(Keyboard_tsx_1.Keyboard, { octave: oct, size: size, active: new Map(keys.map(n => [n, (0, music_ts_2.note)(n)])), guide: guide, tails: s.tails, held: s.held, press: press, release: s.release, labels: labels, typing: typing, base: base, shift: shiftRange, resize: setSize, toggleLabels: () => setLabels(!labels), toggleTyping: () => setTyping(!typing), sustain: s.sustain, pedal: () => s.pedal(!s.sustain) }) }),
@@ -8709,7 +9624,7 @@ function Studio({ initial, warning }) {
     const info = sounding.length ? (0, coach_ts_1.describe)(sounding) : undefined;
     return React.createElement("div", { className: 'studio' + (focus ? ' focus-mode' : '') },
         welcome,
-        popup === 'library' && React.createElement(Practice_tsx_1.Library, { close: () => show(undefined), learn: () => { show(undefined); course.start(0); }, ear: () => { show(undefined); switchTo('ear'); }, song: () => { show(undefined); switchTo('songs'); }, open: t => { show(undefined); switchTo('visualizer'); setStudy(t); } }),
+        popup === 'library' && React.createElement(Practice_tsx_1.Library, { close: () => show(undefined), learn: () => { show(undefined); course.start(coach_ts_1.firstSong); }, ear: () => { show(undefined); switchTo('ear'); }, song: () => { show(undefined); switchTo('songs'); }, open: t => { show(undefined); switchTo('visualizer'); setStudy(t); } }),
         React.createElement("header", null,
             React.createElement(controls_tsx_1.Brand, null),
             React.createElement("div", { className: "vline" }),
@@ -8749,6 +9664,7 @@ function Studio({ initial, warning }) {
                 s.saved),
             React.createElement(School_tsx_1.Destinations, { go: switchTo }),
             React.createElement("div", { className: "top-actions group" },
+                React.createElement(Recorder_tsx_1.ScreenButton, null),
                 React.createElement(controls_tsx_1.Tool, { label: "Undo (Ctrl+Z)", icon: "Undo2", disabled: !s.history.past.length, onClick: () => s.undo(true) }),
                 React.createElement(controls_tsx_1.Tool, { label: "Redo (Ctrl+Shift+Z)", icon: "Redo2", disabled: !s.history.future.length, onClick: () => s.undo(false) }),
                 React.createElement("div", { className: "vline" }),
@@ -8785,7 +9701,7 @@ function Studio({ initial, warning }) {
                         React.createElement("span", { className: "chord-name" }, info.description),
                         React.createElement("span", { className: "pitch-list" }, info.names.map(n => React.createElement("span", { key: n }, n)))) : p.live && preview && !live ? React.createElement(Keyboard_tsx_1.Display, { symbol: (0, music_ts_1.name)(chord), description: (0, music_ts_1.longName)(chord), notes: voicing.map(p => p.spelling), playing: playing, listen: refocus }) : !live && !course.target && p.live ? React.createElement("span", { className: "quiet" }, "Play a note or chord") : null,
                     !course.hidden && React.createElement(Tools_tsx_1.Guide, { notes: live ? s.held : preview ? [...actual.keys()] : [], guide: course.target, explanation: course.explanation })),
-                React.createElement(Keyboard_tsx_1.Keyboard, { octave: oct, size: size, active: preview && !live ? actual : new Map(), tails: s.tails, guide: course.target, held: s.held, press: press, release: s.release, labels: labels, typing: typing, base: base, shift: shiftRange, resize: setSize, toggleLabels: () => setLabels(!labels), toggleTyping: () => setTyping(!typing), sustain: s.sustain, pedal: () => s.pedal(!s.sustain) })),
+                React.createElement(Keyboard_tsx_1.Keyboard, { octave: oct, size: size, active: preview && !live ? actual : new Map(), tails: s.tails, guide: course.target, performing: course.demo && !course.hidden || playing, held: s.held, press: press, release: s.release, labels: labels, typing: typing, base: base, shift: shiftRange, resize: setSize, toggleLabels: () => setLabels(!labels), toggleTyping: () => setTyping(!typing), sustain: s.sustain, pedal: () => s.pedal(!s.sustain) })),
             !focus && p.bar && React.createElement(Editor_tsx_1.Progression, { insert: s.insert, chords: s.chords, selected: selected, playing: playing, select: i => s.select(i), shift: s.shift, append: () => s.add(), duplicate: () => s.add(true), remove: s.remove, rail: s.rail })),
         !focus && React.createElement(Editor_tsx_1.Editor, { put: c => s.insert(c, length), chord: chord, change: s.edit, preview: refocus, add: () => length ? s.add() : s.insert(chord, 0), full: length >= music_ts_1.MAX_CHORDS }),
         React.createElement("footer", null,
@@ -8846,7 +9762,9 @@ async function boot() {
     catch {
         warning = 'The last sketch could not be read. Open a saved project file to recover it.';
     }
-    (0, client_1.createRoot)(document.getElementById('root')).render(React.createElement(Studio, { initial: initial || (0, music_ts_1.example)(), warning: warning }));
+    (0, client_1.createRoot)(document.getElementById('root')).render(React.createElement(React.Fragment, null,
+        React.createElement(Studio, { initial: initial || (0, music_ts_1.example)(), warning: warning }),
+        React.createElement(Recorder_tsx_1.Recorder, null)));
 }
 void boot();
 
