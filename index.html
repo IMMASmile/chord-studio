@@ -1080,6 +1080,30 @@ dialog.cropSelect::backdrop{background:none;backdrop-filter:none}
 
 @media(max-width:360px){.studio header .brand{display:none}.studio header{padding-inline:7px}}
 
+.instrument:has(.hands.extended){--wrist:min(66px,calc(var(--key-h) * .37));}
+.key-bed:has(.hands.extended){margin-bottom:var(--wrist)}
+.key-bed .hands.extended{height:calc(100% + var(--wrist));bottom:auto;mask-image:linear-gradient(black 88%,transparent)}
+
+.instrument .key-bed{height:calc(var(--key-h) * var(--piano-size,1))}
+.lightControls{display:grid;gap:10px;padding:12px;background:#13151a;border-radius:10px;border:1px solid #ffffff13}
+.lightControls .sizeSlide{display:grid;grid-template-columns:1.15fr 1fr 41px;gap:8px;align-items:center;font:500 13px system-ui;color:#e9e8e4}
+.lightControls .sizeSlide output{color:var(--gold);text-align:right;width:auto;font-variant-numeric:tabular-nums}
+.lightControls .sizeSlide input[type=range]{width:100%;min-width:0;accent-color:var(--gold);cursor:pointer;padding:0;border:0;margin:0}
+#root:is(.windowFull,:fullscreen){position:fixed;inset:0;overflow:auto;background:#111217;z-index:1000}
+#root:is(.windowFull,:fullscreen) .visualizer .workspace{max-width:none;padding:0 1vw}
+#root:is(.windowFull,:fullscreen) .visualizer .perfHead{min-height:42px;padding:4px 1vw;position:sticky;top:0;z-index:10}
+#root:is(.windowFull,:fullscreen) .visualizer .toolstrip{padding:6px 0;gap:8px}
+#root:is(.windowFull,:fullscreen) .visualizer .takeTitle{display:none}
+#root:is(.windowFull,:fullscreen) .visualizer .roll{min-height:140px}
+.key-bed .starStream{height:calc(100% + clamp(94px,21dvh,300px));bottom:0}
+
+@media(min-width:901px){
+  .stage:has(.hands.extended):not(:has(.lesson)) .readout{min-height:136px;padding-block:2px 9px}
+  .stage:has(.hands.extended) .readout .chord-title{font-size:clamp(40px,8.3vh,95px)}
+  .stage:has(.hands.extended) .pitch-list{margin-top:8px}
+  .stage:has(.hands.extended) .piano-options{min-height:48px}
+}
+
 </style>
 </head>
 <body>
@@ -1739,7 +1763,7 @@ exports.customize = customize;
 exports.keyStyle = keyStyle;
 const React = require("react");
 exports.defaults = {
-    stars: true, dust: 65, reach: 50, alternate: false, mid: 50, eco: false, hammer: 0, resonance: 0, pedalNoise: 0, half: false, white: '#fac368', black: '#995012', edge: '#452708', glow: 35, opacity: 100, motion: true, octaves: true, octaveOnly: false,
+    stars: true, dust: 65, lightSeconds: 7, reflection: 66, keyHeight: 50, reach: 50, alternate: false, mid: 50, eco: false, hammer: 0, resonance: 0, pedalNoise: 0, half: false, white: '#fac368', black: '#995012', edge: '#452708', glow: 35, opacity: 100, motion: true, octaves: true, octaveOnly: false,
     pedalNames: false, transpose: 0, tails: true, live: true, hands: false, numbers: false, why: false, video: false, hand: 'Auto', strings: true,
     bar: true, transport: true, colors: false, wet: 14, dry: 100, space: 36, decay: 65, bright: 50, bass: 50, release: 50,
     velocity: 50, compression: 50, layer: 0, falling: true, trailWidth: 50, trailSpeed: 50, split: false, ultra: false, sixty: false,
@@ -1758,6 +1782,7 @@ function initial(key = 'cs.teach.1') {
         }
     }
     catch { /* Fresh preferences. */ }
+    p.lightSeconds = Math.min(10, Math.max(5, p.lightSeconds));
     return p;
 }
 function recall(slot) { return initial('cs.profile.' + slot); }
@@ -1778,10 +1803,64 @@ function subscribe(f) { listeners.add(f); return () => { listeners.delete(f); };
 const usePrefs = () => React.useSyncExternalStore(subscribe, () => exports.prefs);
 exports.usePrefs = usePrefs;
 function keyStyle(p) {
-    return { '--lit': p.white, '--darkLit': p.black, '--rim': p.edge, '--shine': p.glow * .28 + 'px', '--amount': p.opacity + '%' };
+    return { '--piano-size': .6 + p.keyHeight * .008, '--lit': p.white, '--darkLit': p.black, '--rim': p.edge, '--shine': p.glow * .28 + 'px', '--amount': p.opacity + '%' };
 }
 
 })(modules["./prefs.ts"]={},load);
+(function(exports, require){
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.tail = tail;
+exports.light = light;
+const prefs_ts_1 = require("./prefs.ts");
+// Release time affects only light. It never holds a note or delays MIDI off.
+function tail(ageSeconds) {
+    const x = Math.min(1, Math.max(0, ageSeconds / prefs_ts_1.prefs.lightSeconds));
+    return (1 - x) ** 1.3;
+}
+function light(c, x, y, unit, above, below, ink, strength) {
+    if (!strength)
+        return;
+    c.save();
+    const width = unit * (.15 + prefs_ts_1.prefs.trailWidth * .006);
+    if (above > 0 && prefs_ts_1.prefs.glow) {
+        c.globalAlpha = strength * prefs_ts_1.prefs.glow * .009;
+        const beam = c.createLinearGradient(0, y - above, 0, y);
+        beam.addColorStop(0, ink + '00');
+        beam.addColorStop(.76, ink + '99');
+        beam.addColorStop(1, 'white');
+        c.fillStyle = beam;
+        c.fillRect(x - width / 2, y - above, width, above);
+        c.fillRect(x - width * .18, y - above * .95, width * .36, above * .95);
+        const radius = Math.max(12, unit * 1.42);
+        const aura = c.createRadialGradient(x, y, 0, x, y, radius);
+        aura.addColorStop(0, '#fff');
+        aura.addColorStop(.27, ink + 'eb');
+        aura.addColorStop(1, ink + '00');
+        c.fillStyle = aura;
+        c.fillRect(x - radius, y - radius, radius * 2, radius + Math.min(radius, below));
+    }
+    if (below > 0 && prefs_ts_1.prefs.reflection) {
+        c.globalAlpha = strength * prefs_ts_1.prefs.reflection * .01;
+        const band = c.createLinearGradient(0, y, 0, y + below);
+        band.addColorStop(0, 'white');
+        band.addColorStop(.12, ink);
+        band.addColorStop(.6, ink + '9c');
+        band.addColorStop(1, ink + '00');
+        c.fillStyle = band;
+        c.fillRect(x - unit * .41, y, unit * .82, below);
+        const spill = c.createRadialGradient(x, y, 0, x, y, unit * 1.28);
+        spill.addColorStop(0, ink);
+        spill.addColorStop(1, ink + '00');
+        c.fillStyle = spill;
+        c.fillRect(x - unit * 1.28, y, unit * 2.56, Math.min(unit * 1.28, below));
+        c.fillStyle = band;
+        c.fillRect(x - unit * .07, y, unit * .14, below * .46);
+    }
+    c.restore();
+}
+
+})(modules["./light.ts"]={},load);
 (function(exports, require){
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
@@ -1983,6 +2062,8 @@ function describe(ns) {
     const keys = [...new Set(ns)].sort((a, b) => a - b);
     const match = (0, take_ts_1.identify)(keys, 0)[0];
     const names = [...new Set(keys.map(n => music_ts_1.ROOTS[n % 12]))];
+    if (keys.length === 2 && keys[1] - keys[0] === 12)
+        return { symbol: music_ts_1.ROOTS[keys[0] % 12], description: 'Octave', names: keys.map(music_ts_1.note) };
     const single = names.length === 1;
     return { symbol: match?.symbol || (single ? (0, music_ts_1.note)(keys[0]) : names.length <= 3 ? names.join(' · ') : keys.length + ' keys'),
         description: match ? music_ts_1.ROOTS[match.root] + ' ' + music_ts_1.QUALITIES[match.kind][2] + (match.inversion ? ' · ' + ['', '1st', '2nd', '3rd', '4th', '5th'][match.inversion] + ' inversion' : '') :
@@ -2047,7 +2128,7 @@ function fingeringFor(keys, guide) {
     const sorted = [...new Set(keys)].sort((a, b) => a - b);
     const span = Math.round(8 + prefs_ts_1.prefs.reach * .08);
     // Split only at a feasible gap, favoring separation near middle C.
-    let cut = sorted.at(-1) < 60 ? sorted.length : 0;
+    let cut = (sorted.at(-1) + sorted[0]) / 2 < 60 ? sorted.length : 0;
     if (prefs_ts_1.prefs.hand === 'Auto' && (sorted.at(-1) - sorted[0] > span || sorted.length > 5)) {
         let score = -Infinity;
         for (let i = 1; i < sorted.length; i++) {
@@ -2066,6 +2147,11 @@ function fingeringFor(keys, guide) {
             continue;
         // Allocate neighbouring fingers to neighbouring keys before spanning wider gaps.
         const ordered = sign > 0 ? part : part.slice().reverse();
+        if (ordered.length === 2 && Math.abs(ordered[0] - ordered[1]) === 12) {
+            out.set(ordered[0], sign);
+            out.set(ordered[1], sign * 5);
+            continue;
+        }
         const gaps = ordered.slice(1).map((n, i) => Math.abs(n - ordered[i]));
         const reach = gaps.map(g => g <= 2 ? 1 : g <= 5 ? 2 : g <= 7 ? 3 : 4);
         while (reach.reduce((a, b) => a + b, 0) > 4) {
@@ -2113,13 +2199,27 @@ function paintHands(c, w, h, size, oct, ns, guide, force = false, depth = 1, now
             return { f: Math.abs(f) - 1, x: sign * (k.slot + (k.isBlack ? .31 : .5)) * unit, dark: (0, music_ts_1.black)(n) };
         }).sort((a, b) => a.f - b.f);
         const ink = sign < 0 ? '#66e1d1' : '#ffcd83';
-        const u = Math.min(unit * (.85 + prefs_ts_1.prefs.reach * .003), h * .235);
-        const breadth = Math.min(unit, u * 1.45);
+        // Work in the hand's local thumb-to-pinky direction. Keep the palm
+        // compact. For an octave most of the extra span comes from the thumb.
+        const u = Math.min(unit, h * .245);
+        const breadth = unit * (.97 + prefs_ts_1.prefs.reach * .0006);
+        if (!points.length && prev && prev.tips.some(t => t.hit && [...map.keys()].some(n => {
+            const k = keys[n - keys[0].n];
+            return k && Math.abs((k.slot + (k.isBlack ? .31 : .5)) * unit - t.hit.x * sign) < unit * .1;
+        }))) {
+            state.poses.delete(sign);
+            continue;
+        }
         const other = [...map].filter(([, f]) => Math.sign(f) !== sign).map(([n]) => keys[n - keys[0].n]).filter(Boolean);
         const boundary = other.length && points.length ? (Math.max(...other.map(k => sign * (k.slot + (k.isBlack ? .31 : .5)) * unit)) + points[0].x) / 2 : -Infinity;
-        const targetX = points.length ? Math.max(boundary + 1.74 * breadth, points.reduce((a, p) => a + p.x - (p.f - 2) * unit, 0) / points.length) : prev.center;
-        const anyDark = points.some(p => p.dark);
-        const targetY = Math.min(h * (anyDark ? .775 : .87), h * .64 + 1.36 * u);
+        const span = points.length > 1 ? (points.at(-1).x - points[0].x) / unit : 0;
+        const open = (0, music_ts_1.clamp)((span - 4) / 3, 0, 1);
+        const arc = [-2 - 1.72 * open, -1 - .36 * open, 0, 1 + .27 * open, 2 + 1.28 * open];
+        const shift = points.reduce((sum, p) => sum + p.x - arc[p.f] * unit, 0) / Math.max(1, points.length);
+        const targetX = points.length ? Math.max(boundary + 1.77 * breadth, shift) : prev.center;
+        const dark = points.some(p => p.dark);
+        // Keep lengths proportional to key width even on tall, narrow keyboards.
+        const targetY = dark ? Math.min(h * .83, h * .54 + u * 1.86) : Math.min(h * .96 + u * open * .13, h * .756 + u * 1.92);
         const center = mix(prev?.center ?? targetX, targetX);
         const palmY = mix(prev?.palmY ?? targetY + .24 * u, targetY);
         const opacity = points.length ? mix(prev?.opacity ?? .54, 1) : prev.opacity * Math.pow(1 - ease, .55);
@@ -2129,13 +2229,19 @@ function paintHands(c, w, h, size, oct, ns, guide, force = false, depth = 1, now
         }
         const tips = Array.from({ length: 5 }, (_, i) => {
             const hit = points.find(p => p.f === i);
-            const a = points.filter(p => p.f < i).at(-1), b = points.find(p => p.f > i);
-            const ideal = hit?.x ?? (a && b ? a.x + (b.x - a.x) * (i - a.f) / (b.f - a.f) :
-                a ? a.x + (i - a.f) * breadth : b ? b.x + (i - b.f) * breadth : targetX + (i - 2) * breadth);
-            const x = hit ? ideal : Math.max(ideal, boundary + (.4 + i * .5) * breadth);
-            const y = hit?.dark ? h * (.31 + .065 * depth) :
-                targetY - u * [.68, 1.64, 1.87, 1.69, 1.15][i] + (hit ? depth * .24 * u : 0);
             const old = prev?.tips[i];
+            if (!points.length && old)
+                return { x: old.x, y: old.y };
+            const a = points.filter(p => p.f < i).at(-1), b = points.find(p => p.f > i);
+            const gap = a && b ? Math.min(.68 * unit, (b.x - a.x) / (b.f - a.f)) : .78 * unit;
+            const lo = a ? a.x + (i - a.f) * gap : boundary + (.34 + i * .5) * unit;
+            const hi = b ? b.x - (b.f - i) * gap : Infinity;
+            const x = hit?.x ?? (0, music_ts_1.clamp)(targetX + arc[i] * unit, Math.min(lo, hi), hi);
+            // Only the tips in contact have to reach the short black keys.
+            const rest = [.71, 2.03, 2.32, 2.1, 1.37][i];
+            const touch = targetY - u * (rest - .22 + (1 - depth) * .22);
+            const y = hit?.dark ? (0, music_ts_1.clamp)(touch, h * .36, h * .544) : hit ?
+                (0, music_ts_1.clamp)(touch, h * .656, h * .86) : Math.max(.12 * h, targetY - u * (rest + open * .20));
             return { x: mix(old?.x ?? x, x), y: mix(old?.y ?? y - .28 * u, y), hit };
         });
         state.poses.set(sign, { center, palmY, tips, opacity });
@@ -2149,27 +2255,34 @@ function paintHands(c, w, h, size, oct, ns, guide, force = false, depth = 1, now
             c.translate(center, palmY);
             c.scale(breadth, u);
             const palm = new Path2D();
+            const fan = (0, music_ts_1.clamp)((tips[4].x - tips[0].x) / breadth - 4, 0, 3) / 3;
             palm.moveTo(-.96, 3.9);
-            palm.bezierCurveTo(-.92, 2.2, -1.72, 1.58, -1.64, .83);
-            palm.quadraticCurveTo(-1.61, .51, -1.35, .24);
-            palm.bezierCurveTo(-1.08, -.28, .94, -.4, 1.64, .16);
+            palm.bezierCurveTo(-.92, 2.2, -1.83, 1.68, -1.74 - .22 * fan, .83);
+            palm.quadraticCurveTo(-1.55, .43, -1.43, -.14);
+            palm.bezierCurveTo(-1.08, -.46, 1.16, -.59, 1.79, .16);
             palm.bezierCurveTo(2.1, .75, 1.47, 1.98, 1.39, 2.68);
             palm.lineTo(1.43, 3.9);
             palm.closePath();
+            // Each finger has a fixed knuckle. Rotate the rounded fingertip,
+            // nail and joint creases with the bone, even for a sideways thumb.
             const digits = tips.map(({ x, y }, i) => {
-                const t = (x - center) / breadth, v = (y - palmY) / u;
-                const base = [-1.26, -.89, -.06, .75, 1.47][i];
-                const root = [1.32, .33, .24, .35, .66][i];
-                const spacing = Math.min(tips[i + 1]?.x - x || u, x - tips[i - 1]?.x || u);
-                const r = Math.min([.38, .34, .35, .33, .28][i], Math.max(.17, spacing / breadth * .45));
-                const dx = (0, music_ts_1.clamp)((base - t) * .32 + (i === 0 ? .13 : i === 4 ? -.08 : 0), -.44, .45);
-                const p = new Path2D();
-                p.moveTo(base - r - .075, root);
-                p.bezierCurveTo(base - r - .12, root - .44, t - r + dx, v + .54, t - r, v + .33);
-                p.bezierCurveTo(t - r - dx * .27, v - .11, t + r - dx * .27, v - .11, t + r, v + .33);
-                p.bezierCurveTo(t + r + dx, v + .65, base + r + .06, root - .51, base + r + .065, root);
-                p.quadraticCurveTo(base, root + .47, base - r - .075, root);
-                return { p, t, v, dx, r };
+                const tx = (x - center) / breadth, ty = (y - palmY) / u;
+                const base = [-1.18, -1.07, -.23, .65, 1.43][i];
+                const root = [1.02, .34, .23, .3, .49][i];
+                const spacing = Math.min(tips[i + 1]?.x - x || breadth, x - tips[i - 1]?.x || breadth);
+                const r = Math.min([.42, .355, .365, .34, .302][i], Math.max(.16, spacing / breadth * .46));
+                const angle = Math.atan2(tx - base, Math.max(.45, root - ty));
+                const len = Math.hypot(tx - base, root - ty);
+                const bow = (i === 0 ? -.14 : i === 4 ? .09 : -.05) * Math.min(1, len / 2);
+                const line = new Path2D(), v = -len + r * .32;
+                line.moveTo(-r - .095, .05);
+                line.bezierCurveTo(-r - .12 + bow, v * .33, -r + bow, v * .7, -r, v);
+                line.arc(0, v, r, Math.PI, 2 * Math.PI);
+                line.bezierCurveTo(r + bow, v * .7, r + .1 + bow, v * .33, r + .09, .05);
+                line.quadraticCurveTo(0, .66, -r - .095, .05);
+                const p = new Path2D(), matrix = new DOMMatrix().translate(base, root).rotate(angle * 180 / Math.PI);
+                p.addPath(line, matrix);
+                return { p, matrix, v, r };
             });
             const skin = c.createLinearGradient(-2, -1, 1.7, .8);
             skin.addColorStop(0, '#e5a074');
@@ -2181,25 +2294,31 @@ function paintHands(c, w, h, size, oct, ns, guide, force = false, depth = 1, now
             c.shadowColor = '#140a0455';
             c.shadowBlur = .23 * u;
             c.shadowOffsetY = .1 * u;
-            const shapes = [palm, ...digits.map(d => d.p)];
+            const shapes = [...digits.map(d => d.p), palm];
             for (const p of shapes)
                 c.stroke(p);
             c.shadowColor = 'transparent';
             c.fillStyle = skin;
             for (const p of shapes)
                 c.fill(p);
-            for (const { p, t, v, dx, r } of digits) {
+            for (const { p, matrix, v, r } of digits) {
                 c.save();
                 c.clip(p);
-                const shade = c.createLinearGradient(t - r, v, t + r, v);
+                c.transform(matrix.a, matrix.b, matrix.c, matrix.d, matrix.e, matrix.f);
+                const shade = c.createLinearGradient(-r, v, r, v);
                 shade.addColorStop(0, '#8b3c242b');
                 shade.addColorStop(.42, '#fff1d856');
                 shade.addColorStop(.77, '#ffeace17');
                 shade.addColorStop(1, '#99441637');
                 c.fillStyle = shade;
-                c.fillRect(t - r, v, r * 2, .85);
-                c.translate(t, v + .28);
-                c.rotate(-dx * .76);
+                // Feather into the knuckle rather than ending the shading at a seam.
+                for (let j = 0; j < 8; j++) {
+                    const alpha = c.globalAlpha;
+                    c.globalAlpha = alpha * (1 - j / 8);
+                    c.fillRect(-r, v - r + (r - v) * j / 8, r * 2, (r - v) / 8 + .005);
+                    c.globalAlpha = alpha;
+                }
+                c.translate(0, v - .01);
                 c.beginPath();
                 c.roundRect(-r * .67, -.2, 1.34 * r, .39, [.17, .17, .105, .105]);
                 c.fillStyle = '#ffe5d1';
@@ -2216,14 +2335,20 @@ function paintHands(c, w, h, size, oct, ns, guide, force = false, depth = 1, now
                 }
                 c.restore();
             }
+            c.lineWidth = .026;
+            c.strokeStyle = '#9d533674';
+            c.beginPath();
+            c.moveTo(-1.47, .67);
+            c.quadraticCurveTo(-1.04, .9, -.92, 1.49);
+            c.stroke();
             c.restore();
         }
         if (prefs_ts_1.prefs.numbers || force)
-            for (const { x, y, hit } of tips) {
+            for (const { y, hit } of tips) {
                 if (!hit)
                     continue;
                 const rr = (0, music_ts_1.clamp)(unit * .34, 4.2, Math.min(18, h * .095));
-                const px = x * sign, py = y - rr - 2;
+                const px = hit.x * sign, py = Math.max(rr + 2, y - rr - 3 - u * .24);
                 c.fillStyle = '#111721';
                 c.strokeStyle = ink;
                 c.lineWidth = 1.8;
@@ -2520,7 +2645,11 @@ function baseVoice(ctx, output, pitch, at, velocity, tone, hold) {
         layer([0, 1, .62, .43, .32, .24, .21, .19, .09, .08], 0, 1, decay * .72);
         layer([0, .12, .21, .34, .45, .52, .7, .64, .55], 0, .68, .083);
     }
-    else if (tone === 'Ambient piano' || tone === 'Soft studio') {
+    else if (tone === 'Soft studio') {
+        layer([0, 1, .16, .05, .02], 0, .95, decay * .93);
+        layer([0, 0, .3, .08, .07, .05], 3, .25 * power, .25);
+    }
+    else if (tone === 'Ambient piano') {
         layer([0, 1, .15, .06, .035, .007], 0, .88, decay * 1.3);
         layer([0, 1, .05, .06, .02], 1.5, .36, decay * 1.8);
         if (tone === 'Ambient piano')
@@ -2622,10 +2751,48 @@ class Piano {
     output;
     score;
     gain = .68;
+    // Keep speaker and recording taps stable. Retire the entire old effects
+    // path on an instrument switch, including voices already in their release.
+    graph;
+    fade;
+    replaceGraph(ctx) {
+        const former = this.graph, gate = this.fade;
+        if (former && gate) {
+            const now = ctx.currentTime;
+            gate.gain.setValueAtTime(1, now);
+            gate.gain.linearRampToValueAtTime(0, now + .009);
+            window.setTimeout(() => { former.dispose(); gate.disconnect(); }, 60);
+        }
+        const main = this.main = ctx.createGain();
+        main.gain.value = this.gain;
+        this.fade = ctx.createGain();
+        this.fade.connect(this.output);
+        this.graph = soundGraph(ctx, main, this.fade);
+        this.refreshSound = this.graph.apply;
+    }
+    toneChanges = new Set();
     selected = preferredTone();
     get tone() { return this.selected; }
     set tone(v) {
+        if (this.selected === v || !exports.tones.includes(v))
+            return;
         this.selected = v;
+        if (this.ctx && this.ctx.state !== 'closed') {
+            const ctx = this.ctx, score = this.score, cursor = this.cursor();
+            this.silencePreview();
+            for (const held of this.held.values()) {
+                held.sound.stop(ctx.currentTime, .006);
+                held.sound = { stop: () => { } };
+            }
+            for (const voice of this.pedaled.values())
+                voice.stop(ctx.currentTime, .006);
+            this.pedaled.clear();
+            this.replaceGraph(ctx);
+            if (score && cursor && !cursor.ended)
+                this.start(score.project, cursor.beat, score.loop);
+            for (const notify of [...this.toneChanges])
+                notify();
+        }
         try {
             localStorage.setItem('chord-studio.tone', v);
         }
@@ -2650,11 +2817,9 @@ class Piano {
     wake() {
         if (!this.ctx || this.ctx.state === 'closed') {
             const ctx = this.ctx = new AudioContext({ latencyHint: 'interactive' });
-            const main = this.main = ctx.createGain();
-            main.gain.value = this.gain;
             this.output = ctx.createGain();
             this.output.connect(ctx.destination);
-            this.refreshSound = soundGraph(ctx, main, this.output).apply;
+            this.replaceGraph(ctx);
         }
         if (this.ctx.state !== 'running')
             void this.ctx.resume().catch(() => this.unavailable());
@@ -2663,7 +2828,8 @@ class Piano {
     unavailable = () => { };
     soundCheck() {
         const ctx = this.wake();
-        strike(ctx, this.main, 60, ctx.currentTime, .78, this.tone, .7);
+        this.silencePreview();
+        this.audition = [strike(ctx, this.main, 60, ctx.currentTime, .78, this.tone, .48)];
     }
     setGain(v) {
         this.gain = v;
@@ -2884,8 +3050,17 @@ function useSession(initial, notify, studio) {
         audio_ts_1.instrument.setGain(v);
         volumeChanged();
     }
-    function instrument(t) { audio_ts_1.instrument.tone = t; toneChanged(); if (!audio_ts_1.instrument.score)
-        preview(chord); }
+    function instrument(t) {
+        audio_ts_1.instrument.tone = t;
+        toneChanged();
+        manual();
+        if (!audio_ts_1.instrument.score && !audio_ts_1.instrument.held.size)
+            audio_ts_1.instrument.soundCheck();
+    }
+    React.useEffect(() => {
+        audio_ts_1.instrument.toneChanges.add(manual);
+        return () => { audio_ts_1.instrument.toneChanges.delete(manual); };
+    }, []);
     function metronome() { audio_ts_1.instrument.click = !audio_ts_1.instrument.click; setClick(audio_ts_1.instrument.click); }
     function repeat() {
         const cur = audio_ts_1.instrument.cursor();
@@ -3793,7 +3968,7 @@ function RoomFull({ root }) {
         const el = root.current;
         const sync = () => { update(current() === el); expand(false); };
         const escape = (e) => {
-            if (e.key !== 'Escape')
+            if (e.key !== 'Escape' || document.querySelector('dialog[open]'))
                 return;
             expand(false);
             if (current() === el)
@@ -3803,6 +3978,8 @@ function RoomFull({ root }) {
         document.addEventListener('webkitfullscreenchange', sync);
         window.addEventListener('keydown', escape, true);
         return () => {
+            if (current() === el)
+                void Promise.resolve((doc.exitFullscreen || doc.webkitExitFullscreen)?.call(doc)).catch(() => { });
             document.removeEventListener('fullscreenchange', sync);
             document.removeEventListener('webkitfullscreenchange', sync);
             window.removeEventListener('keydown', escape, true);
@@ -4145,6 +4322,7 @@ function MidiControl(props) {
 (function(exports, require){
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
+exports.LightControls = LightControls;
 exports.Settings = Settings;
 exports.pitchOf = pitchOf;
 exports.Mic = Mic;
@@ -4160,6 +4338,23 @@ const audio_ts_1 = require("./audio.ts");
 const prefs_ts_1 = require("./prefs.ts");
 const music_ts_1 = require("./music.ts");
 const coach_ts_1 = require("./coach.ts");
+function LightControls() {
+    const p = (0, prefs_ts_1.usePrefs)();
+    function slide(k, name, unit, min = 0, max = 100) {
+        const value = k === 'keyHeight' ? Math.round(60 + p[k] * .8) : p[k];
+        return React.createElement("label", { className: "sizeSlide" },
+            name,
+            React.createElement("input", { "aria-label": name, type: "range", min: min, max: max, step: 1, value: p[k], onChange: e => (0, prefs_ts_1.customize)({ [k]: +e.target.value }) }),
+            React.createElement("output", null,
+                value,
+                unit));
+    }
+    return React.createElement("div", { className: "lightControls" },
+        slide('keyHeight', 'Keyboard height', '%'),
+        slide('trailWidth', 'Note bar width', '%'),
+        slide('lightSeconds', 'Light fade', ' s', 5, 10),
+        slide('reflection', 'Key reflection', '%'));
+}
 function Settings({ studio = false, changed }) {
     const [open, show] = React.useState(false), [tab, set] = React.useState(0);
     const p = (0, prefs_ts_1.usePrefs)();
@@ -4257,7 +4452,7 @@ function Settings({ studio = false, changed }) {
                     toggle('split', 'Color split below middle C'),
                     toggle('falling', 'Falling notes on playback'),
                     slider('trailSpeed', 'Trail speed'),
-                    slider('trailWidth', 'Trail width'),
+                    React.createElement(LightControls, null),
                     React.createElement("div", { className: "bankList" }, [
                         ['Starlight', '#748bff', '#3549bb'], ['Solar', '#ffdb75', '#b16d16'], ['Aurora', '#65ffd0', '#188672'], ['Sakura', '#ff96c7', '#9d4385']
                     ].map(([title, white, black]) => React.createElement("button", { key: title, style: { color: white }, "aria-pressed": white === p.white, onClick: () => (0, prefs_ts_1.customize)({ white, black, colors: true, glow: 68, stars: true, motion: true, dust: 70, eco: false }) }, title))),
@@ -4268,12 +4463,13 @@ function Settings({ studio = false, changed }) {
                     slider('opacity', 'Opacity'),
                     toggle('motion', 'Key motion and particles')),
                 tab === 2 && React.createElement(React.Fragment, null,
-                    React.createElement("div", { className: "soundShelf" }, audio_ts_1.tones.map(v => React.createElement("button", { key: v, "aria-label": v === 'Grand Piano' ? 'Salamander Grand' : v, "aria-pressed": audio_ts_1.instrument.tone === v, onClick: () => { audio_ts_1.instrument.tone = v; changed(); audio_ts_1.instrument.soundCheck(); } },
+                    React.createElement("div", { className: "soundShelf" }, audio_ts_1.tones.map(v => React.createElement("button", { key: v, "aria-label": v === 'Grand Piano' ? 'Salamander Grand' : v, "aria-pressed": audio_ts_1.instrument.tone === v, onClick: () => { audio_ts_1.instrument.tone = v; changed(); if (!audio_ts_1.instrument.score && !audio_ts_1.instrument.held.size)
+                            audio_ts_1.instrument.soundCheck(); } },
                         React.createElement("span", null, v === 'Grand Piano' ? 'Salamander Grand' : v),
                         React.createElement("small", null,
                             v in audio_ts_1.blends ? 'Blend' : v === 'Grand Piano' || v === 'Kawai Grand' ? 'Sampled' : 'Model',
                             " \u00B7 88")))),
-                    React.createElement("small", null, "Blends fade from Kawai to Salamander as you play harder."),
+                    React.createElement("small", null, "Blend presets use both grands. Choose Sampled or Model for a single instrument."),
                     React.createElement("div", { className: "bankList" }, ['Dry', 'Studio', 'Hall'].map((v, i) => React.createElement("button", { key: v, onClick: () => { (0, prefs_ts_1.customize)({ space: [0, 26, 86][i], decay: [20, 59, 88][i], wet: [0, 11, 28][i] }); audio_ts_1.instrument.refreshSound(); } }, v))),
                     slider('velocity', 'MIDI touch sensitivity'),
                     slider('layer', 'String layer'),
@@ -4670,6 +4866,7 @@ function Demo({ notes, guide }) {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.Stardust = Stardust;
+const light_ts_1 = require("./light.ts");
 const React = require("react");
 const music_ts_1 = require("./music.ts");
 const prefs_ts_1 = require("./prefs.ts");
@@ -4683,7 +4880,7 @@ function Stardust({ notes, size, oct }) {
         const el = canvas.current, c = el.getContext('2d');
         const { keys, whiteCount } = (0, music_ts_1.keyLayout)(size, oct);
         let frame = 0, stamp = -100, w = 0, h = 0;
-        const glow = new Map();
+        let keyH = 0;
         function resize() {
             w = el.clientWidth;
             h = el.clientHeight;
@@ -4691,7 +4888,7 @@ function Stardust({ notes, size, oct }) {
             el.width = w * dpr;
             el.height = h * dpr;
             c.setTransform(dpr, 0, 0, dpr, 0, 0);
-            glow.clear();
+            keyH = el.parentElement.clientHeight;
         }
         function draw(t) {
             frame = 0;
@@ -4701,36 +4898,30 @@ function Stardust({ notes, size, oct }) {
             }
             stamp = t;
             c.clearRect(0, 0, w, h);
-            active.current = active.current.filter(a => t - a.end < 930);
-            c.globalCompositeOperation = 'lighter';
+            active.current = active.current.filter(a => t - a.end < p.lightSeconds * 1000);
+            c.globalCompositeOperation = 'source-over';
             const density = Math.min(60, Math.ceil(650 / Math.max(1, active.current.length)));
             const count = Math.ceil(density * p.dust / 100);
             for (const a of active.current) {
-                const x = a.x * w, age = t - a.born, release = Math.max(0, t - a.end);
+                const x = a.x * w, age = Math.max(0, t - a.born), release = Math.max(0, t - a.end);
+                const power = (0, light_ts_1.tail)(release / 1000) * (.68 + .32 * Math.exp(-release / 280)), top = h - keyH;
+                const dark = keys[a.n - keys[0].n].isBlack;
+                (0, light_ts_1.light)(c, x, top, w / whiteCount * (dark ? .66 : 1), top * .76, dark ? keyH * .62 : keyH, a.ink, power);
                 const r = Math.max(14, Math.min(55, w / whiteCount * 1.7));
-                if (!glow.has(a.ink)) {
-                    const g = c.createRadialGradient(0, 0, 0, 0, 0, r);
-                    g.addColorStop(0, 'white');
-                    g.addColorStop(.21, a.ink + 'e8');
-                    g.addColorStop(1, a.ink + '00');
-                    glow.set(a.ink, g);
-                }
                 c.save();
-                c.translate(x, h - 9);
-                c.globalAlpha = p.dust * .009 * Math.max(0, 1 - release / 260);
-                c.fillStyle = glow.get(a.ink);
-                c.fillRect(-r, -r, 2 * r, 2 * r);
+                c.translate(x, top);
+                c.globalCompositeOperation = 'lighter';
                 for (let i = 0; i < count; i++) {
                     const seed = i * 137.5 + a.n * 7;
                     const life = 520 + ((i * 97) % 400);
                     const phase = (age + i / count * life) % life;
-                    if (phase > age + 65 || phase < release)
+                    if (phase > age + 65)
                         continue;
                     const f = phase / life;
                     const dx = Math.sin(seed + f * 3.2) * r * (.17 + f * .64) + Math.cos(seed * .31) * r * f * .28;
-                    const y = -f * (h - 13) * (.65 + .33 * Math.abs(Math.cos(seed)));
+                    const y = -f * (top - 8) * (.65 + .33 * Math.abs(Math.cos(seed)));
                     const sz = (1 - f) * (1.3 + i % 4 * .5);
-                    c.globalAlpha = (1 - f) ** 1.3 * (.62 + .36 * Math.cos(seed + t / 103));
+                    c.globalAlpha = power * (1 - f) ** 1.3 * (.62 + .36 * Math.cos(seed + t / 103));
                     c.fillStyle = i % 3 ? a.ink : '#ffffff';
                     c.fillRect(dx, y, sz, sz);
                     if (i % 13 === 0) {
@@ -4754,7 +4945,8 @@ function Stardust({ notes, size, oct }) {
                     continue;
                 const key = el.parentElement?.querySelector('[data-note="' + n + '"]');
                 const ink = key ? getComputedStyle(key).getPropertyValue('--ink').trim() : '';
-                active.current.push({ n, x: (k.slot + (k.isBlack ? .31 : .5)) / whiteCount, born: now, end: Infinity, ink: /^#[a-f0-9]{6}$/i.test(ink) ? ink : p.white });
+                active.current = active.current.filter(a => a.n !== n);
+                active.current.push({ n, x: (k.slot + (k.isBlack ? .31 : .5)) / whiteCount, born: now, end: Infinity, ink: /^#[a-f0-9]{6}$/i.test(ink) ? ink : k.isBlack ? p.black : p.white });
             }
             active.current = active.current.slice(-96);
             if (!frame && active.current.length)
@@ -4785,7 +4977,12 @@ function Keyboard({ performing = false, tails = [], guide, size, octave, active,
     const { keys, whiteCount } = React.useMemo(() => (0, music_ts_1.keyLayout)(size, octave), [size, octave]);
     const p = (0, prefs_ts_1.usePrefs)(), canvas = React.useRef(null);
     const ns = held.length ? held : [...active.keys()];
-    const fingers = (0, coach_ts_1.fingeringFor)(ns, guide);
+    // Keep the held finger in place when the other end of an octave lifts.
+    const previous = React.useRef(new Map());
+    const keep = !guide && ns.length === 1 && previous.current.has(ns[0]);
+    const pose = keep ? { keys: ns, fingers: [previous.current.get(ns[0])], beats: 1 } : guide;
+    const fingers = (0, coach_ts_1.fingeringFor)(ns, pose);
+    React.useLayoutEffect(() => { previous.current = fingers; });
     React.useLayoutEffect(() => {
         const el = canvas.current;
         if (!el)
@@ -4793,18 +4990,18 @@ function Keyboard({ performing = false, tails = [], guide, size, octave, active,
         let animation = 0;
         const paint = () => {
             cancelAnimationFrame(animation);
-            const w = el.clientWidth, h = el.clientHeight;
-            if (el.width !== w * 2 || el.height !== h * 2) {
+            const w = el.clientWidth, h = el.parentElement.clientHeight, total = el.clientHeight;
+            if (el.width !== w * 2 || el.height !== total * 2) {
                 el.width = w * 2;
-                el.height = h * 2;
+                el.height = total * 2;
             }
             const c = el.getContext('2d');
             c.setTransform(2, 0, 0, 2, 0, 0);
             const t = performance.now();
             const animate = p.motion && !p.eco && !matchMedia('(prefers-reduced-motion: reduce)').matches;
             const frame = () => {
-                c.clearRect(0, 0, w, h);
-                (0, coach_ts_1.paintHands)(c, w, h, size, octave, ns, guide);
+                c.clearRect(0, 0, w, total);
+                (0, coach_ts_1.paintHands)(c, w, h, size, octave, ns, pose);
                 if (animate && performance.now() - t < 310)
                     animation = requestAnimationFrame(frame);
             };
@@ -4814,7 +5011,7 @@ function Keyboard({ performing = false, tails = [], guide, size, octave, active,
         const obs = new ResizeObserver(paint);
         obs.observe(el);
         return () => { cancelAnimationFrame(animation); obs.disconnect(); };
-    }, [size, octave, ns.join(','), guide?.keys.join(','), guide?.fingers.join(','), p]);
+    }, [size, octave, ns.join(','), pose?.keys.join(','), pose?.fingers.join(','), p]);
     const pointers = React.useRef(new Map());
     const first = (0, music_ts_1.anchor)(size, octave);
     const [focus, setFocus] = React.useState(60);
@@ -4873,8 +5070,8 @@ function Keyboard({ performing = false, tails = [], guide, size, octave, active,
                     } }, className: 'pkey ' + (isBlack ? 'black' : 'white') + (selected ? ' selected' : '') + (on ? ' held' : '') + (letter ? ' mapped' : '') + (p.tails && !on && tails.includes(n) ? ' ringing' : '') + (performing && (guide?.keys.includes(n) || selected) ? ' litDemo' : '') + (guide?.keys.includes(n) ? ' targetKey' : guide && on ? ' wrongKey' : ''), style: { ...(p.split && n < 60 ? { '--ink': isBlack ? '#147567' : '#7de4ce' } : {}), width: (isBlack ? .62 : 1) * 100 / whiteCount + '%', left: slot * 100 / whiteCount + '%' } },
                     React.createElement("span", null, legend));
             }),
-            p.stars && p.dust > 0 && !p.eco && p.motion && !matchMedia('(prefers-reduced-motion: reduce)').matches && React.createElement(Stardust_tsx_1.Stardust, { size: size, oct: octave, notes: held.length ? held : performing ? (guide?.keys ?? ns) : [] }),
-            (p.numbers || p.hands) && React.createElement("canvas", { className: "hands", ref: canvas, "aria-label": "Suggested finger positions" })),
+            p.stars && (p.dust > 0 || p.glow > 0 || p.reflection > 0) && !p.eco && p.motion && !matchMedia('(prefers-reduced-motion: reduce)').matches && React.createElement(Stardust_tsx_1.Stardust, { size: size, oct: octave, notes: held.length ? held : performing ? (guide?.keys ?? ns) : [] }),
+            (p.numbers || p.hands) && React.createElement("canvas", { className: p.hands ? 'hands extended' : 'hands', ref: canvas, "aria-label": "Suggested finger positions" })),
         React.createElement("div", { className: "piano-options row" },
             React.createElement("div", { className: "group range" },
                 React.createElement(controls_tsx_1.Picker, { label: "Keyboard range", value: size, values: music_ts_1.RANGES.map(v => [v, v + ' keys']), change: v => resize(+v) }),
@@ -5207,11 +5404,13 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.scene = void 0;
 exports.removeMedia = removeMedia;
 exports.drawRoll = drawRoll;
+const light_ts_1 = require("./light.ts");
 const prefs_ts_1 = require("./prefs.ts");
 const coach_ts_1 = require("./coach.ts");
 const music_ts_1 = require("./music.ts");
 const take_ts_1 = require("./take.ts");
 exports.scene = {
+    reflectCamera: false, camStart: 3, camEnd: 97, camLine: 47, camLength: 36,
     watermark: '', clear: false, tint: 42, crop: 1, position: 0, custom: false, left: '#6ae4d9', right: '#ffbe76', pedal: false,
     backdrop: undefined, cam: undefined
 };
@@ -5225,8 +5424,10 @@ function removeMedia(camera = false) {
     }
     if (media?.src)
         URL.revokeObjectURL(media.src);
-    if (camera)
+    if (camera) {
         exports.scene.cam = undefined;
+        exports.scene.reflectCamera = false;
+    }
     else
         exports.scene.backdrop = undefined;
 }
@@ -5235,7 +5436,7 @@ function drawRoll(c, f) {
     const [_, sky, floor, low, high] = take_ts_1.palettes[music?.t.theme || 0];
     const left = exports.scene.custom ? exports.scene.left : low, right = exports.scene.custom ? exports.scene.right : high;
     const { keys, whiteCount } = (0, music_ts_1.keyLayout)(f.count, f.oct);
-    const unit = w / whiteCount, edge = film ? h - Math.min(h * (prefs_ts_1.prefs.hands ? .29 : .21), w * .19) : h;
+    const unit = w / whiteCount, edge = film ? h - Math.min(h * (prefs_ts_1.prefs.hands ? .29 : .21), w * .19) * (.6 + prefs_ts_1.prefs.keyHeight * .008) : h;
     const colorMap = new Map();
     const grad = c.createLinearGradient(0, 0, 0, edge);
     grad.addColorStop(0, sky);
@@ -5334,6 +5535,30 @@ function drawRoll(c, f) {
             bar(n.pitch, rise ? edge - (time - n.start) * px : edge - ((n.lift ?? n.end) - time) * px, edge - Math.max(0, rise ? time - (n.lift ?? n.end) : n.start - time) * px - 1, (n.hand === 1 || !n.hand && n.pitch < 60) ? left : right, n.start <= time && (n.lift ?? n.end) > time, (0, music_ts_1.note)(n.pitch));
     for (const t of f.trails)
         bar(t.n, edge - (now - t.at) * edge / 2.4 * 2 ** ((prefs_ts_1.prefs.trailSpeed - 50) / 50), edge - Math.max(0, now - t.off) * edge / 2.4 * 2 ** ((prefs_ts_1.prefs.trailSpeed - 50) / 50), t.color, t.off === Infinity);
+    // Keep afterglow separate from colorMap. A released key must never
+    // trigger the chord recognizer, sustain, or a finger animation.
+    const lights = new Map();
+    if ((film || exports.scene.reflectCamera) && prefs_ts_1.prefs.motion && prefs_ts_1.prefs.stars && !prefs_ts_1.prefs.eco) {
+        const remember = (n, ink, age) => {
+            const k = keys[n - keys[0].n];
+            if (!k && !exports.scene.reflectCamera)
+                return;
+            const power = age <= 0 ? 1 : (0, light_ts_1.tail)(age) * (.68 + .32 * Math.exp(-age / .28));
+            if (power > (lights.get(n)?.power ?? 0))
+                lights.set(n, { ink: prefs_ts_1.prefs.colors ? k?.isBlack ? prefs_ts_1.prefs.black : prefs_ts_1.prefs.white : ink, power });
+        };
+        if (music) {
+            const look = prefs_ts_1.prefs.lightSeconds * music.t.speed;
+            for (const n of music.sample(Math.max(0, time - look), Math.min(time, look))) {
+                const age = (time - (n.lift ?? n.end)) / music.t.speed;
+                remember(n.pitch, (n.hand === 1 || !n.hand && n.pitch < 60) ? left : right, age);
+            }
+        }
+        for (const t of f.trails)
+            remember(t.n, t.color, now - t.off);
+        for (const [n, ink] of colorMap)
+            remember(n, ink, 0);
+    }
     const fade = film && h > w ? edge * .5 : edge * .47;
     const shade = c.createLinearGradient(0, 0, 0, fade);
     shade.addColorStop(0, sky);
@@ -5416,6 +5641,13 @@ function drawRoll(c, f) {
                         c.fillText((0, music_ts_1.note)(k.n), x + unit * .5, h - unit * .4);
                     }
                 }
+    if (film)
+        for (const [n, { ink, power }] of lights) {
+            const k = keys[n - keys[0].n];
+            if (!k)
+                continue;
+            (0, light_ts_1.light)(c, (k.slot + (k.isBlack ? .31 : .5)) * unit, edge, unit * (k.isBlack ? .65 : 1), edge * .34, (h - edge) * (k.isBlack ? .62 : 1), ink, power);
+        }
     if (film && (prefs_ts_1.prefs.hands || prefs_ts_1.prefs.numbers)) {
         c.save();
         c.translate(0, edge);
@@ -5436,10 +5668,28 @@ function drawRoll(c, f) {
     }
     const camera = exports.scene.cam;
     if (camera && camera.readyState >= 2 && camera.videoWidth) {
-        const cw = Math.min(w * .29, edge * .5), ch = cw * .65;
+        const cw = exports.scene.reflectCamera ? Math.min(w * .86, edge * 1.56) : Math.min(w * .29, edge * .5), ch = cw * (exports.scene.reflectCamera ? .36 : .65);
         const scale = Math.min(camera.videoWidth / cw, camera.videoHeight / ch) / exports.scene.crop;
         const sx = (camera.videoWidth - cw * scale) / 2, sy = (camera.videoHeight - ch * scale) / 2;
-        c.drawImage(camera, sx, sy, cw * scale, ch * scale, exports.scene.position ? labelSize : w - cw - labelSize, labelSize, cw, ch);
+        const camX = exports.scene.reflectCamera ? (w - cw) / 2 : exports.scene.position ? labelSize : w - cw - labelSize;
+        const camY = exports.scene.reflectCamera ? edge - ch : labelSize;
+        c.drawImage(camera, sx, sy, cw * scale, ch * scale, camX, camY, cw, ch);
+        if (exports.scene.reflectCamera) {
+            c.save();
+            c.beginPath();
+            c.rect(camX, camY, cw, ch);
+            c.clip();
+            const { keys: real, whiteCount: count } = (0, music_ts_1.keyLayout)(88, 3);
+            const step = (exports.scene.camEnd - exports.scene.camStart) * cw / (100 * count);
+            for (const [n, { ink, power }] of lights) {
+                const k = real[n - 21];
+                if (!k)
+                    continue;
+                const x = camX + exports.scene.camStart * cw / 100 + (k.slot + (k.isBlack ? .31 : .5)) * step;
+                (0, light_ts_1.light)(c, x, camY + ch * exports.scene.camLine / 100, Math.abs(step) * (k.isBlack ? .62 : 1), ch * .15, ch * exports.scene.camLength / 100 * (k.isBlack ? .62 : 1), ink, power);
+            }
+            c.restore();
+        }
     }
     c.restore();
     return { colorMap, info, lesson };
@@ -5496,7 +5746,8 @@ function keyboardFrame(c) {
         if (!srcW || !srcH)
             return;
         const kh = Math.min(h * .66, srcH * w / srcW);
-        const edge = h - kh;
+        const extra = hands?.clientHeight ? Math.max(0, hands.clientHeight / srcH - 1) * kh : 0;
+        const edge = h - kh - extra;
         const bg = c.createLinearGradient(0, 0, 0, edge);
         bg.addColorStop(0, '#070913');
         bg.addColorStop(1, '#1a1d2c');
@@ -5545,11 +5796,11 @@ function keyboardFrame(c) {
             c.fillText(pressed.join('   '), w / 2, edge * .36, w * .88);
         }
         if (dust?.width && dust.height) {
-            const dh = Math.min(edge + 10, dust.height * w / dust.width);
-            c.drawImage(dust, 0, edge - dh + 8, w, dh);
+            const dh = kh * (dust.clientHeight / srcH - 1);
+            c.drawImage(dust, 0, edge - dh, w, dh + kh);
         }
         if (hands?.width && hands.height)
-            c.drawImage(hands, 0, edge, w, kh);
+            c.drawImage(hands, 0, edge, w, kh + extra);
         if (roll_ts_1.scene.watermark) {
             c.font = '500 ' + h * .022 + 'px system-ui';
             c.textAlign = 'right';
@@ -5929,7 +6180,11 @@ class Transport {
         const r = this.run;
         return r ? Math.max(0, r.ctx.currentTime - r.start) * r.t.speed + r.offset : this.at;
     }
+    restart;
     stop(cancel = false) {
+        if (this.restart)
+            this.piano.toneChanges.delete(this.restart);
+        this.restart = undefined;
         const r = this.run;
         if (this.recorder && this.recorder.state !== 'inactive') {
             if (cancel)
@@ -6014,6 +6269,10 @@ class Transport {
                 (0, audio_ts_1.strike)(ctx, bank, n.pitch, at, n.v, this.piano.tone, Math.max(.015, start + (n.end - offset) / t.speed - at));
             }
         };
+        if (!video) {
+            this.restart = () => this.start(t, this.time(), end);
+            this.piano.toneChanges.add(this.restart);
+        }
         r.timer = window.setInterval(pump, video ? 1000 / (prefs_ts_1.prefs.sixty ? 60 : 30) : 24);
         pump();
     }
@@ -6244,7 +6503,7 @@ function Surface({ s, t, idle, disabled, notify, toggle, overlay }) {
             }
             const width = c.clientWidth, height = c.clientHeight;
             if (width && height) {
-                s.trails = s.trails.filter(a => now - a.off < 2.55 * 2 ** ((50 - p.trailSpeed) / 50)).slice(-360);
+                s.trails = s.trails.filter(a => now - a.off < Math.max(p.lightSeconds, 2.55 * 2 ** ((50 - p.trailSpeed) / 50))).slice(-360);
                 if (c.width !== Math.round(width * ratio) || c.height !== Math.round(height * ratio)) {
                     c.width = Math.round(width * ratio);
                     c.height = Math.round(height * ratio);
@@ -6342,6 +6601,8 @@ function Surface({ s, t, idle, disabled, notify, toggle, overlay }) {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.Visualizer = Visualizer;
+const Welcome_tsx_1 = require("./Welcome.tsx");
+const Tools_tsx_1 = require("./Tools.tsx");
 const Recorder_tsx_1 = require("./Recorder.tsx");
 const roll_ts_1 = require("./roll.ts");
 const Practice_tsx_1 = require("./Practice.tsx");
@@ -6499,6 +6760,7 @@ function ScenePanel({ close }) {
     }
     return React.createElement(controls_tsx_1.Dialog, { title: "Scene", close: close },
         React.createElement("div", { className: "fields" },
+            React.createElement(Tools_tsx_1.LightControls, null),
             React.createElement("label", null,
                 "Watermark",
                 React.createElement("input", { maxLength: 52, value: roll_ts_1.scene.watermark, onChange: e => { roll_ts_1.scene.watermark = e.target.value; refresh(); } })),
@@ -6546,6 +6808,18 @@ function ScenePanel({ close }) {
                         "Camera crop",
                         React.createElement("input", { type: "range", min: 1, max: 3, step: .1, value: roll_ts_1.scene.crop, onChange: e => { roll_ts_1.scene.crop = +e.target.value; refresh(); } })),
                     React.createElement("button", { onClick: () => { roll_ts_1.scene.position = 1 - roll_ts_1.scene.position; refresh(); } }, "Switch side"))),
+            roll_ts_1.scene.cam && React.createElement(React.Fragment, null,
+                React.createElement("button", { className: "soft", "aria-pressed": roll_ts_1.scene.reflectCamera, onClick: () => { roll_ts_1.scene.reflectCamera = !roll_ts_1.scene.reflectCamera; refresh(); } },
+                    "Light real keys on camera ",
+                    roll_ts_1.scene.reflectCamera ? '· On' : '· Off'),
+                roll_ts_1.scene.reflectCamera && React.createElement("div", { className: "lightControls" },
+                    React.createElement("small", null, "Frame an 88-key piano from above. Match the left and right edges to A0 and C8. This adds light to the video only."),
+                    ['camStart', 'camEnd', 'camLine', 'camLength'].map((k, i) => React.createElement("label", { key: k, className: "sizeSlide" },
+                        ['A0 edge', 'C8 edge', 'Key tops', 'Key depth'][i],
+                        React.createElement("input", { type: "range", min: "0", max: "100", value: roll_ts_1.scene[k], onChange: e => { roll_ts_1.scene[k] = +e.target.value; refresh(); } }),
+                        React.createElement("output", null,
+                            roll_ts_1.scene[k],
+                            "%"))))),
             warn && React.createElement("small", null, warn),
             React.createElement("button", { className: "primary", onClick: close }, "Done")));
 }
@@ -6593,6 +6867,7 @@ function Export({ t, at, change, close, video, wav }) {
 function Visualizer({ project, back, openRooms, study }) {
     React.useEffect(() => () => { (0, roll_ts_1.removeMedia)(); (0, roll_ts_1.removeMedia)(true); roll_ts_1.scene.watermark = ''; roll_ts_1.scene.clear = false; roll_ts_1.scene.custom = false; roll_ts_1.scene.pedal = false; }, []);
     const s = (0, Surface_tsx_1.useStage)(), tr = s.transport;
+    const screen = React.useRef(document.getElementById('root'));
     const [t, set] = React.useState(() => study || (0, take_ts_1.fromStudio)(project));
     const [hasLast, lastAvailable] = React.useState(() => { try {
         return !!localStorage.getItem(last);
@@ -6750,7 +7025,7 @@ function Visualizer({ project, back, openRooms, study }) {
             notify(e instanceof Error ? e.message : 'Could not open this file.');
         }
     }
-    return React.createElement("div", { className: "performance" },
+    return React.createElement("div", { className: "performance visualizer" },
         React.createElement("div", { className: "perfHead" },
             React.createElement("button", { "aria-label": "Back to studio", disabled: busy, onClick: back },
                 React.createElement(controls_tsx_1.Icon, { id: "ChevronLeft" }),
@@ -6766,6 +7041,7 @@ function Visualizer({ project, back, openRooms, study }) {
                 React.createElement("button", { className: "soft", disabled: busy || !t.notes.length, onClick: () => { stop(); show('export'); } },
                     React.createElement(controls_tsx_1.Icon, { id: "Download" }),
                     "Export"),
+                React.createElement(Welcome_tsx_1.RoomFull, { root: screen }),
                 openRooms && React.createElement("button", { className: "joinButton", disabled: busy, onClick: openRooms },
                     React.createElement(controls_tsx_1.Icon, { id: "Headphones" }),
                     "Play together"))),
@@ -8249,6 +8525,12 @@ function Destinations({ mode, go }) {
     return React.createElement("nav", { className: "destinations" }, destinations.map(([v, title]) => React.createElement("button", { key: v, "data-page": v, "aria-pressed": mode === v, onClick: () => go(v) }, title)));
 }
 function usePlayer(reference = false) {
+    const reschedule = React.useRef();
+    React.useEffect(() => {
+        const apply = () => reschedule.current?.();
+        audio_ts_1.instrument.toneChanges.add(apply);
+        return () => { audio_ts_1.instrument.toneChanges.delete(apply); };
+    }, []);
     const bus = React.useRef();
     function stop() {
         if (bus.current) {
@@ -8260,12 +8542,23 @@ function usePlayer(reference = false) {
     }
     function play(hits, sec) {
         stop();
-        const ctx = audio_ts_1.instrument.wake(), out = ctx.createGain();
-        out.connect(audio_ts_1.instrument.main);
-        bus.current = out;
+        const ctx = audio_ts_1.instrument.wake();
         const start = ctx.currentTime + .008;
-        for (const n of hits)
-            (0, audio_ts_1.strike)(ctx, out, n.pitch, start + n.at * sec, n.left ? .74 : .67, reference ? 'Reference piano' : audio_ts_1.instrument.tone, n.length * sec * .96);
+        const schedule = () => {
+            const now = ctx.currentTime;
+            bus.current?.disconnect();
+            const next = ctx.createGain();
+            next.connect(audio_ts_1.instrument.main);
+            bus.current = next;
+            for (const n of hits) {
+                const at = Math.max(now, start + n.at * sec), duration = start + (n.at + n.length * .96) * sec - at;
+                if (duration > 0)
+                    (0, audio_ts_1.strike)(ctx, next, n.pitch, at, n.left ? .74 : .67, reference ? 'Reference piano' : audio_ts_1.instrument.tone, duration);
+            }
+        };
+        schedule();
+        reschedule.current = () => { if (bus.current)
+            schedule(); };
     }
     React.useEffect(() => stop, []);
     return { play, stop };
